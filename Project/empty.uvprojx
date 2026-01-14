@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>__MSPM0G3519__</Define>
               <Undefine></Undefine>
-              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED</IncludePath>
+              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED;..\BSP\ThisClock;..\BSP\Keyboard;..\BSP\LED</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -463,6 +463,21 @@
               <FileName>ThisClock.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\BSP\ThisClock\ThisClock.h</FilePath>
+            </File>
+            <File>
+              <FileName>SelectMode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\SelectMode.c</FilePath>
+            </File>
+            <File>
+              <FileName>SelectMode.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\BSP\ThisClock\SelectMode.h</FilePath>
+            </File>
+            <File>
+              <FileName>ThisClock.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\ThisClock.c</FilePath>
             </File>
           </Files>
         </Group>

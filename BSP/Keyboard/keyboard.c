@@ -107,9 +107,10 @@ int UserKey_Valid(void)
 /* 按键有效时处理函数*/
 void Keyboard()
 {
+    LED_On(3);
     if (!key_valid)
         return;
-
+    LED_On(2);
     //扫描矩阵键盘，获取按下的键值
     char key = Scan_Keyboard();
     Lower_All_Rows();

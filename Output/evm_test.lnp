@@ -5,6 +5,8 @@
 "..\output\oled.o"
 "..\output\oled_bmp.o"
 "..\output\basicclock.o"
+"..\output\selectmode.o"
+"..\output\thisclock.o"
 "..\output\main.o"
 "..\output\ti_msp_dl_config.o"
 "..\output\dl_adc12.o"

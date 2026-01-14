@@ -65,4 +65,4 @@
   ..\Source\ti\driverlib\dl_vref.h ..\Source\ti\driverlib\dl_wwdt.h \
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
   ..\Source\ti\driverlib\m0p\dl_systick.h ..\BSP\Keyboard\keyboard.h \
-  ..\BSP\delay\delay.h
+  ..\BSP\LED\LED.h ..\BSP\delay\delay.h
