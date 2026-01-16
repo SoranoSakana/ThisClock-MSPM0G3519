@@ -14,12 +14,7 @@ typedef enum{
     WATCH_STOP,     // 秒表停止状态
 }WATCH_MODE;
 
-// 秒表翻页标志
-typedef enum{
-    ROLL_UP,
-    ROLL_DOWN,
-    ROLL_DISABLE
-}Watch_RollFlag;
+
 
 typedef struct{
     Time time;                   // 当前秒表计时  
@@ -29,7 +24,7 @@ typedef struct{
     u8 records_num;              // 秒表保存的记录数量
     u8 current_page;             // 当前显示的记录页数
     u8 total_pages;              // 总记录页数
-    Watch_RollFlag roll_flag;    // 翻页标志
+    ROLL_FLAG roll_flag;         // 秒表记录界面翻页标志
 }Watch;
 
 /* 秒表初始化 */

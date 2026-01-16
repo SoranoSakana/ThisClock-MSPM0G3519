@@ -20,28 +20,30 @@ void ThisClock_Init(ThisClock *clock)
 }
 
 /* 在选择界面切换时钟预览模式 */
-void ThisClock_PreviewModeSwitch(ThisClock *clock, MODE_SWITCH_DIR direction)
+void ThisClock_PreviewModeSwitch(ThisClock *clock, ROLL_FLAG direction)
 {
     // 接下来要预览的模式
     CLOCK_MODE next_mode;
 
     // 预览下一个模式
-    if (direction == SWITCH_DOWN)
+    if (direction == ROLL_DOWN)
     {
         next_mode = clock->select_mode.preview_mode == MODE_SETTING ? MODE_CLOCK : clock->select_mode.preview_mode + 1;
         OLED_RollUpBMP(
             clock->select_mode.mode_icon[clock->select_mode.preview_mode],
-            clock->select_mode.mode_icon[next_mode]);
+            clock->select_mode.mode_icon[next_mode]
+        );
         clock->select_mode.preview_mode = next_mode;
     }
 
     // 预览上一个模式
-    else if (direction == SWITCH_UP)
+    else if (direction == ROLL_UP)
     {
         next_mode = clock->select_mode.preview_mode == MODE_CLOCK ? MODE_SETTING : clock->select_mode.preview_mode - 1;
         OLED_RollDownBMP(
             clock->select_mode.mode_icon[next_mode],
-            clock->select_mode.mode_icon[clock->select_mode.preview_mode]);
+            clock->select_mode.mode_icon[clock->select_mode.preview_mode]
+        );
         clock->select_mode.preview_mode = next_mode;
     }
 }
@@ -83,10 +85,9 @@ void ThisClock_Mode_Alarm(ThisClock *clock)
 void ThisClock_Mode_Calendar(ThisClock *clock)
 {
     // 日历显示
-    if(clock->calendar.interface == CALENDAR_VIEW_DATE)
+    if(clock->calendar.interface == CALENDAR_VIEW_DATE)      // 日期视图界面
         Calendar_DateDisplay(&(clock->calendar));
-    
-    else if(clock->calendar.interface == CALENDAR_SKIP_MODE)
+    else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 跳转模式界面
         Calendar_SkipModeDisplay(&(clock->calendar));
 }
 
@@ -126,10 +127,10 @@ void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
     switch(key_value)
     {
     case 'A': // 切换上一个预览模式
-        ThisClock_PreviewModeSwitch(clock, SWITCH_UP);
+        ThisClock_PreviewModeSwitch(clock, ROLL_UP);
         break;      
     case 'B': // 切换下一个预览模式
-        ThisClock_PreviewModeSwitch(clock, SWITCH_DOWN);
+        ThisClock_PreviewModeSwitch(clock, ROLL_DOWN);
         break;
     case 'C': // 确认进入预览模式   
         OLED_Clear();
@@ -215,9 +216,64 @@ void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
 /* ----------------------- 日历模式按键处理 ---------------------- */
 void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
 {
-    // Calendar 模式按键处理（占位）
-    if (key_value == 'D')
-        clock->current_mode = MODE_SELECT;
+    if(clock->calendar.interface == CALENDAR_VIEW_DATE) // 在日期视图界面
+    {
+        switch(key_value)
+        {
+        case 'A': // 切换到上一个月/上半月
+            clock->calendar.roll_flag = ROLL_DOWN;
+            if(clock->calendar.page_mode== SECOND_HALF) // 如果是下半月则切换到上半月，且月份不变
+                clock->calendar.page_mode = FIRST_HALF;
+            else // 否则切换到上一个月的下半月
+            {
+                if(--(clock->calendar.base_date.month) <= 0)
+                {
+                    clock->calendar.base_date.month = 12;
+                    clock->calendar.base_date.year--;
+                }
+                clock->calendar.page_mode = SECOND_HALF;
+            } 
+            break;      
+        case 'B': // 切换到下一个月/下半月
+           clock->calendar.roll_flag = ROLL_UP;
+            if(clock->calendar.page_mode== FIRST_HALF) // 如果是上半月则切换到下半月，且月份不变
+                clock->calendar.page_mode = SECOND_HALF;
+            else // 否则切换到下一个月的上半月
+            {
+                if(++(clock->calendar.base_date.month) > 12)
+                {
+                    clock->calendar.base_date.month = 1;
+                    clock->calendar.base_date.year++;
+                }
+                clock->calendar.page_mode = FIRST_HALF;
+            } 
+            break;
+        case 'C': // 进入跳转模式
+            OLED_Clear();
+            clock->calendar.interface = CALENDAR_SKIP_MODE;
+            break;  
+        case 'D': // 返回选择模式
+            clock->current_mode = MODE_SELECT;
+            break;
+        default:
+            break;
+        }   
+    }
+    else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 在跳转模式界面
+    {
+        switch(key_value)
+        {
+        case 'C': // 确认跳转到指定月份
+            OLED_Clear();
+            clock->calendar.interface = CALENDAR_VIEW_DATE;
+            break;  
+        case 'D': // 返回选择模式
+            clock->current_mode = MODE_SELECT;
+            break;
+        default:
+            break;
+        }   
+    }
 }
 
 /* ----------------------- 设置模式按键处理 ---------------------- */

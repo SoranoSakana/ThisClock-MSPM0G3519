@@ -317,6 +317,60 @@ void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 	}
 }
 
+/* 屏幕部分页上滑，只接受128*64的bmp */
+void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page)
+{
+	// 超限检查
+	if(start_page >= end_page)
+		return;
+	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
+		return;
+
+	u8 roll_page = 0;
+	for (roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
+	{
+		for (int y = start_page; y < end_page; y++)
+		{
+			OLED_Set_Pos(0, y);
+			for (int x = 0; x < 128; x++)
+			{
+				if (y + roll_page < end_page)
+					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page)], OLED_DATA);
+				else
+					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page) % 8 + start_page)], OLED_DATA);
+			}
+		}
+		delay_ms(75);
+	}
+}
+
+/* 屏幕部分页下滑，只接受128*64的bmp */
+void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page)
+{
+	// 超限检查
+	if(start_page >= end_page)
+		return;
+	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
+		return;
+
+	u8 roll_page = 0;
+	for(roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
+	{
+		for (int y = start_page; y < end_page; y++)
+		{
+			OLED_Set_Pos(0, y);
+			for (int x = 0; x < 128; x++)
+			{
+				if (y - roll_page < start_page)
+					OLED_WR_Byte(bmp_up[x + 128 * ((y - roll_page) + (end_page - start_page))], OLED_DATA);
+				else
+					OLED_WR_Byte(bmp_down[x + 128 * (y - roll_page)], OLED_DATA);
+			}
+		}
+		delay_ms(75);
+	}
+}
+
 /* 显示16*32数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
 void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr, u8 invert)
 {

@@ -58,6 +58,6 @@ void ThisClock_HandleKeyForCurrentMode(ThisClock* clock, char key_value);
 void ThisClock_Init(ThisClock* clock);
 
 /* 在选择界面切换时钟预览模式 */
-void ThisClock_PreviewModeSwitch(ThisClock* clock, MODE_SWITCH_DIR direction);
+void ThisClock_PreviewModeSwitch(ThisClock* clock, ROLL_FLAG direction);
 
 #endif

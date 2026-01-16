@@ -18,6 +18,14 @@ typedef struct {
     u8 weekday; // 星期几 (1..7)
 } Date;
 
+/* 翻页动画的标志 */
+typedef enum{
+    ROLL_UP,
+    ROLL_DOWN,
+    ROLL_DISABLE
+}ROLL_FLAG;
+
+
 /* 工具函数 - 日历计算 */
 bool isLeapYear(u32 year);
 u8 getMonthDay(u32 year, u8 month);
