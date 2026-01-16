@@ -63,7 +63,10 @@ void ThisClock_Mode_Clock(ThisClock *clock)
 void ThisClock_Mode_Watch(ThisClock *clock)
 {
     // 秒表显示
-    Watch_Display(&(clock->watch));
+    if(clock->watch.interface == WATCH_KEEPTIME) // 计时界面
+        Watch_KeeptimeDisplay(&(clock->watch));
+    else if(clock->watch.interface == WATCH_REC) // 记录界面
+        Watch_RecDisplay(&(clock->watch));
 }
 
 /* ----------------------- 闹钟模式行为 ---------------------- */
@@ -121,8 +124,8 @@ void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
         ThisClock_PreviewModeSwitch(clock, SWITCH_DOWN);
         break;
     case 'C': // 确认进入预览模式   
-        clock->current_mode = clock->select_mode.preview_mode;
         OLED_Clear();
+        clock->current_mode = clock->select_mode.preview_mode;
         break;
     default:
         break;
@@ -151,6 +154,7 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
             Watch_Reset(&(clock->watch));  
             break;
         case 'C': // 切换到记录界面
+            OLED_Clear();
             clock->watch.interface = WATCH_REC;
             break;  
         case 'D': // 返回选择模式
@@ -159,23 +163,37 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
         default:
             break;
         }
-        if (UserKey_Valid())  // 记录当前时间
+        // 记录当前时间
+        if (UserKey_Valid() && clock->watch.running_state == WATCH_RUN)  
             Watch_Record(&(clock->watch));
     }
     else if (clock->watch.interface == WATCH_REC)      // 在记录界面
     {
         switch(key_value)
         {   
-        case 'A': // 切换到上一条记录
+        case 'A': // 切换到上一页记录
+            OLED_Clear();
+            if(--(clock->watch.current_page) < 1)
+                clock->watch.current_page = clock->watch.total_pages;
             break;  
-        case 'B': // 切换到下一条记录
+        case 'B': // 切换到下一页记录
+            OLED_Clear();
+            if(++(clock->watch.current_page) > clock->watch.total_pages)
+                clock->watch.current_page = 1;
             break;
         case 'C': // 切换回计时界面
+            OLED_Clear();
             clock->watch.interface = WATCH_KEEPTIME;
             break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
             break;
+        }
+        // 删除所有记录
+        if (UserKey_Valid())  
+        {
+            OLED_Clear();
+            Watch_DeleteAllRecords(&(clock->watch));
         }
     }
 }

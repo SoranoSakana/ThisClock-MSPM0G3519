@@ -283,7 +283,7 @@ void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 }
 
 /* 显示16*32数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
-void OLED_Show16x32Num(u8 x0, u8 y0, u8 num)
+void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr)
 {
 	// 限位 x0 (u8 无需下界检查)
 	if (x0 > 112)
@@ -291,7 +291,7 @@ void OLED_Show16x32Num(u8 x0, u8 y0, u8 num)
 	// 限位 y0
 	if (y0 > 4)
 		y0 = 4;
-	u8 *num_mod = (u8 *)my_F16x32_Number[num];
+	u8 *num_mod = (u8 *)my_F16x32_Char[chr];
 	u8 x1 = x0 + W16;
 	u8 y1 = y0 + 4;
 	u8 num_mod_idx = 0;
@@ -304,14 +304,14 @@ void OLED_Show16x32Num(u8 x0, u8 y0, u8 num)
 }
 
 /* 显示多位16*32数字 */
-void OLED_BasicClock_ShowTime(u8 x0, u8 y0, u32 num, u8 digit)
+void OLED_Show16x32Num(u8 x0, u8 y0, u32 num, u8 digit)
 {
 	u8 t, temp;
 	for (t = 0; t < digit; t++)
 	{
 		temp = (num / oled_pow(10, digit - t - 1)) % 10;
 		/* 始终显示每一位（包括前导0） */
-		OLED_Show16x32Num(x0 + W16 * t, y0, (u8)temp);
+		OLED_Show16x32Char(x0 + W16 * t, y0, (u8)temp);
 	}
 }
 
@@ -337,7 +337,7 @@ void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx)
 }
 
 /* 显示多位16*16数字 */
-void OLED_BasicClock_ShowDate(u8 x0, u8 y0, u32 num, u8 digit)
+void OLED_Show16x16Num(u8 x0, u8 y0, u32 num, u8 digit)
 {
 	// 限位 x0 (u8 无需下界检查)
 	if (x0 > 112)
@@ -379,7 +379,7 @@ void OLED_BasicClock_ShowDate(u8 x0, u8 y0, u32 num, u8 digit)
 }
 
 /* 显示8*16数字函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
-void OLED_Show8x16Num(u8 x0, u8 y0, u8 num)
+void OLED_Show8x16Char(u8 x0, u8 y0, u8 chr)
 {
 	// 限位 x0 (u8 无需下界检查)
 	if (x0 > 120)
@@ -387,7 +387,7 @@ void OLED_Show8x16Num(u8 x0, u8 y0, u8 num)
 	// 限位 y0
 	if (y0 > 6)
 		y0 = 6;
-	u8 *num_mod = (u8 *)my_F8x16_Number[num];
+	u8 *num_mod = (u8 *)my_F8x16_Char[chr];
 	u8 x1 = x0 + W8;
 	u8 y1 = y0 + 2;
 	u8 num_mod_idx = 0;
@@ -400,13 +400,34 @@ void OLED_Show8x16Num(u8 x0, u8 y0, u8 num)
 }
 
 /* 显示多位8*16数字 */
-void OLED_Watch_ShowRec(u8 x0, u8 y0, u32 num, u8 digit)
+void OLED_Show8x16Num(u8 x0, u8 y0, u32 num, u8 digit)
 {
 	u8 t, temp;
 	for (t = 0; t < digit; t++)
 	{
 		temp = (num / oled_pow(10, digit - t - 1)) % 10;
 		/* 始终显示每一位（包括前导0） */
-		OLED_Show8x16Num(x0 + W8 * t, y0, (u8)temp);
+		OLED_Show8x16Char(x0 + W8 * t, y0, (u8)temp);
+	}
+}
+
+/* 显示32*32数字或字符函数,x0必须是0和16的倍数且x范围为0~96， y范围为0~4 */
+void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx)
+{
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 96)
+		x0 = 96;
+	// 限位 y0
+	if (y0 > 4)
+		y0 = 4;
+	u8 *num_mod = (u8 *)my_F32x32_Char[char_idx];
+	u8 x1 = x0 + W32;
+	u8 y1 = y0 + 4;
+	u8 num_mod_idx = 0;
+	for (u8 y = y0; y < y1; y++)
+	{
+		OLED_Set_Pos(x0, y);
+		for (u8 x = x0; x < x1; x++)
+			OLED_WR_Byte(num_mod[num_mod_idx++], OLED_DATA);
 	}
 }

@@ -20,6 +20,8 @@ typedef struct{
     WATCH_MODE running_state;    // 秒表运行状态
     WATCH_MODE interface;        // 当前秒表界面
     u8 records_num;              // 秒表保存的记录数量
+    u8 current_page;             // 当前显示的记录页数
+    u8 total_pages;              // 总记录页数
 }Watch;
 
 /* 秒表初始化 */
@@ -34,11 +36,15 @@ void Watch_RunStop(Watch* watch);
 /* 秒表记录 */
 void Watch_Record(Watch* watch);
 
+/* 秒表删除所有记录 */
+void Watch_DeleteAllRecords(Watch* watch);
+
 /* 秒表更新 */
 void Watch_Update(Watch* watch);
 
 /* 秒表显示 */
-void Watch_Display(Watch* watch);
+void Watch_KeeptimeDisplay(Watch* watch);
+void Watch_RecDisplay(Watch* watch);
 
 #endif
 

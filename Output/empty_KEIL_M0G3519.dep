@@ -262,8 +262,8 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\BSP\delay\delay.h)(0x69609BFC)
 I (..\BSP\LED\LED.h)(0x6964A37D)
-F (..\BSP\OLED\oled.c)(0x6969B4F2)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/oled.o -MMD)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
+F (..\BSP\OLED\oled.c)(0x696A0320)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/oled.o -MMD)
+I (..\BSP\OLED\oled.h)(0x696A0196)
 I (..\BSP\bsp.h)(0x6969B6FD)
 I (..\Source\ti\devices\msp\msp.h)(0x691213FE)
 I (..\Source\ti\devices\DeviceFamily.h)(0x691213FE)
@@ -352,10 +352,10 @@ I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 F (..\BSP\OLED\oled_bmp.c)(0x6967951E)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/oled_bmp.o -MMD)
 I (..\BSP\OLED\oled_bmp.h)(0x69679451)
-F (..\BSP\ThisClock\BasicClock.c)(0x6969A2C6)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/basicclock.o -MMD)
+F (..\BSP\ThisClock\BasicClock.c)(0x6969F9F9)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/basicclock.o -MMD)
 I (..\BSP\ThisClock\BasicClock.h)(0x696996A1)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\bsp.h)(0x6969B6FD)
@@ -444,8 +444,8 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
 F (..\BSP\ThisClock\SelectMode.c)(0x6967AFF0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/selectmode.o -MMD)
@@ -536,13 +536,13 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\OLED\oled_bmp.h)(0x69679451)
-F (..\BSP\ThisClock\ThisClock.c)(0x6969C450)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/thisclock.o -MMD)
+F (..\BSP\ThisClock\ThisClock.c)(0x696A185E)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/thisclock.o -MMD)
 I (..\BSP\ThisClock\ThisClock.h)(0x6969B957)
 I (..\BSP\ThisClock\SelectMode.h)(0x696996E6)
 I (..\BSP\bsp.h)(0x6969B6FD)
@@ -631,16 +631,16 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\OLED\oled_bmp.h)(0x69679451)
 I (..\BSP\ThisClock\BasicClock.h)(0x696996A1)
-I (..\BSP\ThisClock\Watch.h)(0x6969B891)
-F (..\BSP\OLED\oled_font.c)(0x6969B76A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/oled_font.o -MMD)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\ThisClock\Watch.h)(0x696A17AC)
+F (..\BSP\OLED\oled_font.c)(0x696A0303)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/oled_font.o -MMD)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 F (..\BSP\ThisClock\ClockComm.c)(0x69699762)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/clockcomm.o -MMD)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\bsp.h)(0x6969B6FD)
@@ -729,12 +729,12 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
-F (..\BSP\ThisClock\Watch.c)(0x6969C272)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/watch.o -MMD)
-I (..\BSP\ThisClock\Watch.h)(0x6969B891)
+F (..\BSP\ThisClock\Watch.c)(0x696A17A4)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/watch.o -MMD)
+I (..\BSP\ThisClock\Watch.h)(0x696A17AC)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\bsp.h)(0x6969B6FD)
 I (..\Source\ti\devices\msp\msp.h)(0x691213FE)
@@ -822,8 +822,8 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
 F (..\User\config.syscfg)(0x6969BB1D)()
@@ -914,8 +914,8 @@ I (..\Source\ti\driverlib\m0p\dl_interrupt.h)(0x691213FE)
 I (..\Source\ti\driverlib\m0p\dl_systick.h)(0x691213FE)
 I (..\BSP\bsp.h)(0x6969B6FD)
 I (..\BSP\delay\delay.h)(0x69609BFC)
-I (..\BSP\OLED\oled.h)(0x6969B5CB)
-I (..\BSP\OLED\oled_font.h)(0x6969B832)
+I (..\BSP\OLED\oled.h)(0x696A0196)
+I (..\BSP\OLED\oled_font.h)(0x696A02ED)
 I (..\BSP\LED\LED.h)(0x6964A37D)
 I (..\BSP\Keyboard\keyboard.h)(0x696755D9)
 I (..\BSP\OLED\oled_bmp.h)(0x69679451)
@@ -923,7 +923,7 @@ I (..\BSP\ThisClock\ThisClock.h)(0x6969B957)
 I (..\BSP\ThisClock\SelectMode.h)(0x696996E6)
 I (..\BSP\ThisClock\ClockComm.h)(0x6969A295)
 I (..\BSP\ThisClock\BasicClock.h)(0x696996A1)
-I (..\BSP\ThisClock\Watch.h)(0x6969B891)
+I (..\BSP\ThisClock\Watch.h)(0x696A17AC)
 F (..\User\ti_msp_dl_config.c)(0x6969BB1D)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m0plus -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -Wno-covered-switch-default -Wno-unreachable-code-break -I ../BSP -I ../Source -I ../Source/third_party/CMSIS/Core/Include -I ../User -I ../BSP/delay -I ../BSP/OLED -I ../BSP/ThisClock -I ../BSP/Keyboard -I ../BSP/LED-D__UVISION_VERSION="543" -D__MSPM0G3519__ -D__MSPM0G3519__-o ../output/ti_msp_dl_config.o -MMD)
 I (..\User\ti_msp_dl_config.h)(0x6969BB1D)
 I (..\Source\ti\devices\msp\msp.h)(0x691213FE)

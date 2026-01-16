@@ -1,31 +1,42 @@
 #ifndef OLED_FONT_H
 #define OLED_FONT_H
 
+#define W32 32
 #define W16 16
 #define W8 8
 
-
-extern const unsigned char my_F8x16_Number[][16];
-extern const unsigned char my_F16x32_Number[][4 * 16];
 typedef enum{
-    F16X16_MON = 10,
-    F16X16_THU,
-    F16X16_WED,
-    F16X16_THR,
-    F16X16_FRI,
-    F16X16_SAT,
-    F16X16_SUN,
-    F16X16_YEAR,
-    F16X16_MONTH,
-    F16X16_WEEK,
-    F16X16_COMM, // "公"
-    F16X16_REC,  // "历"
-    F16X16_BAR,
+    FF32X32_NONE,  // "无"
+    FF32X32_REC1,  // "记"
+    FF32X32_REC2   // "录"
+} my_F32x32_CharIdx;
+extern const unsigned char my_F32x32_Char[][8*16];
+
+extern const unsigned char my_F8x16_Char[][16];
+
+extern const unsigned char my_F16x32_Char[][4 * 16];
+
+typedef enum{
+    F16X16_MON = 10,// "一"
+    F16X16_TUE,     // "一"
+    F16X16_WED,     // "三"
+    F16X16_THR,     // "四"
+    F16X16_FRI,     // "五"
+    F16X16_SAT,     // "六"
+    F16X16_SUN,     // "日"
+    F16X16_YEAR,    // "年"
+    F16X16_MONTH,   // "月"
+    F16X16_WEEK,    // "周"
+    F16X16_COMM,    // "公"
+    F16X16_CLD,     // "历"
+    F16X16_BAR,  
     F16X16_EMPTY,
     F16X16_DAY = F16X16_SUN
 } my_F16x16_CharIdx;
 extern const unsigned char my_F16x16_Char[][2 * 16];
+
 extern const unsigned char F6x8[][6];
+
 extern const unsigned char F8X16[];
 
 #endif

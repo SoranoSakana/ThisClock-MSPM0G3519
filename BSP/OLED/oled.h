@@ -79,24 +79,28 @@ void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned
 void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 
-/* 显示16*32数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
-void OLED_Show16x32Num(u8 x0, u8 y0, u8 num);
+/* 显示16*32数字或字符函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
+void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr);
 
 /* 显示多位16*32数字 */
-void OLED_BasicClock_ShowTime(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show16x32Num(u8 x0, u8 y0, u32 num, u8 digit);
 
 /* 显示16*16汉字与数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~6 */
 void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx);
 
 /* 显示多位16*16数字 */
-void OLED_BasicClock_ShowDate(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show16x16Num(u8 x0, u8 y0, u32 num, u8 digit);
 
-/* 显示8*16数字函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
-void OLED_Show8x16Num(u8 x0, u8 y0, u8 num);
+/* 显示8*16数字或字符函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
+void OLED_Show8x16Char(u8 x0, u8 y0, u8 chr);
 
 /* 显示多位8*16数字 */
-void OLED_Watch_ShowRec(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show8x16Num(u8 x0, u8 y0, u32 num, u8 digit);
 
-#define OLED_Watch_ShowTime OLED_BasicClock_ShowTime
+/* 显示32*32数字或字符函数,x0必须是0和16的倍数且x范围为0~96， y范围为0~4 */
+void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx);
+
+
+
 
 #endif
