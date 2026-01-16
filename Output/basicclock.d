@@ -1,6 +1,7 @@
 ../output/basicclock.o: ..\BSP\ThisClock\BasicClock.c \
-  ..\BSP\ThisClock\BasicClock.h ..\BSP\bsp.h \
-  ..\Source\ti\devices\msp\msp.h ..\Source\ti\devices\DeviceFamily.h \
+  ..\BSP\ThisClock\BasicClock.h ..\BSP\ThisClock\ClockComm.h \
+  ..\BSP\bsp.h ..\Source\ti\devices\msp\msp.h \
+  ..\Source\ti\devices\DeviceFamily.h \
   ..\Source\ti\devices\msp\m0p\mspm0g351x.h \
   ..\Source\third_party\CMSIS\Core\Include\core_cm0plus.h \
   ..\Source\ti\devices\msp\peripherals\hw_adc12.h \
@@ -65,4 +66,5 @@
   ..\Source\ti\driverlib\dl_vref.h ..\Source\ti\driverlib\dl_wwdt.h \
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
   ..\Source\ti\driverlib\m0p\dl_systick.h ..\User\ti_msp_dl_config.h \
-  ..\BSP\delay\delay.h ..\BSP\OLED\oled.h
+  ..\BSP\delay\delay.h ..\BSP\OLED\oled.h ..\BSP\OLED\oled_font.h \
+  ..\BSP\LED\LED.h ..\BSP\Keyboard\keyboard.h

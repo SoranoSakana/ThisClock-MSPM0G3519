@@ -41,6 +41,7 @@
 #include "ti_msp_dl_config.h"
 
 DL_TimerA_backupConfig gBASIC_TIMBackup;
+DL_TimerA_backupConfig gWATCH_TIMBackup;
 DL_SPI_backupConfig gSPI_0Backup;
 
 /*
@@ -54,9 +55,11 @@ SYSCONFIG_WEAK void SYSCFG_DL_init(void)
     /* Module-Specific Initializations*/
     SYSCFG_DL_SYSCTL_init();
     SYSCFG_DL_BASIC_TIM_init();
+    SYSCFG_DL_WATCH_TIM_init();
     SYSCFG_DL_SPI_0_init();
     /* Ensure backup structures have no valid state */
 	gBASIC_TIMBackup.backupRdy 	= false;
+	gWATCH_TIMBackup.backupRdy 	= false;
 	gSPI_0Backup.backupRdy 	= false;
 
 }
@@ -69,6 +72,7 @@ SYSCONFIG_WEAK bool SYSCFG_DL_saveConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerA_saveConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup);
+	retStatus &= DL_TimerA_saveConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup);
 	retStatus &= DL_SPI_saveConfiguration(SPI_0_INST, &gSPI_0Backup);
 
     return retStatus;
@@ -80,6 +84,7 @@ SYSCONFIG_WEAK bool SYSCFG_DL_restoreConfiguration(void)
     bool retStatus = true;
 
 	retStatus &= DL_TimerA_restoreConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup, false);
+	retStatus &= DL_TimerA_restoreConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup, false);
 	retStatus &= DL_SPI_restoreConfiguration(SPI_0_INST, &gSPI_0Backup);
 
     return retStatus;
@@ -91,12 +96,14 @@ SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
     DL_GPIO_reset(GPIOB);
     DL_GPIO_reset(GPIOC);
     DL_TimerA_reset(BASIC_TIM_INST);
+    DL_TimerA_reset(WATCH_TIM_INST);
     DL_SPI_reset(SPI_0_INST);
 
     DL_GPIO_enablePower(GPIOA);
     DL_GPIO_enablePower(GPIOB);
     DL_GPIO_enablePower(GPIOC);
     DL_TimerA_enablePower(BASIC_TIM_INST);
+    DL_TimerA_enablePower(WATCH_TIM_INST);
     DL_SPI_enablePower(SPI_0_INST);
     delay_cycles(POWER_STARTUP_DELAY);
 }
@@ -115,8 +122,6 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
     DL_GPIO_initDigitalInputFeatures(KEYUSER_User_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
-
-    DL_GPIO_initDigitalInput(BUZZ_Buzzer_IOMUX);
 
     DL_GPIO_initDigitalOutputFeatures(LED_L1_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
@@ -338,7 +343,45 @@ SYSCONFIG_WEAK void SYSCFG_DL_BASIC_TIM_init(void) {
     DL_TimerA_initTimerMode(BASIC_TIM_INST,
         (DL_TimerA_TimerConfig *) &gBASIC_TIMTimerConfig);
     DL_TimerA_enableInterrupt(BASIC_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(BASIC_TIM_INST_INT_IRQN, 0);
     DL_TimerA_enableClock(BASIC_TIM_INST);
+
+
+
+
+
+}
+
+/*
+ * Timer clock configuration to be sourced by MFCLK /  (1000000 Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   10000 Hz = 1000000 Hz / (4 * (99 + 1))
+ */
+static const DL_TimerA_ClockConfig gWATCH_TIMClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_MFCLK,
+    .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
+    .prescale    = 99U,
+};
+
+/*
+ * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
+ * WATCH_TIM_INST_LOAD_VALUE = (1 ms * 10000 Hz) - 1
+ */
+static const DL_TimerA_TimerConfig gWATCH_TIMTimerConfig = {
+    .period     = WATCH_TIM_INST_LOAD_VALUE,
+    .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
+    .startTimer = DL_TIMER_STOP,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_WATCH_TIM_init(void) {
+
+    DL_TimerA_setClockConfig(WATCH_TIM_INST,
+        (DL_TimerA_ClockConfig *) &gWATCH_TIMClockConfig);
+
+    DL_TimerA_initTimerMode(WATCH_TIM_INST,
+        (DL_TimerA_TimerConfig *) &gWATCH_TIMTimerConfig);
+    DL_TimerA_enableInterrupt(WATCH_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+    DL_TimerA_enableClock(WATCH_TIM_INST);
 
 
 

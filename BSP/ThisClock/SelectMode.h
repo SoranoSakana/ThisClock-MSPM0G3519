@@ -2,6 +2,7 @@
 #define SELECTMODE_H
 
 #include "bsp.h"
+#include "ClockComm.h"
 #include "oled_bmp.h"
 
 // 时钟模式枚举
@@ -11,7 +12,8 @@ typedef enum{
     MODE_WATCH,
     MODE_ALARM,
     MODE_CALENDAR,
-    MODE_SETTING
+    MODE_SETTING,
+    MODE_COUNT
 }CLOCK_MODE;
 
 // 模式切换方向枚举

@@ -42,16 +42,37 @@
  *                                                      (负责在显示设备上渲染当前时间/日期)
  *
  *
- * 另外：ThisClock 自身的方法
+ * 另外：ThisClock 自身的方法与处理分工说明
+ *
+ * 1) 初始化与预览控制
  *    - void ThisClock_Init(ThisClock* clock);
  *      (初始化 ThisClock，包括内部 select_mode 与 basic_clock 的初始化)
  *    - void ThisClock_PreviewModeSwitch(ThisClock* clock, MODE_SWITCH_DIR direction);
  *      (在选择界面中切换预览模式)
  *
+ * 2) 运行时（Run-time）模式处理（由主循环周期性调用）
+ *    - typedef void (*ModeHandler)(ThisClock* clock);
+ *      (运行时处理函数签名，接收当前 ThisClock 实例)
+ *    - ModeHandler ThisClock_ModeHandlers[MODE_COUNT];
+ *      (按模式索引的运行时处理函数数组，例如用于渲染/定期更新)
+ *    - void ThisClock_HandleCurrentMode(ThisClock* clock);
+ *      (主循环中调用的便捷接口，会执行当前模式的运行时处理函数)
+ *    - 示例函数： ThisClock_Mode_Select/ThisClock_Mode_Clock/... (签名：void ThisClock_Mode_X(ThisClock*));
+ *
+ * 3) 事件驱动（Event-driven）按键处理（由按键中断或轮询触发）
+ *    - typedef void (*ModeKeyHandler)(ThisClock* clock, char key_value);
+ *      (按键处理函数签名，接收 ThisClock 实例与按键值)
+ *    - ModeKeyHandler ThisClock_ModeKeyHandlers[MODE_COUNT];
+ *      (按模式索引的按键处理函数数组，用于将按键分派到当前模式)
+ *    - void ThisClock_HandleKeyForCurrentMode(ThisClock* clock, char key_value);
+ *      (按键事件到达时的便捷接口，内部负责索引并调用对应的模式按键处理函数)
+ *    - 示例函数： ThisClock_KeyHandler_Select/ThisClock_KeyHandler_Clock/... (签名：void ThisClock_KeyHandler_X(ThisClock*, char))
+ *    - 使用示例：在 `main.c` 的 `KeyHandler` 中直接调用 `ThisClock_HandleKeyForCurrentMode(&clock, key)`。
+ *
  * 简短文字说明：
- *  - ThisClock 为顶层组合体（聚合模式选择与基础时钟），通过 current_mode 控制当前
- *    显示与交互模式；在 MODE_SELECT 时，用户通过 SelectMode 选择不同模式，并可预览；
- *    在 MODE_CLOCK（或其他时钟相关模式）时，BasicClock 提供时间日期数据与显示功能。
+ *  - 为了代码清晰与职责分离，ThisClock 将“周期运行的模式行为”（渲染/刷新/定时逻辑）
+ *    与“事件驱动的按键处理”分为两类接口，分别由主循环与按键事件调用；两者均以
+ *    模式索引数组的形式组织，便于在 `main` 中以 `current_mode` 快速索引并调用。
  *
  ********************************************************************************************/
 

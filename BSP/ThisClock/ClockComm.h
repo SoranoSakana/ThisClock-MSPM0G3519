@@ -1,0 +1,26 @@
+#ifndef CLOCKCOMM_H
+#define CLOCKCOMM_H
+
+#include "bsp.h"
+
+/* 常用时间/日期结构体 */
+typedef struct {
+    u8 hour;         // 小时
+    u8 minute;       // 分钟
+    u8 second;       // 秒
+    u32 mili_second; // 毫秒
+} Time;
+
+typedef struct {
+    u32 year;   // 年
+    u8 month;   // 月
+    u8 day;     // 日
+    u8 weekday; // 星期几 (1..7)
+} Date;
+
+/* 工具函数 - 日历计算 */
+bool isLeapYear(u32 year);
+u8 getMonthDay(u32 year, u8 month);
+u8 calWeek(u32 year, u8 month, u8 day);
+
+#endif

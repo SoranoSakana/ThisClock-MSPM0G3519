@@ -83,10 +83,15 @@ extern "C" {
 
 
 /* Defines for BASIC_TIM */
-#define BASIC_TIM_INST                                                   (TIMA0)
-#define BASIC_TIM_INST_IRQHandler                               TIMA0_IRQHandler
-#define BASIC_TIM_INST_INT_IRQN                                 (TIMA0_INT_IRQn)
+#define BASIC_TIM_INST                                                   (TIMA1)
+#define BASIC_TIM_INST_IRQHandler                               TIMA1_IRQHandler
+#define BASIC_TIM_INST_INT_IRQN                                 (TIMA1_INT_IRQn)
 #define BASIC_TIM_INST_LOAD_VALUE                                        (9999U)
+/* Defines for WATCH_TIM */
+#define WATCH_TIM_INST                                                   (TIMA0)
+#define WATCH_TIM_INST_IRQHandler                               TIMA0_IRQHandler
+#define WATCH_TIM_INST_INT_IRQN                                 (TIMA0_INT_IRQn)
+#define WATCH_TIM_INST_LOAD_VALUE                                           (9U)
 
 
 
@@ -117,12 +122,6 @@ extern "C" {
 #define KEYUSER_User_IIDX                                   (DL_GPIO_IIDX_DIO31)
 #define KEYUSER_User_PIN                                        (DL_GPIO_PIN_31)
 #define KEYUSER_User_IOMUX                                       (IOMUX_PINCM68)
-/* Port definition for Pin Group BUZZ */
-#define BUZZ_PORT                                                        (GPIOA)
-
-/* Defines for Buzzer: GPIOA.0 with pinCMx 1 on package pin 1 */
-#define BUZZ_Buzzer_PIN                                          (DL_GPIO_PIN_0)
-#define BUZZ_Buzzer_IOMUX                                         (IOMUX_PINCM1)
 /* Defines for L1: GPIOA.14 with pinCMx 36 on package pin 43 */
 #define LED_L1_PORT                                                      (GPIOA)
 #define LED_L1_PIN                                              (DL_GPIO_PIN_14)
@@ -158,7 +157,6 @@ extern "C" {
 /* Port definition for Pin Group KEYBOARD */
 #define KEYBOARD_PORT                                                    (GPIOB)
 
-
 /* Defines for H1: GPIOB.6 with pinCMx 23 on package pin 30 */
 #define KEYBOARD_H1_PIN                                          (DL_GPIO_PIN_6)
 #define KEYBOARD_H1_IOMUX                                        (IOMUX_PINCM23)
@@ -187,8 +185,6 @@ extern "C" {
 #define KEYBOARD_V4_IIDX                                    (DL_GPIO_IIDX_DIO27)
 #define KEYBOARD_V4_PIN                                         (DL_GPIO_PIN_27)
 #define KEYBOARD_V4_IOMUX                                        (IOMUX_PINCM58)
-
-
 /* Defines for SW1: GPIOB.0 with pinCMx 12 on package pin 15 */
 #define SWITCH_SW1_PORT                                                  (GPIOB)
 #define SWITCH_SW1_PIN                                           (DL_GPIO_PIN_0)
@@ -242,6 +238,7 @@ void SYSCFG_DL_initPower(void);
 void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_BASIC_TIM_init(void);
+void SYSCFG_DL_WATCH_TIM_init(void);
 void SYSCFG_DL_SPI_0_init(void);
 
 

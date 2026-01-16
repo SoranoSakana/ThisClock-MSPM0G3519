@@ -395,29 +395,9 @@
               <FilePath>..\BSP\delay\delay.c</FilePath>
             </File>
             <File>
-              <FileName>delay.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\delay\delay.h</FilePath>
-            </File>
-            <File>
-              <FileName>oledfont_bmp.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\OLED\oledfont_bmp.h</FilePath>
-            </File>
-            <File>
-              <FileName>spi0_oledfont.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\OLED\spi0_oledfont.h</FilePath>
-            </File>
-            <File>
               <FileName>keyboard.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\Keyboard\keyboard.c</FilePath>
-            </File>
-            <File>
-              <FileName>keyboard.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\Keyboard\keyboard.h</FilePath>
             </File>
             <File>
               <FileName>LED.c</FileName>
@@ -425,19 +405,9 @@
               <FilePath>..\BSP\LED\LED.c</FilePath>
             </File>
             <File>
-              <FileName>LED.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\LED\LED.h</FilePath>
-            </File>
-            <File>
               <FileName>oled.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\OLED\oled.c</FilePath>
-            </File>
-            <File>
-              <FileName>oled.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\OLED\oled.h</FilePath>
             </File>
             <File>
               <FileName>oled_bmp.c</FileName>
@@ -445,24 +415,9 @@
               <FilePath>..\BSP\OLED\oled_bmp.c</FilePath>
             </File>
             <File>
-              <FileName>oled_bmp.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\OLED\oled_bmp.h</FilePath>
-            </File>
-            <File>
               <FileName>BasicClock.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\ThisClock\BasicClock.c</FilePath>
-            </File>
-            <File>
-              <FileName>BasicClock.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\ThisClock\BasicClock.h</FilePath>
-            </File>
-            <File>
-              <FileName>ThisClock.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\ThisClock\ThisClock.h</FilePath>
             </File>
             <File>
               <FileName>SelectMode.c</FileName>
@@ -470,14 +425,24 @@
               <FilePath>..\BSP\ThisClock\SelectMode.c</FilePath>
             </File>
             <File>
-              <FileName>SelectMode.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\BSP\ThisClock\SelectMode.h</FilePath>
-            </File>
-            <File>
               <FileName>ThisClock.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\ThisClock\ThisClock.c</FilePath>
+            </File>
+            <File>
+              <FileName>oled_font.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\OLED\oled_font.c</FilePath>
+            </File>
+            <File>
+              <FileName>ClockComm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\ClockComm.c</FilePath>
+            </File>
+            <File>
+              <FileName>Watch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\Watch.c</FilePath>
             </File>
           </Files>
         </Group>

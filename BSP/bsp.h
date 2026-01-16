@@ -17,6 +17,8 @@
 /******************用户自定义头文件*********/
 #include "delay.h"
 #include "oled.h"
+#include "LED.h"
+#include "keyboard.h"
 /*******************************************/
 
 #endif

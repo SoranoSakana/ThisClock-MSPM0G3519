@@ -1,47 +1,49 @@
 #include "ti_msp_dl_config.h"
 #include "bsp.h"
 #include "oled_bmp.h"
-#include "LED.h"
-#include "keyboard.h"
 #include "ThisClock.h"
 
 ThisClock clock;
 
+void SYS_Init();
+
 int main(void)
 {
     SYSCFG_DL_init();
-    NVIC_EnableIRQ(BASIC_TIM_INST_INT_IRQN);
-    DL_Timer_startCounter(BASIC_TIM_INST);
-
-    NVIC_EnableIRQ(GPIO_MULTIPLE_GPIOB_INT_IRQN);
-
-    ThisClock_Init(&clock);
-    LED_OffAll();
-
-    OLED_Init();
-    OLED_Clear();
+    SYS_Init();
+    
     while (1)
     {
+        /* 轮询按键 */
         Keyboard();
-        switch (clock.current_mode)
-        {
-        // 模式选择界面
-        case MODE_SELECT:
-            OLED_DrawBMP(
-                0, 0, 128, 8,
-                clock.select_mode.mode_icon[clock.select_mode.preview_mode]
-            );
-            break;
-        // 基础时钟显示界面
-        case MODE_CLOCK:
-            BasicClock_Display(&(clock.basic_clock));
-            break;
-        default:
-            break;
-        }
+
+        /* 调用当前模式的处理函数 */
+        ThisClock_HandleCurrentMode(&clock);
     }
 }
 
+void SYS_Init()
+{
+    // 1s定时器中断使能与启动
+    NVIC_EnableIRQ(BASIC_TIM_INST_INT_IRQN);
+    DL_Timer_startCounter(BASIC_TIM_INST);
+
+    // 秒表定时器中断使能
+    NVIC_EnableIRQ(WATCH_TIM_INST_INT_IRQN);
+
+    // 按键中断使能
+    NVIC_EnableIRQ(GPIO_MULTIPLE_GPIOB_INT_IRQN);
+
+    // 初始化数字钟实例
+    ThisClock_Init(&clock);
+
+    // LED与OLED等外设初始化
+    LED_OffAll();
+    OLED_Init();
+    OLED_Clear();
+}
+
+/* 1s定时器中断处理函数 */
 void BASIC_TIM_INST_IRQHandler(void)
 {
     // 1s定时器驱动时钟更新
@@ -49,6 +51,14 @@ void BASIC_TIM_INST_IRQHandler(void)
     LED_Toggle(0);
 }
 
+/* 秒表定时器中断处理函数 */
+void WATCH_TIM_INST_IRQHandler(void)
+{
+    // 秒表定时器驱动秒表更新
+    Watch_Update(&(clock.watch));
+}
+
+/* 按键中断处理函数 */
 void GROUP1_IRQHandler(void)
 {
     // 禁用中断
@@ -61,28 +71,12 @@ void GROUP1_IRQHandler(void)
     key_valid = 1;
 }
 
+/* 按键处理函数 */
 void KeyHandler(char key_value)
 {
-    if (key_value == 0)
+    if (key_value == 0 && !UserKey_Valid())
         return; // 按键无效直接返回
 
-    switch (clock.current_mode)
-    {
-    case MODE_SELECT:         // 选择模式
-        if (key_value == 'A') // 切换上一个预览模式
-            ThisClock_PreviewModeSwitch(&clock, SWITCH_UP);
-        if (key_value == 'B') // 切换下一个预览模式
-            ThisClock_PreviewModeSwitch(&clock, SWITCH_DOWN);
-        if (key_value == 'C') // 确认键进入预览模式
-        {
-            clock.current_mode = clock.select_mode.preview_mode;
-            OLED_Clear();
-        }
-        break;
-
-    default:                  // 其他模式下，按键返回选择模式
-        if (key_value == 'D') // 返回键
-            clock.current_mode = MODE_SELECT;
-        break;
-    }
+    /* 使用便利封装进行按键分发 */
+    ThisClock_HandleKeyForCurrentMode(&clock, key_value);
 }

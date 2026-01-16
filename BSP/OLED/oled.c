@@ -1,7 +1,5 @@
 #include "oled.h"
 
-#include "spi0_oledfont.h"
-
 void OLED_spi0_init(void)
 {
 
@@ -180,24 +178,6 @@ void OLED_ShowString(u8 x, u8 y, u8 *chr)
 	}
 }
 
-// 显示汉字
-void OLED_ShowCHinese(u8 x, u8 y, u8 no)
-{
-	u8 t, adder = 0;
-	OLED_Set_Pos(x, y);
-	for (t = 0; t < 16; t++)
-	{
-		OLED_WR_Byte(Hzk[2 * no][t], OLED_DATA);
-		adder += 1;
-	}
-	OLED_Set_Pos(x, y + 1);
-	for (t = 0; t < 16; t++)
-	{
-		OLED_WR_Byte(Hzk[2 * no + 1][t], OLED_DATA);
-		adder += 1;
-	}
-}
-
 /***********功能描述：显示显示BMP图片128×64起始点坐标(x,y),x的范围0～127，y为页的范围0～7*****************/
 void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[])
 {
@@ -215,49 +195,6 @@ void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned
 		{
 			OLED_WR_Byte(BMP[j++], OLED_DATA);
 		}
-	}
-}
-
-/***** 上滑一张图片，只接受128*64的bmp *****/
-void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[])
-{
-	u8 roll_page = 0;
-	for (roll_page = 1; roll_page <= 8; roll_page++)
-	{
-		for (int y = 0; y < 8; y++)
-		{
-			OLED_Set_Pos(0, y);
-			for (int x = 0; x < 128; x++)
-			{
-				if (y + roll_page < 8)
-					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page)], OLED_DATA);
-				else
-					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page) % 8)], OLED_DATA);
-			}
-		}
-		delay_ms(75);
-	}
-}
-
-/***** 下滑一张图片，只接受128*64的bmp *****/
-void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
-{
-	u8 roll_page = 8;
-	for (roll_page = 8; roll_page >= 1; roll_page--)
-	{
-		for (int y = 0; y < 8; y++)
-		{
-			OLED_Set_Pos(0, y);
-			for (int x = 0; x < 128; x++)
-			{
-				if (y + roll_page - 1 < 8)
-					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page - 1)], OLED_DATA);
-				else
-					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page - 1) % 8)], OLED_DATA);
-				
-			}
-		}
-		delay_ms(75);
 	}
 }
 
@@ -299,4 +236,177 @@ void OLED_Init(void)
 	OLED_Clear();
 	OLED_Display_On();
 	OLED_Set_Pos(0, 0);
+}
+
+/*======================== 各模式会用到的OLED显示函数 ==========================*/
+
+/* 上滑一张图片，只接受128*64的bmp */
+void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[])
+{
+	u8 roll_page = 0;
+	for (roll_page = 1; roll_page <= 8; roll_page++)
+	{
+		for (int y = 0; y < 8; y++)
+		{
+			OLED_Set_Pos(0, y);
+			for (int x = 0; x < 128; x++)
+			{
+				if (y + roll_page < 8)
+					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page)], OLED_DATA);
+				else
+					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page) % 8)], OLED_DATA);
+			}
+		}
+		delay_ms(30);
+	}
+}
+
+/* 下滑一张图片，只接受128*64的bmp */
+void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
+{
+	u8 roll_page = 8;
+	for (roll_page = 8; roll_page >= 1; roll_page--)
+	{
+		for (int y = 0; y < 8; y++)
+		{
+			OLED_Set_Pos(0, y);
+			for (int x = 0; x < 128; x++)
+			{
+				if (y + roll_page - 1 < 8)
+					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page - 1)], OLED_DATA);
+				else
+					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page - 1) % 8)], OLED_DATA);
+			}
+		}
+		delay_ms(30);
+	}
+}
+
+/* 显示16*32数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
+void OLED_Show16x32Num(u8 x0, u8 y0, u8 num)
+{
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 4)
+		y0 = 4;
+	u8 *num_mod = (u8 *)my_F16x32_Number[num];
+	u8 x1 = x0 + W16;
+	u8 y1 = y0 + 4;
+	u8 num_mod_idx = 0;
+	for (u8 y = y0; y < y1; y++)
+	{
+		OLED_Set_Pos(x0, y);
+		for (u8 x = x0; x < x1; x++)
+			OLED_WR_Byte(num_mod[num_mod_idx++], OLED_DATA);
+	}
+}
+
+/* 显示多位16*32数字 */
+void OLED_BasicClock_ShowTime(u8 x0, u8 y0, u32 num, u8 digit)
+{
+	u8 t, temp;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		/* 始终显示每一位（包括前导0） */
+		OLED_Show16x32Num(x0 + W16 * t, y0, (u8)temp);
+	}
+}
+
+/* 显示16*16汉字与数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~6 */
+void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx)
+{
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	u8 *num_mod = (u8 *)my_F16x16_Char[char_idx];
+	u8 x1 = x0 + W16;
+	u8 y1 = y0 + 2;
+	u8 num_mod_idx = 0;
+	for (u8 y = y0; y < y1; y++)
+	{
+		OLED_Set_Pos(x0, y);
+		for (u8 x = x0; x < x1; x++)
+			OLED_WR_Byte(num_mod[num_mod_idx++], OLED_DATA);
+	}
+}
+
+/* 显示多位16*16数字 */
+void OLED_BasicClock_ShowDate(u8 x0, u8 y0, u32 num, u8 digit)
+{
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	// 超出显示宽度的位数直接截断为能容纳的最大位数
+	{
+		u8 max_digits = (Max_Column - x0) / W16;
+		if (digit > max_digits)
+			digit = max_digits;
+	}
+
+	u8 t, temp;
+	u8 enshow = 0;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		if (enshow == 0 && t < (digit - 1))
+		{
+			if (temp == 0)
+			{
+				// 前导0 -> 清空对应16x16区域（对每页一次性写入 W16 个 0）
+				for (u8 py = y0; py < y0 + 2; py++)
+				{
+					OLED_Set_Pos(x0 + W16 * t, py);
+					for (u8 i = 0; i < W16; i++)
+						OLED_WR_Byte(0x00, OLED_DATA);
+				}
+				continue;
+			}
+			else
+				enshow = 1;
+		}
+		// 显示数字
+		OLED_Show16x16Char(x0 + W16 * t, y0, (my_F16x16_CharIdx)temp);
+	}
+}
+
+/* 显示8*16数字函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
+void OLED_Show8x16Num(u8 x0, u8 y0, u8 num)
+{
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 120)
+		x0 = 120;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	u8 *num_mod = (u8 *)my_F8x16_Number[num];
+	u8 x1 = x0 + W8;
+	u8 y1 = y0 + 2;
+	u8 num_mod_idx = 0;
+	for (u8 y = y0; y < y1; y++)
+	{
+		OLED_Set_Pos(x0, y);
+		for (u8 x = x0; x < x1; x++)
+			OLED_WR_Byte(num_mod[num_mod_idx++], OLED_DATA);
+	}
+}
+
+/* 显示多位8*16数字 */
+void OLED_Watch_ShowRec(u8 x0, u8 y0, u32 num, u8 digit)
+{
+	u8 t, temp;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		/* 始终显示每一位（包括前导0） */
+		OLED_Show8x16Num(x0 + W8 * t, y0, (u8)temp);
+	}
 }

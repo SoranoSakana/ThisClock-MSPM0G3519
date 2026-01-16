@@ -7,6 +7,7 @@
 
 #include "bsp.h"
 #include "ti_msp_dl_config.h"
+#include "oled_font.h"
 
 
 //-----------------OLED端口定义----------------
@@ -71,9 +72,31 @@ void OLED_ShowChar(u8 x, u8 y, u8 chr);
 void OLED_ShowNum(u8 x, u8 y, u32 num, u8 len, u8 size2);
 void OLED_ShowString(u8 x, u8 y, u8 *p);
 void OLED_Set_Pos(unsigned char x, unsigned char y);
-void OLED_ShowCHinese(u8 x, u8 y, u8 no);
 void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[]);
+
+
+/* 选择模式界面用到的显示函数 */
 void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
+
+/* 显示16*32数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
+void OLED_Show16x32Num(u8 x0, u8 y0, u8 num);
+
+/* 显示多位16*32数字 */
+void OLED_BasicClock_ShowTime(u8 x0, u8 y0, u32 num, u8 digit);
+
+/* 显示16*16汉字与数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~6 */
+void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx);
+
+/* 显示多位16*16数字 */
+void OLED_BasicClock_ShowDate(u8 x0, u8 y0, u32 num, u8 digit);
+
+/* 显示8*16数字函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
+void OLED_Show8x16Num(u8 x0, u8 y0, u8 num);
+
+/* 显示多位8*16数字 */
+void OLED_Watch_ShowRec(u8 x0, u8 y0, u32 num, u8 digit);
+
+#define OLED_Watch_ShowTime OLED_BasicClock_ShowTime
 
 #endif
