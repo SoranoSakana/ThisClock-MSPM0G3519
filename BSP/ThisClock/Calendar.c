@@ -1,13 +1,28 @@
 #include "Calendar.h"
 
-/* 占位实现 */
-void Calendar_Init(void)
+
+void Calendar_Init(Calendar* calendar, u32 year, u8 month)
 {
-	// TODO: 初始化日历显示/逻辑
+	Calendar_SetBaseDate(calendar, year, month);
+	calendar->interface = CALENDAR_VIEW_DATE;
 }
 
-void Calendar_Handle(void)
+/* 日历基准日期切换*/
+void Calendar_SetBaseDate(Calendar* calendar, u32 year, u8 month)
 {
-	// TODO: 周期性更新日历显示
+    calendar->base_date.year = year;
+    calendar->base_date.month = month;
+    calendar->base_date.day = 1;
 }
 
+/* 日历视图显示函数 */
+void Calendar_DateDisplay(Calendar* calendar)
+{
+   
+}
+
+/* 日历跳转模式显示函数 */
+void Calendar_SkipModeDisplay(Calendar* calendar)
+{
+    
+}

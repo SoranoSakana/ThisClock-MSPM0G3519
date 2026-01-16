@@ -5,6 +5,8 @@
 #define W16 16
 #define W8 8
 
+extern const unsigned char my_F8x8_Char[][8];
+
 typedef enum{
     FF32X32_NONE,  // "无"
     FF32X32_REC1,  // "记"

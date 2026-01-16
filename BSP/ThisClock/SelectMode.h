@@ -1,9 +1,7 @@
 #ifndef SELECTMODE_H
 #define SELECTMODE_H
 
-#include "bsp.h"
 #include "ClockComm.h"
-#include "oled_bmp.h"
 
 // 时钟模式枚举
 typedef enum{

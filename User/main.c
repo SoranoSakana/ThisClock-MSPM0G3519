@@ -1,6 +1,5 @@
 #include "ti_msp_dl_config.h"
 #include "bsp.h"
-#include "oled_bmp.h"
 #include "ThisClock.h"
 
 ThisClock clock;

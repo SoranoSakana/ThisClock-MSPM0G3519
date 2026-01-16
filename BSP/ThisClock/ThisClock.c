@@ -11,8 +11,12 @@ void ThisClock_Init(ThisClock *clock)
 
     /* 初始化基本时钟 */
     BasicClock_Init(&(clock->basic_clock), 2025, 12, 31, 23, 59, 52);
+
     /* 初始化秒表 */
     Watch_Init(&(clock->watch));
+
+    /* 初始化日历 */
+    Calendar_Init(&(clock->calendar), 2025, 12);
 }
 
 /* 在选择界面切换时钟预览模式 */
@@ -49,7 +53,7 @@ void ThisClock_PreviewModeSwitch(ThisClock *clock, MODE_SWITCH_DIR direction)
 void ThisClock_Mode_Select(ThisClock *clock)
 {
     // 渲染选择界面
-    OLED_DrawBMP(0, 0, 128, 8, clock->select_mode.mode_icon[clock->select_mode.preview_mode]);
+    OLED_DrawBMP(0, 0, 128, 8, clock->select_mode.mode_icon[clock->select_mode.preview_mode], INVERT_NO);
 }
 
 /* ----------------------- 基本时钟行为 ---------------------- */
@@ -78,8 +82,12 @@ void ThisClock_Mode_Alarm(ThisClock *clock)
 /* ----------------------- 日历模式行为 ---------------------- */
 void ThisClock_Mode_Calendar(ThisClock *clock)
 {
-    // 日历显示逻辑（占位，现用基础显示）
-    BasicClock_Display(&(clock->basic_clock));
+    // 日历显示
+    if(clock->calendar.interface == CALENDAR_VIEW_DATE)
+        Calendar_DateDisplay(&(clock->calendar));
+    
+    else if(clock->calendar.interface == CALENDAR_SKIP_MODE)
+        Calendar_SkipModeDisplay(&(clock->calendar));
 }
 
 /* ----------------------- 设置模式行为 ---------------------- */
@@ -172,14 +180,12 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
         switch(key_value)
         {   
         case 'A': // 切换到上一页记录
-            OLED_Clear();
-            if(--(clock->watch.current_page) < 1)
-                clock->watch.current_page = clock->watch.total_pages;
+            clock->watch.current_page = (clock->watch.current_page + clock->watch.total_pages - 2) % (clock->watch.total_pages) + 1;
+            clock->watch.roll_flag = ROLL_DOWN;
             break;  
         case 'B': // 切换到下一页记录
-            OLED_Clear();
-            if(++(clock->watch.current_page) > clock->watch.total_pages)
-                clock->watch.current_page = 1;
+            clock->watch.current_page = (clock->watch.current_page) % (clock->watch.total_pages) + 1;
+            clock->watch.roll_flag = ROLL_UP;
             break;
         case 'C': // 切换回计时界面
             OLED_Clear();

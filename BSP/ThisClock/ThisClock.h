@@ -4,6 +4,9 @@
 #include "SelectMode.h"
 #include "BasicClock.h"
 #include "Watch.h"
+#include "Alarm.h"
+#include "Calendar.h"
+#include "Setting.h"
 
 // 时钟结构体
 typedef struct{
@@ -11,6 +14,7 @@ typedef struct{
     SelectMode select_mode;
     BasicClock basic_clock;
     Watch watch;
+    Calendar calendar;
 }ThisClock;
 
 /* =================== Run-time Mode Handlers (周期 / 主循环调用) =================== */

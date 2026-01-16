@@ -66,4 +66,4 @@
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
   ..\Source\ti\driverlib\m0p\dl_systick.h ..\User\ti_msp_dl_config.h \
   ..\BSP\delay\delay.h ..\BSP\OLED\oled.h ..\BSP\OLED\oled_font.h \
-  ..\BSP\LED\LED.h ..\BSP\Keyboard\keyboard.h
+  ..\BSP\OLED\oled_bmp.h ..\BSP\LED\LED.h ..\BSP\Keyboard\keyboard.h

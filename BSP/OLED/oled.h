@@ -8,6 +8,7 @@
 #include "bsp.h"
 #include "ti_msp_dl_config.h"
 #include "oled_font.h"
+#include "oled_bmp.h"
 
 
 //-----------------OLED端口定义----------------
@@ -59,6 +60,15 @@
 #define X_WIDTH 128
 #define Y_WIDTH 64
 
+typedef enum{
+    INVERT_NO = 0,
+    INVERT_YES = 1
+}INVERT_MODE;
+
+// OLED屏幕缓冲数组：128列 x 8页，保存当前屏幕显示内容
+// 每个字节代表8个竖向像素，采用页寻址模式
+extern unsigned char OLED_Buffer[8][128];
+
 // OLED控制用函数
 void OLED_spi0_init(void);
 void OLED_WR_Byte(u8 dat, u8 cmd);
@@ -72,7 +82,7 @@ void OLED_ShowChar(u8 x, u8 y, u8 chr);
 void OLED_ShowNum(u8 x, u8 y, u32 num, u8 len, u8 size2);
 void OLED_ShowString(u8 x, u8 y, u8 *p);
 void OLED_Set_Pos(unsigned char x, unsigned char y);
-void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[]);
+void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[], u8 invert);
 
 
 /* 选择模式界面用到的显示函数 */
@@ -80,27 +90,33 @@ void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 
 /* 显示16*32数字或字符函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
-void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr);
+void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr, u8 invert);
 
 /* 显示多位16*32数字 */
-void OLED_Show16x32Num(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show16x32Num(u8 x0, u8 y0, u32 num, u8 digit, u8 invert);
 
 /* 显示16*16汉字与数字函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~6 */
-void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx);
+void OLED_Show16x16Char(u8 x0, u8 y0, my_F16x16_CharIdx char_idx, u8 invert);
 
 /* 显示多位16*16数字 */
-void OLED_Show16x16Num(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show16x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 invert);
 
 /* 显示8*16数字或字符函数,x0必须是0和16的倍数且x范围为0~120， y范围为0~6 */
-void OLED_Show8x16Char(u8 x0, u8 y0, u8 chr);
+void OLED_Show8x16Char(u8 x0, u8 y0, u8 chr, u8 invert);
 
 /* 显示多位8*16数字 */
-void OLED_Show8x16Num(u8 x0, u8 y0, u32 num, u8 digit);
+void OLED_Show8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 invert);
 
 /* 显示32*32数字或字符函数,x0必须是0和16的倍数且x范围为0~96， y范围为0~4 */
-void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx);
+void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx, u8 invert);
 
-
+// OLED缓冲读写接口
+// 获取缓冲中指定位置的字节
+u8 OLED_ReadBuffer(u8 page, u8 col);
+// 直接写入缓冲（不更新硬件）
+void OLED_WriteBuffer(u8 page, u8 col, u8 dat);
+// 获取整个缓冲的指针
+unsigned char* OLED_GetBuffer(void);
 
 
 #endif
