@@ -11,6 +11,7 @@
 "..\output\clockcomm.o"
 "..\output\watch.o"
 "..\output\calendar.o"
+"..\output\setting.o"
 "..\output\main.o"
 "..\output\ti_msp_dl_config.o"
 "..\output\dl_adc12.o"

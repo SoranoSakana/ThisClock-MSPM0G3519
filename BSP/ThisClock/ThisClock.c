@@ -10,13 +10,17 @@ void ThisClock_Init(ThisClock *clock)
     clock->current_mode = MODE_SELECT;
 
     /* 初始化基本时钟 */
-    BasicClock_Init(&(clock->basic_clock), 2025, 12, 31, 23, 59, 52);
+    BasicClock_Init(&(clock->basic_clock), 2026, 2, 15, 23, 59, 52);
 
     /* 初始化秒表 */
     Watch_Init(&(clock->watch));
 
     /* 初始化日历 */
-    Calendar_Init(&(clock->calendar), 2025, 12);
+    Calendar_Init(&(clock->calendar), 2026, 2);
+
+
+    /* 初始化设置 */
+    Setting_Init(&(clock->setting), &(clock->basic_clock));
 }
 
 /* 在选择界面切换时钟预览模式 */
@@ -31,8 +35,7 @@ void ThisClock_PreviewModeSwitch(ThisClock *clock, ROLL_FLAG direction)
         next_mode = clock->select_mode.preview_mode == MODE_SETTING ? MODE_CLOCK : clock->select_mode.preview_mode + 1;
         OLED_RollUpBMP(
             clock->select_mode.mode_icon[clock->select_mode.preview_mode],
-            clock->select_mode.mode_icon[next_mode]
-        );
+            clock->select_mode.mode_icon[next_mode]);
         clock->select_mode.preview_mode = next_mode;
     }
 
@@ -42,14 +45,21 @@ void ThisClock_PreviewModeSwitch(ThisClock *clock, ROLL_FLAG direction)
         next_mode = clock->select_mode.preview_mode == MODE_CLOCK ? MODE_SETTING : clock->select_mode.preview_mode - 1;
         OLED_RollDownBMP(
             clock->select_mode.mode_icon[next_mode],
-            clock->select_mode.mode_icon[clock->select_mode.preview_mode]
-        );
+            clock->select_mode.mode_icon[clock->select_mode.preview_mode]);
         clock->select_mode.preview_mode = next_mode;
     }
 }
 
-/* =================== Run-time Mode Handlers (周期 / 主循环调用) =================== */
-/* 模式处理函数（按 CLOCK_MODE 顺序） */
+/* =========================================================================================== 
+*
+*
+*                        Run-time Mode Handlers (周期 / 主循环调用)
+*                              模式处理函数（按 CLOCK_MODE 顺序） 
+*
+*
+* ============================================================================================ */
+
+
 
 /* ----------------------- 选择界面行为 ---------------------- */
 void ThisClock_Mode_Select(ThisClock *clock)
@@ -69,9 +79,9 @@ void ThisClock_Mode_Clock(ThisClock *clock)
 void ThisClock_Mode_Watch(ThisClock *clock)
 {
     // 秒表显示
-    if(clock->watch.interface == WATCH_KEEPTIME) // 计时界面
+    if (clock->watch.interface == WATCH_KEEPTIME) // 计时界面
         Watch_KeeptimeDisplay(&(clock->watch));
-    else if(clock->watch.interface == WATCH_REC) // 记录界面
+    else if (clock->watch.interface == WATCH_REC) // 记录界面
         Watch_RecDisplay(&(clock->watch));
 }
 
@@ -85,16 +95,19 @@ void ThisClock_Mode_Alarm(ThisClock *clock)
 void ThisClock_Mode_Calendar(ThisClock *clock)
 {
     // 日历显示
-    if(clock->calendar.interface == CALENDAR_VIEW_DATE)      // 日期视图界面
+    if (clock->calendar.interface == CALENDAR_VIEW_DATE) // 日期视图界面
         Calendar_DateDisplay(&(clock->calendar), &(clock->basic_clock.date));
-    else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 跳转模式界面
+    else if (clock->calendar.interface == CALENDAR_SKIP_MODE) // 跳转模式界面
         Calendar_SkipModeDisplay(&(clock->calendar));
 }
 
 /* ----------------------- 设置模式行为 ---------------------- */
 void ThisClock_Mode_Setting(ThisClock *clock)
 {
-    // 设置界面处理（占位）
+    if (clock->setting.detail == SETTING_PREVIEW)
+        Setting_PreviewDisplay(&(clock->setting), &(clock->basic_clock));
+    else
+        Setting_DetailDisplay(&(clock->setting), &(clock->basic_clock));
 }
 
 /* 按 CLOCK_MODE 索引的导出函数数组（可在主循环中直接索引并调用） */
@@ -119,26 +132,32 @@ void ThisClock_HandleCurrentMode(ThisClock *clock)
     }
 }
 
-/* =================== Event-driven Key Handlers (按键事件处理) =================== */
-/* 模式按键处理函数（按 CLOCK_MODE 顺序） */
-/* ----------------------- 选择模式按键处理 ---------------------- */
+/* =========================================================================================== 
+*
+*
+*                        Event-driven Key Handlers (按键事件处理)
+*                              模式按键处理函数（按 CLOCK_MODE 顺序）
+*
+*
+* ============================================================================================ */
+
 void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
 {
-    switch(key_value)
+    switch (key_value)
     {
     case 'A': // 切换上一个预览模式
         ThisClock_PreviewModeSwitch(clock, ROLL_UP);
-        break;      
+        break;
     case 'B': // 切换下一个预览模式
         ThisClock_PreviewModeSwitch(clock, ROLL_DOWN);
         break;
-    case 'C': // 确认进入预览模式   
+    case 'C': // 确认进入预览模式
         OLED_Clear();
         clock->current_mode = clock->select_mode.preview_mode;
         break;
     default:
         break;
-    }   
+    }
 }
 
 /* ----------------------- 基本时钟按键处理 ---------------------- */
@@ -154,18 +173,18 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
 {
     if (clock->watch.interface == WATCH_KEEPTIME) // 在计时界面
     {
-        switch(key_value)
+        switch (key_value)
         {
         case 'A': // 启动/暂停秒表
             Watch_RunStop(&(clock->watch));
             break;
         case 'B': // 重置秒表
-            Watch_Reset(&(clock->watch));  
+            Watch_Reset(&(clock->watch));
             break;
         case 'C': // 切换到记录界面
             OLED_Clear();
             clock->watch.interface = WATCH_REC;
-            break;  
+            break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
             break;
@@ -173,17 +192,17 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
             break;
         }
         // 记录当前时间
-        if (UserKey_Valid() && clock->watch.running_state == WATCH_RUN)  
+        if (UserKey_Valid() && clock->watch.running_state == WATCH_RUN)
             Watch_Record(&(clock->watch));
     }
-    else if (clock->watch.interface == WATCH_REC)      // 在记录界面
+    else if (clock->watch.interface == WATCH_REC) // 在记录界面
     {
-        switch(key_value)
-        {   
+        switch (key_value)
+        {
         case 'A': // 切换到上一页记录
             clock->watch.current_page = (clock->watch.current_page + clock->watch.total_pages - 2) % (clock->watch.total_pages) + 1;
             clock->watch.roll_flag = ROLL_DOWN;
-            break;  
+            break;
         case 'B': // 切换到下一页记录
             clock->watch.current_page = (clock->watch.current_page) % (clock->watch.total_pages) + 1;
             clock->watch.roll_flag = ROLL_UP;
@@ -197,7 +216,7 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
             break;
         }
         // 删除所有记录
-        if (UserKey_Valid())  
+        if (UserKey_Valid())
         {
             OLED_Clear();
             Watch_DeleteAllRecords(&(clock->watch));
@@ -216,69 +235,72 @@ void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
 /* ----------------------- 日历模式按键处理 ---------------------- */
 void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
 {
-    if(clock->calendar.interface == CALENDAR_VIEW_DATE) // 在日期视图界面
+    if (clock->calendar.interface == CALENDAR_VIEW_DATE) // 在日期视图界面
     {
-        switch(key_value)
+        switch (key_value)
         {
         case 'A': // 切换到上一个月/上半月
             clock->calendar.roll_flag = ROLL_DOWN;
             // 如果是下半月则切换到上半月，且月份不变
-            if(clock->calendar.page_mode== SECOND_HALF) 
+            if (clock->calendar.page_mode == SECOND_HALF)
                 clock->calendar.page_mode = FIRST_HALF;
             else // 否则切换到上一个月的下半月
             {
                 clock->calendar.base_date.month--;
                 Calendar_DateCheck(&(clock->calendar.base_date));
                 clock->calendar.page_mode = SECOND_HALF;
-            } 
-            break;      
+            }
+            break;
         case 'B': // 切换到下一个月/下半月
-           clock->calendar.roll_flag = ROLL_UP;
+            clock->calendar.roll_flag = ROLL_UP;
             // 如果是上半月则切换到下半月，且月份不变
-            if(clock->calendar.page_mode== FIRST_HALF) 
+            if (clock->calendar.page_mode == FIRST_HALF)
                 clock->calendar.page_mode = SECOND_HALF;
             else // 否则切换到下一个月的上半月
             {
                 clock->calendar.base_date.month++;
                 Calendar_DateCheck(&(clock->calendar.base_date));
                 clock->calendar.page_mode = FIRST_HALF;
-            } 
+            }
             break;
         case 'C': // 进入跳转模式
             OLED_Clear();
             clock->calendar.interface = CALENDAR_SKIP_MODE;
-             // 初始化跳转模式
+            // 初始化跳转模式
             clock->calendar.skip_date = clock->calendar.base_date;
             clock->calendar.skip_select = SKIP_YEAR;
             clock->calendar.skip_year_digit = 0;
             clock->calendar.skip_month_digit = 0;
-            break;  
+            break;
         case 'D': // 返回选择模式
+            Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
+            clock->calendar.interface = CALENDAR_VIEW_DATE;
+            clock->calendar.roll_flag = ROLL_DOWN;
+            clock->calendar.page_mode = FIRST_HALF;
             clock->current_mode = MODE_SELECT;
             break;
         default:
             break;
-        }   
-        if (UserKey_Valid())  // 跳转回当前月份的日历视图
+        }
+        if (UserKey_Valid()) // 跳转回当前月份的日历视图
         {
             OLED_Clear();
             Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
             clock->calendar.page_mode = FIRST_HALF;
             clock->calendar.roll_flag = ROLL_DOWN;
         }
-
     }
-    else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 在跳转模式界面
+    else if (clock->calendar.interface == CALENDAR_SKIP_MODE) // 在跳转模式界面
     {
-        switch(key_value)
+        switch (key_value)
         {
         case 'A': // 切换修改项（年/月）
-            if(clock->calendar.skip_select == SKIP_YEAR)
+            if (clock->calendar.skip_select == SKIP_YEAR)
                 clock->calendar.skip_select = SKIP_MONTH;
             else
                 clock->calendar.skip_select = SKIP_YEAR;
             break;
-        case 'B': // 确认跳转到指定年份和月份 
+        case 'B': // 确认跳转到指定年份和月份
             OLED_Clear();
             Calendar_SetBaseDate(&(clock->calendar), clock->calendar.skip_date.year, clock->calendar.skip_date.month);
             clock->calendar.interface = CALENDAR_VIEW_DATE;
@@ -288,27 +310,93 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
         case 'C': // 返回日期视图界面
             OLED_Clear();
             clock->calendar.interface = CALENDAR_VIEW_DATE;
-            break;  
+            break;
         case 'D': // 返回选择模式
+            Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
+            clock->calendar.interface = CALENDAR_VIEW_DATE;
+            clock->calendar.roll_flag = ROLL_DOWN;
+            clock->calendar.page_mode = FIRST_HALF;
             clock->current_mode = MODE_SELECT;
             break;
         default:
             break;
-        }   
-        // 输入跳转时间
+            // 输入跳转时间
+        }
         Calendar_SkipModeInput(&(clock->calendar), key_value);
     }
 }
 
-/* ----------------------- 设置模式按键处理 ---------------------- */
+/* ------------------------- 设置模式按键处理 -------------------------- */
 void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
 {
-    // Setting 模式按键处理（占位）
-    if (key_value == 'D')
-        clock->current_mode = MODE_SELECT;
+    if (clock->setting.detail == SETTING_PREVIEW) // 在预览设置界面
+    {
+        switch (key_value)
+        {
+        case 'A': // 切换到上一设置项（日期/时间/格式）
+            if (--(clock->setting.mode) < SETTING_TIME)
+                clock->setting.mode = SETTING_FORMAT;
+            break;
+        case 'B': // 切换到下一设置项（日期/时间/格式）
+            if (++(clock->setting.mode) >= SETTING_MAX)
+                clock->setting.mode = SETTING_TIME;
+            break;
+        case 'C': // 进入设置详情
+            if (clock->setting.mode == SETTING_TIME)
+            {
+                clock->setting.detail = SETTING_DETAIL_TIME;
+                clock->setting.set_time = clock->basic_clock.time;
+                clock->setting.set_item = SET_ITEM_NONE;
+                OLED_Clear();
+            }
+            else if (clock->setting.mode == SETTING_DATE)
+            {
+                clock->setting.detail = SETTING_DETAIL_DATE;
+                clock->setting.set_date = clock->basic_clock.date;
+                OLED_Clear();
+            }
+            else if (clock->setting.mode == SETTING_FORMAT)
+                clock->basic_clock.format = (clock->basic_clock.format == FORMAT_24H) ? FORMAT_12H : FORMAT_24H;
+                clock->setting.session = clock->basic_clock.time.hour >= 12 ? SESSION_PM : SESSION_AM;
+                clock->setting.hour_12 = clock->basic_clock.time.hour <= 12 ? clock->basic_clock.time.hour : clock->basic_clock.time.hour - 12;
+            break;
+        case 'D': // 返回选择模式
+            OLED_Clear();
+            clock->current_mode = MODE_SELECT;
+            clock->setting.detail = SETTING_PREVIEW;
+            break;
+        default:
+            break;
+        }
+    }
+    else {// 在设置详情界面
+        switch(clock->setting.detail)
+        {
+        case SETTING_DETAIL_TIME: // 在时间设置详情界面
+            Setting_TimeInput(&(clock->setting), &(clock->basic_clock), key_value);
+            break;
+        case SETTING_DETAIL_DATE: // 在日期设置详情界面
+            Setting_DateInput(&(clock->setting), &(clock->basic_clock), key_value);
+            break;
+        default:
+            break;
+        }
+        if(key_value == 'C') // 返回预览设置界面
+        {
+            OLED_Clear();
+            clock->setting.detail = SETTING_PREVIEW;
+            clock->setting.set_item = SET_ITEM_NONE;
+        }   
+        else if(key_value == 'D') // 退出设置模式
+        {
+            OLED_Clear();
+            clock->setting.detail = SETTING_PREVIEW;
+            clock->current_mode = MODE_SELECT;
+        }
+    }
 }
 
-/* 按 CLOCK_MODE 索引的按键处理数组（事件分发使用） */
+/* ------------------------ 按 CLOCK_MODE 索引的按键处理数组（事件分发使用）------------------------ */
 ModeKeyHandler ThisClock_ModeKeyHandlers[MODE_COUNT] = {
     ThisClock_KeyHandler_Select,
     ThisClock_KeyHandler_Clock,

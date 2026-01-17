@@ -3,10 +3,16 @@
 
 #include "ClockComm.h"
 
+typedef enum{
+    FORMAT_24H, // 24小时格式
+    FORMAT_12H, // 12小时格式
+}TIME_FORMAT;
+
 /* 基础时钟结构体 */
 typedef struct{
     Time time;
     Date date;
+    TIME_FORMAT format;
 } BasicClock;
 
 /* 时钟初始化函数 */

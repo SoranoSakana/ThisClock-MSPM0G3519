@@ -15,6 +15,7 @@ typedef struct{
     BasicClock basic_clock;
     Watch watch;
     Calendar calendar;
+    Setting setting;
 }ThisClock;
 
 /* =================== Run-time Mode Handlers (周期 / 主循环调用) =================== */

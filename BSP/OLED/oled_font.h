@@ -31,6 +31,16 @@ typedef enum{
     F16X16_WEEK,    // "周"
     F16X16_COMM,    // "公"
     F16X16_CLD,     // "历"
+    F16X16_NOON,    // "午"
+    F16X16_BEFORE,  // "前"
+    F16X16_AFTER,   // "后"
+    F16X16_TIME1,   // "时"
+    F16X16_TIME2,   // "间"
+    F16X16_DATE,    // "期"
+    F16X16_FORMAT1, // "格"
+    F16X16_FORMAT2, // "式"
+    F16X16_SET1,    // "设"
+    F16X16_SET2,    // "定"
     F16X16_ARROW_RIGHT, // ">>"
     F16X16_BAR,  
     F16X16_EMPTY,
