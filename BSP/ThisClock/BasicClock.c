@@ -31,7 +31,8 @@ void BasicClock_Update(BasicClock *clock)
     clock->date.day = 1;                                 // 更新日期                                                                 
     if (++(clock->date.month) <= 12) return;
     clock->date.month = 1;                               // 更新月份
-    clock->date.year++;                                  // 更新年份
+    if(++(clock->date.year) > 9999) 
+    clock->date.year = 1600;                             // 更新年份
 }
 
 /* 时钟设置时间函数 */

@@ -318,21 +318,24 @@ void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 }
 
 /* 屏幕部分页上滑，只接受128*64的bmp */
-void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page)
+void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x)
 {
 	// 超限检查
-	if(start_page >= end_page)
+	if(start_page >= end_page || start_x >= end_x)
 		return;
 	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
 		return;
+	if(start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
+		return;
+
 
 	u8 roll_page = 0;
 	for (roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
 	{
 		for (int y = start_page; y < end_page; y++)
 		{
-			OLED_Set_Pos(0, y);
-			for (int x = 0; x < 128; x++)
+			OLED_Set_Pos(start_x, y);
+			for (int x = start_x; x < end_x; x++)
 			{
 				if (y + roll_page < end_page)
 					OLED_WR_Byte(bmp_up[x + 128 * (y + roll_page)], OLED_DATA);
@@ -345,12 +348,14 @@ void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_
 }
 
 /* 屏幕部分页下滑，只接受128*64的bmp */
-void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page)
+void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x)
 {
 	// 超限检查
-	if(start_page >= end_page)
+	if(start_page >= end_page || start_x >= end_x)
 		return;
 	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
+		return;
+	if(start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
 		return;
 
 	u8 roll_page = 0;
@@ -358,8 +363,8 @@ void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 star
 	{
 		for (int y = start_page; y < end_page; y++)
 		{
-			OLED_Set_Pos(0, y);
-			for (int x = 0; x < 128; x++)
+			OLED_Set_Pos(start_x, y);
+			for (int x = start_x; x < end_x; x++)
 			{
 				if (y - roll_page < start_page)
 					OLED_WR_Byte(bmp_up[x + 128 * ((y - roll_page) + (end_page - start_page))], OLED_DATA);

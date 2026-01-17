@@ -3,9 +3,12 @@
 
 #include "ClockComm.h"
 
-/* 设置模式接口占位 */
+typedef struct{
+    /* data */
+}Setting;
+
+/* 设置模式初始化 */
 void Setting_Init(void);
-void Setting_Handle(void);
 
 #endif
 

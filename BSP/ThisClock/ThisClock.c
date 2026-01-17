@@ -86,7 +86,7 @@ void ThisClock_Mode_Calendar(ThisClock *clock)
 {
     // 日历显示
     if(clock->calendar.interface == CALENDAR_VIEW_DATE)      // 日期视图界面
-        Calendar_DateDisplay(&(clock->calendar));
+        Calendar_DateDisplay(&(clock->calendar), &(clock->basic_clock.date));
     else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 跳转模式界面
         Calendar_SkipModeDisplay(&(clock->calendar));
 }
@@ -222,35 +222,36 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
         {
         case 'A': // 切换到上一个月/上半月
             clock->calendar.roll_flag = ROLL_DOWN;
-            if(clock->calendar.page_mode== SECOND_HALF) // 如果是下半月则切换到上半月，且月份不变
+            // 如果是下半月则切换到上半月，且月份不变
+            if(clock->calendar.page_mode== SECOND_HALF) 
                 clock->calendar.page_mode = FIRST_HALF;
             else // 否则切换到上一个月的下半月
             {
-                if(--(clock->calendar.base_date.month) <= 0)
-                {
-                    clock->calendar.base_date.month = 12;
-                    clock->calendar.base_date.year--;
-                }
+                clock->calendar.base_date.month--;
+                Calendar_DateCheck(&(clock->calendar.base_date));
                 clock->calendar.page_mode = SECOND_HALF;
             } 
             break;      
         case 'B': // 切换到下一个月/下半月
            clock->calendar.roll_flag = ROLL_UP;
-            if(clock->calendar.page_mode== FIRST_HALF) // 如果是上半月则切换到下半月，且月份不变
+            // 如果是上半月则切换到下半月，且月份不变
+            if(clock->calendar.page_mode== FIRST_HALF) 
                 clock->calendar.page_mode = SECOND_HALF;
             else // 否则切换到下一个月的上半月
             {
-                if(++(clock->calendar.base_date.month) > 12)
-                {
-                    clock->calendar.base_date.month = 1;
-                    clock->calendar.base_date.year++;
-                }
+                clock->calendar.base_date.month++;
+                Calendar_DateCheck(&(clock->calendar.base_date));
                 clock->calendar.page_mode = FIRST_HALF;
             } 
             break;
         case 'C': // 进入跳转模式
             OLED_Clear();
             clock->calendar.interface = CALENDAR_SKIP_MODE;
+             // 初始化跳转模式
+            clock->calendar.skip_date = clock->calendar.base_date;
+            clock->calendar.skip_select = SKIP_YEAR;
+            clock->calendar.skip_year_digit = 0;
+            clock->calendar.skip_month_digit = 0;
             break;  
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
@@ -258,12 +259,33 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
         default:
             break;
         }   
+        if (UserKey_Valid())  // 跳转回当前月份的日历视图
+        {
+            OLED_Clear();
+            Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
+            clock->calendar.page_mode = FIRST_HALF;
+            clock->calendar.roll_flag = ROLL_DOWN;
+        }
+
     }
     else if(clock->calendar.interface == CALENDAR_SKIP_MODE) // 在跳转模式界面
     {
         switch(key_value)
         {
-        case 'C': // 确认跳转到指定月份
+        case 'A': // 切换修改项（年/月）
+            if(clock->calendar.skip_select == SKIP_YEAR)
+                clock->calendar.skip_select = SKIP_MONTH;
+            else
+                clock->calendar.skip_select = SKIP_YEAR;
+            break;
+        case 'B': // 确认跳转到指定年份和月份 
+            OLED_Clear();
+            Calendar_SetBaseDate(&(clock->calendar), clock->calendar.skip_date.year, clock->calendar.skip_date.month);
+            clock->calendar.interface = CALENDAR_VIEW_DATE;
+            clock->calendar.roll_flag = ROLL_DOWN;
+            clock->calendar.page_mode = FIRST_HALF;
+            break;
+        case 'C': // 返回日期视图界面
             OLED_Clear();
             clock->calendar.interface = CALENDAR_VIEW_DATE;
             break;  
@@ -273,6 +295,8 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
         default:
             break;
         }   
+        // 输入跳转时间
+        Calendar_SkipModeInput(&(clock->calendar), key_value);
     }
 }
 

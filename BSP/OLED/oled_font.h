@@ -31,6 +31,7 @@ typedef enum{
     F16X16_WEEK,    // "周"
     F16X16_COMM,    // "公"
     F16X16_CLD,     // "历"
+    F16X16_ARROW_RIGHT, // ">>"
     F16X16_BAR,  
     F16X16_EMPTY,
     F16X16_DAY = F16X16_SUN

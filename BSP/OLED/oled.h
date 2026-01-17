@@ -84,16 +84,19 @@ void OLED_ShowString(u8 x, u8 y, u8 *p);
 void OLED_Set_Pos(unsigned char x, unsigned char y);
 void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[], u8 invert);
 
+// m^n函数
+u32 oled_pow(u8 m, u8 n);
+
 
 /* 选择模式界面用到的显示函数 */
 void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[]);
 
 /* 屏幕部分页上滑，只接受128*64的bmp */
-void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page);
+void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x);
 
 /* 屏幕部分页下滑，只接受128*64的bmp */
-void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page);
+void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x);
 
 /* 显示16*32数字或字符函数,x0必须是0和16的倍数且x范围为0~112， y范围为0~4 */
 void OLED_Show16x32Char(u8 x0, u8 y0, u8 chr, u8 invert);
