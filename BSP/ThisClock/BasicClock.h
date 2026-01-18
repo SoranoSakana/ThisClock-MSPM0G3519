@@ -23,7 +23,6 @@ void BasicClock_Update(BasicClock* clock);
 void BasicClock_SetTime(BasicClock* clock, u8 hour, u8 minute, u8 second);
 /* 时钟设置日期函数 */
 void BasicClock_SetDate(BasicClock* clock, u32 year, u8 month, u8 day);
-
 /* 时钟显示函数 */
 void BasicClock_Display(BasicClock* clock);
 

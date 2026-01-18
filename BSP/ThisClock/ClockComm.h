@@ -25,6 +25,12 @@ typedef enum{
     ROLL_DISABLE
 }ROLL_FLAG;
 
+/* 12小时制上下午标志 */
+typedef enum{
+    SESSION_AM,
+    SESSION_PM
+}SESSION;
+
 
 /* 工具函数 - 日历计算 */
 bool isLeapYear(u32 year);

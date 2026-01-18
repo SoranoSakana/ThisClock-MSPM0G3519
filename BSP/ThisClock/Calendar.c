@@ -141,28 +141,15 @@ void Calendar_SkipModeDisplay(Calendar* calendar)
     OLED_Show16x16Char(7*W16, 4, F16X16_MONTH, INVERT_NO); // 显示“月”字符
 
     // 显示当前正在修改的选项
-    u8 t, temp;
     switch(calendar->skip_select)
     {
     case SKIP_YEAR:
-        OLED_Show16x16Char(1*W16, 2, F16X16_ARROW_RIGHT, INVERT_NO); // 显示箭头
-	    for (t = 0; t < 4; t++)
-	    {
-		    temp = (calendar->skip_date.year / oled_pow(10, 3 - t)) % 10;
-            INVERT_MODE eninvert = (t == calendar->skip_year_digit) ? INVERT_YES : INVERT_NO; // 选中位反色显示
-		    OLED_Show16x16Char(2*W16 + W16 * t, 2, (u8)temp, eninvert);
-	    }
+	    OLED_ShowEdit16x16Num(2*W16, 4, calendar->skip_date.year, 4, calendar->skip_year_digit);
         OLED_Show16x16Char(1*W16, 4, F16X16_EMPTY, INVERT_NO); // 清除箭头
         OLED_Show16x16Num(2*W16, 4, calendar->skip_date.month, 2, INVERT_NO);
         break;
     case SKIP_MONTH:
-        OLED_Show16x16Char(1*W16, 4, F16X16_ARROW_RIGHT, INVERT_NO); // 显示箭头
-        for (t = 0; t < 2; t++)
-	    {
-		    temp = (calendar->skip_date.month / oled_pow(10, 1 - t)) % 10;
-            INVERT_MODE eninvert = (t == calendar->skip_month_digit) ? INVERT_YES : INVERT_NO; // 选中位反色显示
-		    OLED_Show16x16Char(2*W16 + W16 * t, 4, (u8)temp, eninvert);
-	    }
+	    OLED_ShowEdit16x16Num(2*W16, 4, calendar->skip_date.year, 4, calendar->skip_year_digit);
         OLED_Show16x16Char(1*W16, 2, F16X16_EMPTY, INVERT_NO); // 清除箭头
         OLED_Show16x16Num(2*W16, 2, calendar->skip_date.year, 4, INVERT_NO);
         break;

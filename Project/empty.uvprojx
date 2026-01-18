@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>__MSPM0G3519__</Define>
               <Undefine></Undefine>
-              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED;..\BSP\ThisClock;..\BSP\Keyboard;..\BSP\LED</IncludePath>
+              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED;..\BSP\ThisClock;..\BSP\Keyboard;..\BSP\LED;..\BSP\my_dsp</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -453,6 +453,16 @@
               <FileName>Setting.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\ThisClock\Setting.c</FilePath>
+            </File>
+            <File>
+              <FileName>linked_list.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\my_dsp\linked_list.c</FilePath>
+            </File>
+            <File>
+              <FileName>Alarm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\Alarm.c</FilePath>
             </File>
           </Files>
         </Group>

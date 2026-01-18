@@ -2,6 +2,7 @@
 #define ALARM_H
 
 #include "ClockComm.h"
+#include "BasicClock.h"
 #define ALARM_MAX_NUM 3
 #define ALARM_SET_ITEM_MAX 4
 
@@ -31,19 +32,22 @@ typedef enum{
 
 /* 单个闹铃结构体 */
 typedef struct{
-    Time time;
-    ALARM_STATUS status;
-    ALARM_SOUND_STATUS sound_status;
-    ALARM_MODE mode;
-    bool weekday[8];
+    Time time;                          // 闹钟时间
+    ALARM_STATUS status;                // 闹铃启动/关闭状态
+    ALARM_SOUND_STATUS sound_status;    // 闹铃响铃状态(响/不响) 
+    ALARM_MODE mode;                    // 闹铃响铃模式(单次响/重复响)
+    bool weekday[8];                    // 闹钟重复设置(周一至周日)
+    u8 hour12;                          // 闹钟时间的小时(12小时制)
+    SESSION session;                    // 12小时制上下午标志
 }ALARM_CLOCK;
 
 /* 闹钟设置项枚举 */
 typedef enum{
-    ALARM_TIME,
-    ALARM_STATUS,
-    ALARM_MODE,
-    ALARM_WEEKDAY,
+    ALARM_SET_TIME,
+    ALARM_SET_STATUS,
+    ALARM_SET_MODE,
+    ALARM_SET_WEEKDAY,
+    ALARM_SET_DELETE
 }ALARM_SET_ITEM;
 
 /* 闹钟设置项详情枚举 */
@@ -53,6 +57,13 @@ typedef enum{
     ALARM_DETAIL_WEEKDAY
 }ALARM_SET_DETAIL;
 
+/* 闹钟时间设置项枚举 */
+typedef enum{
+    ALARM_SET_HOUR,
+    ALARM_SET_MINUTE,
+    ALARM_SET_SESSION,
+}ALARM_SET_TIME_ITEM;
+
 /* 闹钟模式结构体 */
 typedef struct{
     ALARM_INTERFACE interface;                // 当前界面
@@ -61,17 +72,26 @@ typedef struct{
     u8 current_alarm;                         // 当前选中的闹钟索引
     ALARM_SET_ITEM set_item;                  // 当前选中的设置项
     ALARM_SET_DETAIL set_detail;              // 当前设置项的详细状态
-    u8 current_alarm_hour12;                  // 当前选中的闹钟时间(12小时制)
+    bool create;                              // 是否创建新闹钟
+    ALARM_SET_TIME_ITEM set_time_item;        // 当前时间设置项
+    u8 set_digit;                             // 当前时间设置项的位
+    u8 set_weekday;                           // 当前星期设置项
 }Alarm;
 
 /* 单个闹钟初始化 */
 void Alarm_Clock_Init(ALARM_CLOCK* alarm_clock);
 
+/* 单个闹钟12小时制下小时生成 */
+void Alarm_Clock_GenHour12(ALARM_CLOCK* alarm_clock);
+
+/* 生成闹钟模式中所有闹钟的12小时制下小时 */
+void Alarm_GenHour12(Alarm* alarm);
+
 /* 闹钟模式初始化 */
-void Alarm_Init(Alarm* alarm);
+void Alarm_Init(Alarm* alarm);  
 
 /* 闹钟预览界面显示 */
-void Alarm_PreviewDisplay(Alarm* alarm);
+void Alarm_PreviewDisplay(Alarm* alarm, BasicClock* clock);
 
 /* 闹钟设置界面显示 */
 void Alarm_SetDisplay(Alarm* alarm);
@@ -80,10 +100,10 @@ void Alarm_SetDisplay(Alarm* alarm);
 void Alarm_TimeSetDisplay(Alarm* alarm, BasicClock* clock);
 
 /* 闹钟时间设置 */
-void Alarm_TimeSet(Alarm* alarm, u8 key_value);
+void Alarm_TimeSet(Alarm* alarm, BasicClock* clock, u8 key_value);
 
 /* 闹钟星期设置界面显示 */
-void Alarm_WeekdaySetDisplay(Alarm* alarm);
+void Alarm_WeekdaySetDisplay(Alarm* alarm, BasicClock* clock);
 
 /* 闹钟星期设置 */
 void Alarm_WeekdaySet(Alarm* alarm, u8 key_value);

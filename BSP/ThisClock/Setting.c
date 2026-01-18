@@ -19,6 +19,18 @@ void Setting_Init(Setting *setting, BasicClock *clock)
 }
 
 /**
+ * @brief 设置时间在12小时制下的生成
+ * @param setting 指向设置结构体的指针，用于修改当前设置的12小时制时间
+ * @param clock 指向基础时钟结构体的指针，用于获取当前时间和日期
+ * @return 无返回值
+ */
+void Setting_GenHour12(Setting *setting, BasicClock *clock)
+{
+    setting->session = clock->time.hour >= 12 ? SESSION_PM : SESSION_AM;
+    setting->hour_12 = clock->time.hour <= 12 ? clock->time.hour : clock->time.hour - 12;
+}
+
+/**
  * @brief 设置模式预览显示
  * @param setting 指向设置结构体的指针，用于获取当前设置状态
  * @param clock 指向基础时钟结构体的指针，用于获取当前时间和日期
@@ -54,7 +66,7 @@ void Setting_PreviewDisplay(Setting *setting, BasicClock *clock)
     // 根据当前模式在对应行显示右箭头，其他行显示空白
     for (int i = 1; i < SETTING_MAX; i++)
         if (i == setting->mode)
-            OLED_Show16x16Char(0, i * 2, F16X16_ARROW_RIGHT, INVERT_NO);
+            OLED_Show16x16Char(0, i * 2, F16X16_ARROW_RIGHT1, INVERT_NO);
         else
             OLED_Show16x16Char(0, i * 2, F16X16_EMPTY, INVERT_NO);
 
@@ -132,7 +144,6 @@ void Setting_DetailDisplay(Setting *setting, BasicClock *clock)
         else if (clock->format == FORMAT_12H)
         {
             // 12小时制时间设置界面
-            u8 t, temp;
             switch (setting->set_item)
             {
             case SET_ITEM_NONE:

@@ -6,9 +6,9 @@
 
 typedef enum{
     SETTING_TIME = 1,   // 时间设置
-    SETTING_DATE,   // 日期设置
-    SETTING_FORMAT, // 时间格式设置
-    SETTING_MAX     // 最大设置项数
+    SETTING_DATE,       // 日期设置
+    SETTING_FORMAT,     // 时间格式设置
+    SETTING_MAX         // 最大设置项数
 }SETTING_MODE;
 
 typedef enum{
@@ -28,10 +28,6 @@ typedef enum{
     SET_ITEM_DAY,      // 日
 }SET_ITEM;
 
-typedef enum{
-    SESSION_AM,
-    SESSION_PM
-}SESSION;
 
 typedef struct{
     Date set_date;
@@ -46,6 +42,9 @@ typedef struct{
 
 /* 设置模式初始化 */
 void Setting_Init(Setting *setting, BasicClock *clock);
+
+/* 设置时间在12小时制下的生成 */
+void Setting_GenHour12(Setting *setting, BasicClock *clock);
 
 /* 设置模式预览显示 */
 void Setting_PreviewDisplay(Setting *setting, BasicClock *clock);

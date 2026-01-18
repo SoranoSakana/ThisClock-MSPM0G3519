@@ -64,6 +64,7 @@
   ..\Source\ti\driverlib\dl_vref.h ..\Source\ti\driverlib\dl_wwdt.h \
   ..\Source\ti\driverlib\m0p\dl_interrupt.h \
   ..\Source\ti\driverlib\m0p\dl_systick.h ..\BSP\bsp.h \
+  ..\BSP\my_dsp\my_dsp.h ..\BSP\my_dsp\linked_list.h \
   ..\BSP\delay\delay.h ..\BSP\OLED\oled.h ..\BSP\OLED\oled_font.h \
   ..\BSP\OLED\oled_bmp.h ..\BSP\LED\LED.h ..\BSP\Keyboard\keyboard.h \
   ..\BSP\ThisClock\ThisClock.h ..\BSP\ThisClock\SelectMode.h \

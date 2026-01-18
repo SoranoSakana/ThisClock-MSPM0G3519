@@ -459,28 +459,10 @@ void OLED_Show16x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 invert)
 	}
 
 	u8 t, temp;
-	u8 enshow = 0;
-	u8 fill_byte = invert ? 0xFF : 0x00;
 	for (t = 0; t < digit; t++)
 	{
 		temp = (num / oled_pow(10, digit - t - 1)) % 10;
-		if (enshow == 0 && t < (digit - 1))
-		{
-			if (temp == 0)
-			{
-				// 前导0 -> 清空或填充对应16x16区域（对每页一次性写入 W16 个字节）
-				for (u8 py = y0; py < y0 + 2; py++)
-				{
-					OLED_Set_Pos(x0 + W16 * t, py);
-					for (u8 i = 0; i < W16; i++)
-						OLED_WR_Byte(fill_byte, OLED_DATA);
-				}
-				continue;
-			}
-			else
-				enshow = 1;
-		}
-		// 显示数字
+		// 始终显示每一位（包括前导0）
 		OLED_Show16x16Char(x0 + W16 * t, y0, (my_F16x16_CharIdx)temp, invert);
 	}
 }

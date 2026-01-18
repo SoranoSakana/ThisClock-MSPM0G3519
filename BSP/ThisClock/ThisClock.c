@@ -118,7 +118,7 @@ void ThisClock_Mode_Alarm(ThisClock *clock)
     else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_TIME)
         Alarm_TimeSetDisplay(&(clock->alarm), &(clock->basic_clock));
     else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_WEEKDAY)
-        Alarm_WeekdaySetDisplay(&(clock->alarm));
+        Alarm_WeekdaySetDisplay(&(clock->alarm), &(clock->basic_clock));
 }
 
 /* ----------------------- 日历模式行为 ---------------------- */
@@ -292,115 +292,186 @@ void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
     {
         switch (key_value)
         {
-        case 'A': // 切换下一个闹钟
+        // 切换上一个闹钟
+        case 'A':
+            if (clock->alarm.alarm_num > 0)
+            {
+                if (clock->alarm.current_alarm == 0)
+                    clock->alarm.current_alarm = clock->alarm.alarm_num - 1; // 从第0个跳转到最后一个
+                else
+                    clock->alarm.current_alarm--; // 其他情况直接减1
+            }
+            else // 没有闹钟时操作无效
+            {
+            }
+            break;
+        // 切换下一个闹钟
+        case 'B':
             if (clock->alarm.alarm_num > 0)
                 clock->alarm.current_alarm = (clock->alarm.current_alarm + 1) % clock->alarm.alarm_num;
-            else
-                clock->alarm.current_alarm = 0;
-            break;
-        case 'B': // 新建一个闹钟
-            if (clock->alarm.alarm_num < ALARM_MAX_NUM)
+            else // 没有闹钟时操作无效
             {
-                clock->alarm.alarm_num++;
-                clock->alarm.current_alarm = clock->alarm.alarm_num - 1;
+            }
+            break;
+        // 确认进入设置界面/确认创建新闹钟
+        case 'C':
+            if (clock->alarm.alarm_num > 0 && clock->alarm.create == false) // 有闹钟时才能进入设置界面
+            {
+                OLED_Clear();
                 clock->alarm.interface = ALARM_SET;
-                // 初始化新闹钟
-                Alarm_Clock_Init(&clock->alarm.alarm_clock[clock->alarm.current_alarm]);
+                clock->alarm.set_item = ALARM_SET_TIME;
+                clock->alarm.set_detail = ALARM_DETAIL_NONE;
             }
-            else
+            else if (clock->alarm.create == true)
             {
-                // 闹钟数量已满，提示用户
+                OLED_Clear();
+                if (clock->alarm.alarm_num < ALARM_MAX_NUM)
+                {
+                    clock->alarm.create = false;
+                    clock->alarm.alarm_num++;
+                    clock->alarm.current_alarm = clock->alarm.alarm_num - 1;
+                    // 初始化新闹钟
+                    Alarm_Clock_Init(&clock->alarm.alarm_clock[clock->alarm.current_alarm]);
+                    // 新建闹钟后自动进入设置
+                    clock->alarm.interface = ALARM_SET;
+                    clock->alarm.set_detail = ALARM_DETAIL_NONE;
+                    clock->alarm.set_item = ALARM_SET_TIME;
+                }
+                else
+                {
+                    // 闹钟数量已满，提示用户
+                }
             }
-            break;
-        case 'C': // 确认进入设置界面
-            OLED_Clear();
-            clock->alarm.interface = ALARM_SET;
             break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
             break;
         default:
             break;
+        }
+        // 新建一个闹钟
+        if (UserKey_Valid())
+        {
+            clock->alarm.create = clock->alarm.create == false ? true : false;
         }
     }
     else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_NONE) // 在设置界面
     {
         switch (key_value)
         {
-        // 切换到下一个闹钟设置项
-        case 'A':                                                                          
+        // 切换到上一个闹钟设置项
+        case 'A':
             if (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) // 仅响一次模式下无闹钟在周几响起的选项
-                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_MODE) ? ALARM_TIME : clock->alarm.set_item + 1;
+                clock->alarm.set_item = (clock->alarm.set_item - 1 < ALARM_SET_TIME) ? ALARM_SET_MODE : clock->alarm.set_item - 1;
             else // 重复模式下有闹钟在周几响起的选项
-                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_WEEKDAY) ? ALARM_TIME : clock->alarm.set_item + 1;
+                clock->alarm.set_item = (clock->alarm.set_item - 1 < ALARM_SET_TIME) ? ALARM_SET_WEEKDAY : clock->alarm.set_item - 1;
             break;
-        case 'B': // 更改/进入具体设置
+        // 切换到下一个闹钟设置项
+        case 'B':
+            if (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) // 仅响一次模式下无闹钟在周几响起的选项
+                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_SET_MODE) ? ALARM_SET_TIME : clock->alarm.set_item + 1;
+            else // 重复模式下有闹钟在周几响起的选项
+                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_SET_WEEKDAY) ? ALARM_SET_TIME : clock->alarm.set_item + 1;
+            break;
+        // 更改/进入具体设置
+        case 'C':
             // 设置时间项
-            if (clock->alarm.set_item == ALARM_TIME){   
+            if (clock->alarm.set_item == ALARM_SET_TIME)
+            {
                 clock->alarm.set_detail = ALARM_DETAIL_TIME;
                 OLED_Clear();
             }
             // 设置星期项
-            else if (clock->alarm.set_item == ALARM_WEEKDAY){
+            else if (clock->alarm.set_item == ALARM_SET_WEEKDAY)
+            {
                 clock->alarm.set_detail = ALARM_DETAIL_WEEKDAY;
                 OLED_Clear();
             }
             // 设置重复模式
-            else if (clock->alarm.set_item == ALARM_MODE){
-                clock->alarm.alarm_clock[clock->alarm.current_alarm].mode = 
-                        (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) ? ALARM_REPEAT : ALARM_SINGLE;
-                // 切换重复模式时，需要清空已设置的周几
-                if (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_REPEAT)
-                    memset(clock->alarm.alarm_clock[clock->alarm.current_alarm].weekday, 0, 8);
+            else if (clock->alarm.set_item == ALARM_SET_MODE)
+            {
+                clock->alarm.alarm_clock[clock->alarm.current_alarm].mode =
+                    (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) ? ALARM_REPEAT : ALARM_SINGLE;
+                clock->alarm.set_weekday = 1;
             }
             // 设置闹钟打开/关闭
-            else if (clock->alarm.set_item == ALARM_STATUS){
-                clock->alarm.alarm_clock[clock->alarm.current_alarm].status = 
-                        (clock->alarm.alarm_clock[clock->alarm.current_alarm].status == ALARM_OFF) ? ALARM_ON : ALARM_OFF;
+            else if (clock->alarm.set_item == ALARM_SET_STATUS)
+            {
+                clock->alarm.alarm_clock[clock->alarm.current_alarm].status =
+                    (clock->alarm.alarm_clock[clock->alarm.current_alarm].status == ALARM_OFF) ? ALARM_ON : ALARM_OFF;
+            }
+            else if (clock->alarm.set_item == ALARM_SET_DELETE)
+            {
+                // 删除当前闹钟
+                if (clock->alarm.alarm_num > 0)
+                {
+                    clock->alarm.alarm_num--;
+                    // 依次移动后续闹钟到当前位置
+                    for (int i = clock->alarm.current_alarm; i < clock->alarm.alarm_num; i++)
+                        clock->alarm.alarm_clock[i] = clock->alarm.alarm_clock[i + 1];
+                    // 更新当前闹钟索引
+                    if (clock->alarm.current_alarm >= clock->alarm.alarm_num)
+                        clock->alarm.current_alarm = clock->alarm.alarm_num - 1;
+                }
+                // 重置设置项为时间项
+                clock->alarm.set_item = ALARM_SET_TIME;
+                clock->alarm.set_detail = ALARM_DETAIL_TIME;
+                // 提示用户删除成功
+
+                // 回到闹钟预览界面
+                OLED_Clear();
+                clock->alarm.interface = ALARM_PREVIEW;
             }
             break;
-        case 'C': // 保存当前设置并返回预览界面
+        // 保存当前设置并返回预览界面
+        case 'D':
+            OLED_Clear();
             clock->alarm.interface = ALARM_PREVIEW;
-            break;
-        case 'D': // 返回选择模式
-            clock->current_mode = MODE_SELECT;
+            clock->alarm.set_detail = ALARM_DETAIL_NONE;
+            clock->alarm.set_item = ALARM_SET_TIME;
             break;
         default:
             break;
         }
+        // 转到删除当前闹钟选项
+        if (UserKey_Valid())
+            clock->alarm.set_item = clock->alarm.set_item == ALARM_SET_DELETE ? ALARM_SET_TIME : ALARM_SET_DELETE;
     }
     else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_TIME) // 在设置时间项界面
     {
-        Alarm_TimeSet(&clock->alarm, key_value);
-        if (key_value == 'C') // 返回预览设置界面
+        Alarm_TimeSet(&clock->alarm, &clock->basic_clock, key_value);
+        if (key_value == 'C') // 返回闹钟设置界面
         {
             OLED_Clear();
             clock->alarm.set_detail = ALARM_DETAIL_NONE;
-            clock->alarm.set_item = ALARM_TIME;
+            clock->alarm.set_item = ALARM_SET_TIME;
+            clock->alarm.set_time_item = ALARM_SET_HOUR;
+            clock->alarm.set_digit = 0;
         }
-        else if (key_value == 'D') // 退出设置模式
+        else if (key_value == 'D') // 退出闹钟设置模式
         {
             OLED_Clear();
             clock->alarm.set_detail = ALARM_DETAIL_NONE;
             clock->alarm.interface = ALARM_PREVIEW;
-            clock->alarm.set_item = ALARM_TIME;
+            clock->alarm.set_item = ALARM_SET_TIME;
         }
     }
     else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_WEEKDAY) // 在设置星期项界面
     {
         Alarm_WeekdaySet(&clock->alarm, key_value);
-        if (key_value == 'C') // 返回预览设置界面
+        if (key_value == 'C') // 返回闹钟设置界面
         {
             OLED_Clear();
             clock->alarm.set_detail = ALARM_DETAIL_NONE;
-            clock->alarm.set_item = ALARM_WEEKDAY;
+            clock->alarm.set_item = ALARM_SET_WEEKDAY;
+            clock->alarm.set_weekday = 1;
         }
-        else if (key_value == 'D') // 退出设置模式
+        else if (key_value == 'D') // 退出闹钟设置模式
         {
             OLED_Clear();
             clock->alarm.set_detail = ALARM_DETAIL_NONE;
             clock->alarm.interface = ALARM_PREVIEW;
-            clock->alarm.set_item = ALARM_WEEKDAY;
+            clock->alarm.set_item = ALARM_SET_WEEKDAY;
         }
     }
 }
@@ -516,15 +587,19 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
     {
         switch (key_value)
         {
-        case 'A': // 切换到上一设置项（日期/时间/格式）
+        // 切换到上一设置项（日期/时间/格式）
+        case 'A':
             if (--(clock->setting.mode) < SETTING_TIME)
                 clock->setting.mode = SETTING_FORMAT;
             break;
-        case 'B': // 切换到下一设置项（日期/时间/格式）
+        // 切换到下一设置项（日期/时间/格式）
+        case 'B':
             if (++(clock->setting.mode) >= SETTING_MAX)
                 clock->setting.mode = SETTING_TIME;
             break;
-        case 'C': // 进入设置详情
+        // 进入设置详情/更改设置
+        case 'C': 
+            // 进入时间设置详情界面
             if (clock->setting.mode == SETTING_TIME)
             {
                 clock->setting.detail = SETTING_DETAIL_TIME;
@@ -532,16 +607,19 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
                 clock->setting.set_item = SET_ITEM_NONE;
                 OLED_Clear();
             }
+            // 进入日期设置详情界面
             else if (clock->setting.mode == SETTING_DATE)
             {
                 clock->setting.detail = SETTING_DETAIL_DATE;
                 clock->setting.set_date = clock->basic_clock.date;
                 OLED_Clear();
             }
-            else if (clock->setting.mode == SETTING_FORMAT)
+            // 切换时间格式（24小时制/12小时制）
+            else if (clock->setting.mode == SETTING_FORMAT){
                 clock->basic_clock.format = (clock->basic_clock.format == FORMAT_24H) ? FORMAT_12H : FORMAT_24H;
-            clock->setting.session = clock->basic_clock.time.hour >= 12 ? SESSION_PM : SESSION_AM;
-            clock->setting.hour_12 = clock->basic_clock.time.hour <= 12 ? clock->basic_clock.time.hour : clock->basic_clock.time.hour - 12;
+                Setting_GenHour12(&(clock->setting), &(clock->basic_clock));
+                Alarm_GenHour12(&(clock->alarm));
+            }
             break;
         case 'D': // 返回选择模式
             OLED_Clear();

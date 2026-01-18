@@ -44,7 +44,28 @@ typedef enum{
     F16X16_FORMAT2, // "式"
     F16X16_SET1,    // "设"
     F16X16_SET2,    // "定"
-    F16X16_ARROW_RIGHT, // ">>"
+    F16X16_ALARM,   // "鬧"
+    F16X16_CLOCK,   // "钟"
+    F16X16_MODE,    // "模"
+    F16X16_SINGLE1, // "單"
+    F16X16_SINGLE2, // "次"
+    F16X16_REPEAT1, // "重"
+    F16X16_REPEAT2, // "複"
+    F16X16_ON,      // "开"
+    F16X16_START,   // "启"
+    F16X16_OFF,     // "关"
+    F16X16_CLOSE,   // "闭"
+    F16X16_SOUND,   // "响"
+    F16X16_RING,    // "铃"
+    F16X16_AT   ,   // "於"
+    F16X16_CREATE,  // "创建"
+    F16X16_DELETE,  // "删除"
+    F16X16_ARROW_RIGHT0,
+    F16X16_ARROW_RIGHT1, // ">>"
+    F16X16_ARROW_RIGHT2,
+    F16X16_ARROW_DOWN0,
+    F16X16_ARROW_DOWN1,
+    F16X16_ARROW_DOWN2,
     F16X16_BAR,  
     F16X16_EMPTY,
     F16X16_DAY = F16X16_SUN
