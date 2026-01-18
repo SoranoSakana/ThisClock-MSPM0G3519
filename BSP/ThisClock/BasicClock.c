@@ -1,11 +1,17 @@
 #include "BasicClock.h"
-
-/***************************** **** 工具数据结构&函数 **********************************/
-
-#include "BasicClock.h"
 #include "ClockComm.h"
 
-/* 时钟初始化函数 */
+/**
+ * @brief 时钟初始化函数
+ * @param clock 指向基础时钟结构体的指针，用于存储时钟状态
+ * @param year 年份值
+ * @param month 月份值
+ * @param day 日期值
+ * @param hour 小时值
+ * @param minute 分钟值
+ * @param second 秒值
+ * @return 无返回值
+ */
 void BasicClock_Init(BasicClock *clock, u32 year, u8 month, u8 day, u8 hour, u8 minute, u8 second)
 {
     BasicClock_SetDate(clock, year, month, day);
@@ -17,7 +23,11 @@ void BasicClock_Init(BasicClock *clock, u32 year, u8 month, u8 day, u8 hour, u8 
     clock->date.weekday = calWeek(year, month, day);
 }
 
-/* 时钟更新时间函数 */
+/**
+ * @brief 时钟更新时间函数
+ * @param clock 指向基础时钟结构体的指针，用于更新时钟的时间状态
+ * @return 无返回值
+ */
 void BasicClock_Update(BasicClock *clock)
 {
     if(++(clock->time.second) < 60) return;
@@ -36,7 +46,14 @@ void BasicClock_Update(BasicClock *clock)
     clock->date.year = 1600;                             // 更新年份
 }
 
-/* 时钟设置时间函数 */
+/**
+ * @brief 时钟设置时间函数
+ * @param clock 指向基础时钟结构体的指针，用于设置时钟的时间
+ * @param hour 小时值
+ * @param minute 分钟值
+ * @param second 秒值
+ * @return 无返回值
+ */
 void BasicClock_SetTime(BasicClock *clock, u8 hour, u8 minute, u8 second)
 {
     clock->time.hour = hour;
@@ -45,7 +62,14 @@ void BasicClock_SetTime(BasicClock *clock, u8 hour, u8 minute, u8 second)
     clock->time.mili_second = 0;
 }
 
-/* 时钟设置日期函数 */
+/**
+ * @brief 时钟设置日期函数
+ * @param clock 指向基础时钟结构体的指针，用于设置时钟的日期
+ * @param year 年份值
+ * @param month 月份值
+ * @param day 日期值
+ * @return 无返回值
+ */
 void BasicClock_SetDate(BasicClock *clock, u32 year, u8 month, u8 day)
 {
     clock->date.year = year;
@@ -54,7 +78,11 @@ void BasicClock_SetDate(BasicClock *clock, u32 year, u8 month, u8 day)
     clock->date.weekday = calWeek(year, month, day);
 }
 
-/* 时钟显示函数 */
+/**
+ * @brief 时钟显示函数
+ * @param clock 指向基础时钟结构体的指针，用于获取要显示的时间和日期信息
+ * @return 无返回值
+ */
 void BasicClock_Display(BasicClock *clock)
 {
     // 显示时间部分（大字体显示）

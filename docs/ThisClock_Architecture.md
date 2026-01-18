@@ -204,8 +204,8 @@ ModeHandler[6] (主循环周期调用)
 │  └─ Calendar_SkipModeDisplay() [if interface == CALENDAR_SKIP_MODE]
 │     └─ 显示跳转界面
 │
-└─ [5] ThisClock_Mode_Setting() 【占位】
-   └─ 设置界面处理
+└─ [5] ThisClock_Mode_Setting()
+   └─ 设置界面处理：调用Setting_PreviewDisplay()或Setting_DetailDisplay()
 ```
 
 ### 按键处理 (ModeKeyHandler 数组)
@@ -213,23 +213,23 @@ ModeHandler[6] (主循环周期调用)
 ```
 ModeKeyHandler[6] (按键事件触发)
 │
-├─ [0] ThisClock_KeyHandler_Select() 【占位】
-│  └─ 处理模式选择按键
+├─ [0] ThisClock_KeyHandler_Select()
+│  └─ 处理模式选择按键：A键切换上一个预览模式，B键切换下一个预览模式，C键确认进入预览模式
 │
 ├─ [1] ThisClock_KeyHandler_Clock() 【占位】
 │  └─ 处理时钟调整按键
 │
-├─ [2] ThisClock_KeyHandler_Watch() 【占位】
-│  └─ 处理秒表控制按键 (启停、记录、翻页)
+├─ [2] ThisClock_KeyHandler_Watch()
+│  └─ 处理秒表控制按键：A键启停，B键记录，C键翻页，D键返回选择模式
 │
-├─ [3] ThisClock_KeyHandler_Alarm() 【占位】
-│  └─ 处理闹钟设置按键
+├─ [3] ThisClock_KeyHandler_Alarm()
+│  └─ 处理闹钟设置按键：D键返回选择模式
 │
-├─ [4] ThisClock_KeyHandler_Calendar() 【占位】
-│  └─ 处理日历浏览按键
+├─ [4] ThisClock_KeyHandler_Calendar()
+│  └─ 处理日历浏览按键：A/B键切换界面，C/D键翻页，其他按键调用Calendar_SkipModeInput()
 │
-└─ [5] ThisClock_KeyHandler_Setting() 【占位】
-   └─ 处理设置调整按键
+└─ [5] ThisClock_KeyHandler_Setting()
+   └─ 处理设置调整按键：A键切换设置项，B键确认设置，C/D键返回选择模式
 ```
 
 ---
@@ -323,79 +323,111 @@ Watch
 ### Calendar 模块 (日历)
 
 ```
-Calendar 【占位】
+Calendar
 ├─ 成员
-│  ├─ display_date : Date (当前显示日期)
-│  ├─ interface : enum (当前界面)
+│  ├─ base_date : Date (基准日期)
+│  ├─ skip_date : Date (跳转目标日期)
+│  ├─ interface : CALENDAR_MODE (当前界面)
 │  │  ├─ CALENDAR_VIEW_DATE: 日期显示
 │  │  └─ CALENDAR_SKIP_MODE: 日期跳转
-│  └─ 【其他成员待定】
+│  ├─ roll_flag : ROLL_FLAG (滚动动画标志)
+│  ├─ page_mode : CALENDAR_PAGE_MODE (日历视图页面状态)
+│  ├─ skip_select : SKIP_SELECT (跳转模式下选择的修改项)
+│  ├─ skip_year_digit : u8 (跳转模式下年份修改的位数选择)
+│  └─ skip_month_digit : u8 (跳转模式下月份修改的位数选择)
 │
 └─ API
-   ├─ void Calendar_Init(Calendar* c, u32 year, u8 month)
-   │  └─ 初始化：设定初始日期 (初值: 2025-12)
+   ├─ void Calendar_Init(Calendar* calendar, u32 year, u8 month)
+   │  └─ 初始化：设定基准日期为指定年月
    │
-   ├─ void Calendar_DateDisplay(Calendar* c)
-   │  └─ 显示日期视图
+   ├─ void Calendar_SetBaseDate(Calendar* calendar, u32 year, u8 month)
+   │  └─ 设置基准日期：切换日历显示的基准日期
    │
-   ├─ void Calendar_SkipModeDisplay(Calendar* c)
-   │  └─ 显示日期跳转视图
+   ├─ void Calendar_DateDisplay(Calendar* calendar, Date* real_date)
+   │  └─ 显示日期视图：展示当月日历，突出显示当前真实日期
    │
-   └─ void Calendar_HandleKey(Calendar* c, char key)
-      └─ 处理按键：导航/跳转日期 【占位】
+   ├─ void Calendar_SkipModeDisplay(Calendar* calendar)
+   │  └─ 显示跳转模式界面：允许用户输入目标年月
+   │
+   ├─ void Calendar_SkipModeInput(Calendar* calendar, char key_value)
+   │  └─ 跳转模式输入：处理用户输入的年月数值
+   │
+   └─ DATE_CHECK_RESULT Calendar_DateCheck(Date* date)
+      └─ 日期检查：验证日期有效性
 ```
 
 ### SelectMode 模块 (模式选择)
 
 ```
-SelectMode 【占位】
+SelectMode
 ├─ 成员
-│  ├─ mode_icon[6] : const u8* (各模式图标数据指针)
-│  ├─ preview_mode : CLOCK_MODE (当前预览模式)
-│  └─ highlight : u8 (高亮选中的模式编号)
+│  ├─ mode_icon[8] : u8* (各模式图标数据指针)
+│  └─ preview_mode : CLOCK_MODE (当前预览模式)
 │
 └─ API
-   ├─ void SelectMode_Init(SelectMode* sm)
-   │  └─ 初始化：加载模式图标，设置初始预览模式
-   │
-   ├─ void SelectMode_Display(SelectMode* sm)
-   │  └─ 显示：在OLED上显示当前预览的模式图标
-   │
-   └─ void SelectMode_HandleKey(SelectMode* sm, char key)
-      └─ 处理按键：切换预览/确认选择 【占位】
+   └─ void SelectMode_Init(SelectMode* select_mode)
+      └─ 初始化：设置默认预览模式为时钟模式，并加载各模式对应的图标
 ```
 
-### Alarm 模块 (闹钟) 【占位】
+### Alarm 模块 (闹钟)
 
 ```
-Alarm 【占位】
+Alarm
 ├─ 成员
-│  ├─ alarm_time : Time (闹钟时间)
-│  ├─ enabled : u8 (0=禁用, 1=启用)
-│  ├─ repeat_mode : u8 (重复模式)
-│  └─ 【其他成员待定】
+│  └─ （暂无具体成员定义，模块功能待实现）
 │
-└─ API (待实现)
-   ├─ void Alarm_Init(Alarm* a)
-   ├─ void Alarm_SetTime(Alarm* a, u8 h, u8 m)
-   ├─ void Alarm_Display(Alarm* a)
-   └─ void Alarm_HandleKey(Alarm* a, char key)
+└─ API
+   ├─ void Alarm_Init(void)
+   │  └─ 初始化：初始化闹钟功能（目前为占位实现，待开发）
+   │
+   └─ void Alarm_Handle(void)
+      └─ 闹钟处理：周期性处理闹钟逻辑（目前为占位实现，待开发）
 ```
 
-### Setting 模块 (设置) 【占位】
+### Setting 模块 (设置)
 
 ```
-Setting 【占位】
+Setting
 ├─ 成员
-│  ├─ brightness : u8 (屏幕亮度 0-255)
-│  ├─ volume : u8 (音量)
-│  ├─ language : u8 (语言)
-│  └─ 【其他设置待定】
-│
-└─ API (待实现)
-   ├─ void Setting_Init(Setting* s)
-   ├─ void Setting_Display(Setting* s)
-   └─ void Setting_HandleKey(Setting* s, char key)
+│  ├─ set_date : Date (设置的日期)
+│  ├─ set_time : Time (设置的时间)
+│  ├─ mode : SETTING_MODE (设置模式)
+│  │  ├─ SETTING_PREVIEW (0): 预览模式
+│  │  ├─ SETTING_DETAIL (1): 详情设置模式
+│  │  └─ SETTING_TIME_EXCEPTION (2): 时间异常信息模式
+│  ├─ detail : SETTING_DETAIL (详情类型)
+│  │  ├─ SETTING_TIME (0): 时间设置
+│  │  └─ SETTING_DATE (1): 日期设置
+│  ├─ set_item : SET_ITEM (设置项)
+│  │  ├─ SET_HOUR (0): 小时
+│  │  ├─ SET_MINUTE (1): 分钟
+│  │  ├─ SET_YEAR (2): 年
+│  │  ├─ SET_MONTH (3): 月
+│  │  └─ SET_DAY (4): 日
+│  ├─ set_digit : u8 (设置位数)
+│  ├─ session : SESSION (上午下午状态)
+│  │  ├─ SESSION_AM (0): 上午
+│  │  └─ SESSION_PM (1): 下午
+│  └─ hour_12 : 12小时制下的小时值
+│ 
+└─ API
+   ├─ void Setting_Init(Setting* setting, BasicClock* clock)
+   │  └─ 初始化：设置初始值（当前时间、日期、模式等）
+   │
+   ├─ void Setting_PreviewDisplay(Setting* setting, BasicClock* clock)
+   │  └─ 预览显示：显示设置预览界面
+   │
+   ├─ void Setting_DetailDisplay(Setting* setting, BasicClock* clock)
+   │  └─ 详情显示：显示时间/日期设置详情界面（支持12/24小时制）
+   │
+   ├─ void Setting_TimeInput(Setting* setting, BasicClock* clock, char key_value)
+   │  └─ 时间输入：处理时间设置输入（小时/分钟）
+   │
+   ├─ void Setting_DateInput(Setting* setting, BasicClock* clock, char key_value)
+   │  └─ 日期输入：处理日期设置输入（年/月/日）
+   │
+   ├─ bool Setting_TimeExceptionCheck(Setting* setting)
+      └─ 时间异常检查：验证时间参数的有效性，返回异常类型
 ```
 
 ---
@@ -405,7 +437,8 @@ Setting 【占位】
 ```
 ThisClock.h/c (顶层)
 │
-├─ SelectMode.h/c (模式选择) 【占位】
+├─ SelectMode.h/c (模式选择) ✅
+│  └─ ClockComm.h (CLOCK_MODE枚举)
 │
 ├─ BasicClock.h/c (数字钟) ✅
 │  └─ ClockComm.h (Time/Date)
@@ -413,11 +446,14 @@ ThisClock.h/c (顶层)
 ├─ Watch.h/c (秒表) ✅
 │  └─ ClockComm.h
 │
-├─ Calendar.h/c (日历) 【占位】
+├─ Calendar.h/c (日历) ✅
+│  └─ ClockComm.h
 │
-├─ Alarm.h/c (闹钟) 【占位】
+├─ Alarm.h/c (闹钟) ✅
+│  └─ ClockComm.h
 │
-└─ Setting.h/c (设置) 【占位】
+└─ Setting.h/c (设置) ✅
+   └─ ClockComm.h
 
 外设层:
 ├─ OLED.h/c (显示驱动) ✅
@@ -546,4 +582,3 @@ ThisClock_HandleCurrentMode(&clock);  // 模式处理
 BasicClock_Update(&clock.basic_clock); // 1s定时器
 Watch_Update(&clock.watch);            // ms定时器
 ```
-

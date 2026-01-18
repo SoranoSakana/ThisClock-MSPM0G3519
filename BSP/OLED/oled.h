@@ -119,6 +119,15 @@ void OLED_Show8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 invert);
 /* 显示32*32数字或字符函数,x0必须是0和16的倍数且x范围为0~96， y范围为0~4 */
 void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx, u8 invert);
 
+/* 显示多位数字并反白当前编辑位 - 16x32字体 */
+void OLED_ShowEdit16x32Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit);
+
+/* 显示多位数字并反白当前编辑位 - 16x16字体 */
+void OLED_ShowEdit16x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit);
+
+/* 显示多位数字并反白当前编辑位 - 8x16字体 */
+void OLED_ShowEdit8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit);
+
 // OLED缓冲读写接口
 // 获取缓冲中指定位置的字节
 u8 OLED_ReadBuffer(u8 page, u8 col);

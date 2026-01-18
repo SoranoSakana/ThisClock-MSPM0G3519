@@ -392,6 +392,7 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
             OLED_Clear();
             clock->setting.detail = SETTING_PREVIEW;
             clock->current_mode = MODE_SELECT;
+            Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
         }
     }
 }

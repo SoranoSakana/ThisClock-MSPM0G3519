@@ -1,6 +1,10 @@
 #include "Watch.h"
 
-/* 秒表初始化 */
+/**
+ * @brief 秒表初始化
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_Init(Watch* watch)
 {
     watch->records_num = 0;
@@ -10,7 +14,11 @@ void Watch_Init(Watch* watch)
     Watch_Reset(watch);
 }
 
-/* 秒表复位 */
+/**
+ * @brief 秒表复位
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_Reset(Watch* watch)
 {
     // 清零秒表计时
@@ -30,7 +38,11 @@ void Watch_Reset(Watch* watch)
     watch->total_pages = 0;
 }
 
-/* 秒表启停 */
+/**
+ * @brief 秒表启停
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_RunStop(Watch* watch)
 {
     if(watch->running_state == WATCH_RUN) {
@@ -43,7 +55,11 @@ void Watch_RunStop(Watch* watch)
     }
 }
 
-/* 秒表记录 */
+/**
+ * @brief 秒表记录
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_Record(Watch* watch)
 {
     if(watch->records_num < MAX_REC) {
@@ -61,7 +77,11 @@ void Watch_Record(Watch* watch)
     }
 }
 
-/* 秒表删除所有记录 */
+/**
+ * @brief 秒表删除所有记录
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_DeleteAllRecords(Watch* watch)
 {
     watch->records_num = 0;
@@ -69,7 +89,11 @@ void Watch_DeleteAllRecords(Watch* watch)
     watch->total_pages = 0;
 }
 
-/* 秒表更新 */
+/**
+ * @brief 秒表更新
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_Update(Watch* watch)
 {
     if(++(watch->time.mili_second) < 1000) return;
@@ -82,7 +106,13 @@ void Watch_Update(Watch* watch)
     watch->time.hour = 0;
 }
 
-/* 单次记录显示 */
+/**
+ * @brief 单次记录显示
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @param index 要显示的记录索引
+ * @param y 显示位置的y坐标
+ * @return 无返回值
+ */
 void Watch_ShowSingleRec( Watch* watch, u8 index, u8 y)
 {
     if(index >= watch->records_num) return; // 索引越界
@@ -98,7 +128,11 @@ void Watch_ShowSingleRec( Watch* watch, u8 index, u8 y)
     OLED_Show8x16Num(12*W8, y, rec->mili_second, 3, INVERT_NO);
 }
 
-/* 秒表显示计时 */
+/**
+ * @brief 秒表显示计时
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_KeeptimeDisplay(Watch* watch)
 {
 
@@ -117,7 +151,11 @@ void Watch_KeeptimeDisplay(Watch* watch)
    
 }
 
-/* 秒表显示记录 */
+/**
+ * @brief 秒表显示记录
+ * @param watch 指向Watch结构体的指针，用于存储秒表相关信息
+ * @return 无返回值
+ */
 void Watch_RecDisplay(Watch* watch)
 {
     // 仅用于翻页动画
@@ -125,9 +163,9 @@ void Watch_RecDisplay(Watch* watch)
     u8 next_page[128*8] = {0};     // 用于存储下一页的显示内容
 
     if(watch->records_num == 0) {
-        OLED_Show32x32Char(W16, 2, FF32X32_NONE, INVERT_NO); // 显示“无”字符
-        OLED_Show32x32Char(W16 + W32, 2, FF32X32_REC1, INVERT_NO); // 显示“记”字符
-        OLED_Show32x32Char(W16 + 2*W32, 2, FF32X32_REC2, INVERT_NO); // 显示“录”字符
+        OLED_Show32x32Char(W16, 2, F32X32_NONE, INVERT_NO); // 显示“无”字符
+        OLED_Show32x32Char(W16 + W32, 2, F32X32_REC1, INVERT_NO); // 显示“记”字符
+        OLED_Show32x32Char(W16 + 2*W32, 2, F32X32_REC2, INVERT_NO); // 显示“录”字符
         return;
     }
     // 计算当前页的记录索引范围
@@ -165,5 +203,3 @@ void Watch_RecDisplay(Watch* watch)
 
     watch->roll_flag = ROLL_DISABLE; // 重置翻页标志
 }
-
-

@@ -8,9 +8,12 @@
 extern const unsigned char my_F8x8_Char[][8];
 
 typedef enum{
-    FF32X32_NONE,  // "无"
-    FF32X32_REC1,  // "记"
-    FF32X32_REC2   // "录"
+    F32X32_NONE,   // "无"
+    F32X32_REC1,   // "记"
+    F32X32_REC2,   // "录"
+    F32X32_ERROR1, // "错"
+    F32X32_ERROR2, // "误"
+    F32X32_BAR     // "——"
 } my_F32x32_CharIdx;
 extern const unsigned char my_F32x32_Char[][8*16];
 

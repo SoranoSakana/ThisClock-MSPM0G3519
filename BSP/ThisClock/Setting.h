@@ -33,14 +33,6 @@ typedef enum{
     SESSION_PM
 }SESSION;
 
-// 时间异常类型枚举
-typedef enum{
-    TIME_EXCEPTION_HOUR24,
-    TIME_EXCEPTION_HOUR12,
-    TIME_EXCEPTION_MINUTE,
-    TIME_EXCEPTION_SECOND,
-}TIME_EXCEPTION_TYPE; 
-
 typedef struct{
     Date set_date;
     Time set_time;
@@ -67,11 +59,9 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value);
 /* 输入要设置的日期 */
 void Setting_DateInput(Setting *setting, BasicClock *clock, char key_value);
 
-/* 检查时间值是否合法 */
+/* 检查时间是否异常 */
 bool Setting_TimeExceptionCheck(Setting *setting, BasicClock *clock);
 
-/* 显示时间异常信息 */
-void Setting_TimeExceptionInfo(TIME_EXCEPTION_TYPE type);
 
 
 #endif

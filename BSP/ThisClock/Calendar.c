@@ -1,6 +1,13 @@
 #include "Calendar.h"
+#include "ClockComm.h"
 
-/* 日历初始化 */
+/**
+ * @brief 日历初始化
+ * @param calendar 指向Calendar结构体的指针，用于存储日历相关信息
+ * @param year 初始化日历年份
+ * @param month 初始化日历月份
+ * @return 无返回值
+ */
 void Calendar_Init(Calendar* calendar, u32 year, u8 month)
 {
 	Calendar_SetBaseDate(calendar, year, month);
@@ -13,7 +20,13 @@ void Calendar_Init(Calendar* calendar, u32 year, u8 month)
     calendar->skip_month_digit = 0;
 }
 
-/* 日历基准日期切换*/
+/**
+ * @brief 日历基准日期切换
+ * @param calendar 指向Calendar结构体的指针，用于存储日历相关信息
+ * @param year 要设置的年份
+ * @param month 要设置的月份
+ * @return 无返回值
+ */
 void Calendar_SetBaseDate(Calendar* calendar, u32 year, u8 month)
 {
     calendar->base_date.year = year;
@@ -22,7 +35,12 @@ void Calendar_SetBaseDate(Calendar* calendar, u32 year, u8 month)
     calendar->base_date.weekday = calWeek(calendar->base_date.year, calendar->base_date.month, 1);
 }
 
-/* 日历视图显示函数 */
+/**
+ * @brief 日历视图显示函数
+ * @param calendar 指向Calendar结构体的指针，用于存储日历相关信息
+ * @param real_date 指向Date结构体的指针，表示实际当前日期
+ * @return 无返回值
+ */
 void Calendar_DateDisplay(Calendar* calendar, Date* real_date)
 {
     // 计算当月1号是星期几
@@ -111,7 +129,11 @@ void Calendar_DateDisplay(Calendar* calendar, Date* real_date)
     calendar->roll_flag = ROLL_DISABLE; // 重置翻页标志
 }
 
-/* 日历跳转模式显示函数 */
+/**
+ * @brief 日历跳转模式显示函数
+ * @param calendar 指向Calendar结构体的指针，用于存储日历相关信息
+ * @return 无返回值
+ */
 void Calendar_SkipModeDisplay(Calendar* calendar)
 {
     // 显示跳转模式界面
@@ -149,68 +171,58 @@ void Calendar_SkipModeDisplay(Calendar* calendar)
     }
 }
 
-/* 日历跳转模式输入跳转时间 */
+/**
+ * @brief 日历跳转模式输入跳转时间
+ * @param calendar 指向Calendar结构体的指针，用于存储日历相关信息
+ * @param key_value 键盘输入的按键值
+ * @return 无返回值
+ */
 void Calendar_SkipModeInput(Calendar* calendar, char key_value)
 {
     switch(calendar->skip_select)
     {
     case SKIP_YEAR:
-        if(key_value >= '0' && key_value <= '9')
+        // 使用通用的updateDigitValue函数处理年份数字输入
+        calendar->skip_date.year = updateDigitValue(
+            calendar->skip_date.year, 
+            4, 
+            &(calendar->skip_year_digit), 
+            key_value
+        );
+        // 年份超界处理
+        if (calendar->skip_date.year < 1600 || calendar->skip_date.year > 9999)
         {
-            u8 digit_pos = 3 - calendar->skip_year_digit;
-            u32 multiplier = oled_pow(10, digit_pos);
-            u32 input_digit = (u32)(key_value - '0');
-            // 更新年份的对应位数
-            calendar->skip_date.year = calendar->skip_date.year - 
-                                        ((calendar->skip_date.year / multiplier) % 10) * multiplier + 
-                                        input_digit * multiplier;
-            // 移动到下一位
-            if(calendar->skip_year_digit < 3)
-                calendar->skip_year_digit++;
+            if(calendar->skip_date.year < 1600)
+                calendar->skip_date.year = 1600;
             else
-                calendar->skip_year_digit = 0; // 回到第一位
-            // 年份超界处理
-            if (calendar->skip_date.year < 1600 || calendar->skip_date.year > 9999)
-            {
-                if(calendar->skip_date.year < 1600)
-                    calendar->skip_date.year = 1600;
-                else
-                    calendar->skip_date.year = 9999;
-            }
-                
+                calendar->skip_date.year = 9999;
         }
         break;
     case SKIP_MONTH:
-        if(key_value >= '0' && key_value <= '9')
+        // 使用通用的updateDigitValue函数处理月份数字输入
+        calendar->skip_date.month = updateDigitValue(
+            calendar->skip_date.month, 
+            2, 
+            &(calendar->skip_month_digit), 
+            key_value
+        );
+        // 月份超界处理
+        if (calendar->skip_date.month < 1 || calendar->skip_date.month > 12)
         {
-            u8 digit_pos = 1 - calendar->skip_month_digit;
-            u32 multiplier = oled_pow(10, digit_pos);
-            u32 input_digit = (u32)(key_value - '0');
-            // 更新月份的对应位数
-            calendar->skip_date.month = calendar->skip_date.month - 
-                                        ((calendar->skip_date.month / multiplier) % 10) * multiplier + 
-                                        input_digit * multiplier;
-            // 移动到下一位
-            if(calendar->skip_month_digit < 1)
-                calendar->skip_month_digit++;
+            if(calendar->skip_date.month < 1)
+                calendar->skip_date.month = 1;
             else
-                calendar->skip_month_digit = 0; // 回到第一位
-
-            // 月份超界处理
-            if (calendar->skip_date.month < 1 || calendar->skip_date.month > 12)
-            {
-                if(calendar->skip_date.month < 1)
-                    calendar->skip_date.month = 1;
-                else
-                    calendar->skip_date.month = 12;
-            }
+                calendar->skip_date.month = 12;
         }
-       
         break;
     }
 }
 
-/* 日期超界处理 */
+/**
+ * @brief 日期超界处理
+ * @param date 指向Date结构体的指针，表示要检查的日期
+ * @return DATE_CHECK_RESULT 类型，表示日期检查结果（正常或错误类型）
+ */
 DATE_CHECK_RESULT Calendar_DateCheck(Date* date)
 {
     DATE_CHECK_RESULT month_check_result = DATE_OK;
