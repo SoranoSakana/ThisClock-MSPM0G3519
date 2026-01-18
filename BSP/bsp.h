@@ -15,6 +15,7 @@
 #define u8 unsigned char
 #define u32 unsigned int
 /******************用户自定义头文件*********/
+#include "my_dsp.h"
 #include "delay.h"
 #include "oled.h"
 #include "LED.h"

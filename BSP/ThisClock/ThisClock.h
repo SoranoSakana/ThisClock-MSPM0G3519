@@ -14,6 +14,7 @@ typedef struct{
     SelectMode select_mode;
     BasicClock basic_clock;
     Watch watch;
+    Alarm alarm;
     Calendar calendar;
     Setting setting;
 }ThisClock;

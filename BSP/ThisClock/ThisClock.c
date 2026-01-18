@@ -1,6 +1,9 @@
 #include "ThisClock.h"
 
-/* 初始化时钟 */
+/**
+ * @brief 初始化时钟系统
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Init(ThisClock *clock)
 {
     /* 初始化选择模式界面 */
@@ -18,12 +21,18 @@ void ThisClock_Init(ThisClock *clock)
     /* 初始化日历 */
     Calendar_Init(&(clock->calendar), 2026, 2);
 
+    /* 初始化闹钟 */
+    Alarm_Init(&(clock->alarm));
 
     /* 初始化设置 */
     Setting_Init(&(clock->setting), &(clock->basic_clock));
 }
 
-/* 在选择界面切换时钟预览模式 */
+/**
+ * @brief 在选择界面切换时钟预览模式
+ * @param clock 指向ThisClock结构体的指针
+ * @param direction 滚动方向（ROLL_UP向上滚动，ROLL_DOWN向下滚动）
+ */
 void ThisClock_PreviewModeSwitch(ThisClock *clock, ROLL_FLAG direction)
 {
     // 接下来要预览的模式
@@ -50,18 +59,20 @@ void ThisClock_PreviewModeSwitch(ThisClock *clock, ROLL_FLAG direction)
     }
 }
 
-/* =========================================================================================== 
-*
-*
-*                        Run-time Mode Handlers (周期 / 主循环调用)
-*                              模式处理函数（按 CLOCK_MODE 顺序） 
-*
-*
-* ============================================================================================ */
-
-
+/* ===========================================================================================
+ *
+ *
+ *                        Run-time Mode Handlers (周期 / 主循环调用)
+ *                              模式处理函数（按 CLOCK_MODE 顺序）
+ *
+ *
+ * ============================================================================================ */
 
 /* ----------------------- 选择界面行为 ---------------------- */
+/**
+ * @brief 处理选择模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Select(ThisClock *clock)
 {
     // 渲染选择界面
@@ -69,6 +80,10 @@ void ThisClock_Mode_Select(ThisClock *clock)
 }
 
 /* ----------------------- 基本时钟行为 ---------------------- */
+/**
+ * @brief 处理基本时钟模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Clock(ThisClock *clock)
 {
     // 时钟显示
@@ -76,6 +91,10 @@ void ThisClock_Mode_Clock(ThisClock *clock)
 }
 
 /* ----------------------- 秒表模式行为 ---------------------- */
+/**
+ * @brief 处理秒表模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Watch(ThisClock *clock)
 {
     // 秒表显示
@@ -86,12 +105,27 @@ void ThisClock_Mode_Watch(ThisClock *clock)
 }
 
 /* ----------------------- 闹钟模式行为 ---------------------- */
+/**
+ * @brief 处理闹钟模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Alarm(ThisClock *clock)
 {
-    // 闹钟模式处理（占位）
+    if (clock->alarm.interface == ALARM_PREVIEW)
+        Alarm_PreviewDisplay(&(clock->alarm), &(clock->basic_clock));
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_NONE)
+        Alarm_SetDisplay(&(clock->alarm));
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_TIME)
+        Alarm_TimeSetDisplay(&(clock->alarm), &(clock->basic_clock));
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_WEEKDAY)
+        Alarm_WeekdaySetDisplay(&(clock->alarm));
 }
 
 /* ----------------------- 日历模式行为 ---------------------- */
+/**
+ * @brief 处理日历模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Calendar(ThisClock *clock)
 {
     // 日历显示
@@ -102,6 +136,10 @@ void ThisClock_Mode_Calendar(ThisClock *clock)
 }
 
 /* ----------------------- 设置模式行为 ---------------------- */
+/**
+ * @brief 处理设置模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_Mode_Setting(ThisClock *clock)
 {
     if (clock->setting.detail == SETTING_PREVIEW)
@@ -119,7 +157,10 @@ ModeHandler ThisClock_ModeHandlers[MODE_COUNT] = {
     ThisClock_Mode_Calendar,
     ThisClock_Mode_Setting};
 
-/* 方便调用：执行当前模式对应的处理函数（主循环） */
+/**
+ * @brief 执行当前模式对应的处理函数（主循环）
+ * @param clock 指向ThisClock结构体的指针
+ */
 void ThisClock_HandleCurrentMode(ThisClock *clock)
 {
     if (clock == NULL)
@@ -132,15 +173,20 @@ void ThisClock_HandleCurrentMode(ThisClock *clock)
     }
 }
 
-/* =========================================================================================== 
-*
-*
-*                        Event-driven Key Handlers (按键事件处理)
-*                              模式按键处理函数（按 CLOCK_MODE 顺序）
-*
-*
-* ============================================================================================ */
+/* ===========================================================================================
+ *
+ *
+ *                        Event-driven Key Handlers (按键事件处理)
+ *                              模式按键处理函数（按 CLOCK_MODE 顺序）
+ *
+ *
+ * ============================================================================================ */
 
+/**
+ * @brief 处理选择模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('A': 上一个预览模式, 'B': 下一个预览模式, 'C': 确认进入预览模式, 'D': 返回选择模式)
+ */
 void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
 {
     switch (key_value)
@@ -161,6 +207,11 @@ void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
 }
 
 /* ----------------------- 基本时钟按键处理 ---------------------- */
+/**
+ * @brief 处理基本时钟模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('D': 返回选择模式)
+ */
 void ThisClock_KeyHandler_Clock(ThisClock *clock, char key_value)
 {
     // BasicClock模式按键处理（占位）
@@ -169,6 +220,11 @@ void ThisClock_KeyHandler_Clock(ThisClock *clock, char key_value)
 }
 
 /* ----------------------- 秒表模式按键处理 ---------------------- */
+/**
+ * @brief 处理秒表模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('A': 启动/暂停秒表或上一页记录, 'B': 重置秒表或下一页记录, 'C': 切换界面, 'D': 返回选择模式)
+ */
 void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
 {
     if (clock->watch.interface == WATCH_KEEPTIME) // 在计时界面
@@ -225,14 +281,136 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
 }
 
 /* ----------------------- 闹钟模式按键处理 ---------------------- */
+/**
+ * @brief 处理闹钟模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('D': 返回选择模式)
+ */
 void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
 {
-    // Alarm 模式按键处理（占位）
-    if (key_value == 'D')
-        clock->current_mode = MODE_SELECT;
+    if (clock->alarm.interface == ALARM_PREVIEW) // 在预览界面
+    {
+        switch (key_value)
+        {
+        case 'A': // 切换下一个闹钟
+            if (clock->alarm.alarm_num > 0)
+                clock->alarm.current_alarm = (clock->alarm.current_alarm + 1) % clock->alarm.alarm_num;
+            else
+                clock->alarm.current_alarm = 0;
+            break;
+        case 'B': // 新建一个闹钟
+            if (clock->alarm.alarm_num < ALARM_MAX_NUM)
+            {
+                clock->alarm.alarm_num++;
+                clock->alarm.current_alarm = clock->alarm.alarm_num - 1;
+                clock->alarm.interface = ALARM_SET;
+                // 初始化新闹钟
+                Alarm_Clock_Init(&clock->alarm.alarm_clock[clock->alarm.current_alarm]);
+            }
+            else
+            {
+                // 闹钟数量已满，提示用户
+            }
+            break;
+        case 'C': // 确认进入设置界面
+            OLED_Clear();
+            clock->alarm.interface = ALARM_SET;
+            break;
+        case 'D': // 返回选择模式
+            clock->current_mode = MODE_SELECT;
+            break;
+        default:
+            break;
+        }
+    }
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_NONE) // 在设置界面
+    {
+        switch (key_value)
+        {
+        // 切换到下一个闹钟设置项
+        case 'A':                                                                          
+            if (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) // 仅响一次模式下无闹钟在周几响起的选项
+                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_MODE) ? ALARM_TIME : clock->alarm.set_item + 1;
+            else // 重复模式下有闹钟在周几响起的选项
+                clock->alarm.set_item = (clock->alarm.set_item + 1 > ALARM_WEEKDAY) ? ALARM_TIME : clock->alarm.set_item + 1;
+            break;
+        case 'B': // 更改/进入具体设置
+            // 设置时间项
+            if (clock->alarm.set_item == ALARM_TIME){   
+                clock->alarm.set_detail = ALARM_DETAIL_TIME;
+                OLED_Clear();
+            }
+            // 设置星期项
+            else if (clock->alarm.set_item == ALARM_WEEKDAY){
+                clock->alarm.set_detail = ALARM_DETAIL_WEEKDAY;
+                OLED_Clear();
+            }
+            // 设置重复模式
+            else if (clock->alarm.set_item == ALARM_MODE){
+                clock->alarm.alarm_clock[clock->alarm.current_alarm].mode = 
+                        (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_SINGLE) ? ALARM_REPEAT : ALARM_SINGLE;
+                // 切换重复模式时，需要清空已设置的周几
+                if (clock->alarm.alarm_clock[clock->alarm.current_alarm].mode == ALARM_REPEAT)
+                    memset(clock->alarm.alarm_clock[clock->alarm.current_alarm].weekday, 0, 8);
+            }
+            // 设置闹钟打开/关闭
+            else if (clock->alarm.set_item == ALARM_STATUS){
+                clock->alarm.alarm_clock[clock->alarm.current_alarm].status = 
+                        (clock->alarm.alarm_clock[clock->alarm.current_alarm].status == ALARM_OFF) ? ALARM_ON : ALARM_OFF;
+            }
+            break;
+        case 'C': // 保存当前设置并返回预览界面
+            clock->alarm.interface = ALARM_PREVIEW;
+            break;
+        case 'D': // 返回选择模式
+            clock->current_mode = MODE_SELECT;
+            break;
+        default:
+            break;
+        }
+    }
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_TIME) // 在设置时间项界面
+    {
+        Alarm_TimeSet(&clock->alarm, key_value);
+        if (key_value == 'C') // 返回预览设置界面
+        {
+            OLED_Clear();
+            clock->alarm.set_detail = ALARM_DETAIL_NONE;
+            clock->alarm.set_item = ALARM_TIME;
+        }
+        else if (key_value == 'D') // 退出设置模式
+        {
+            OLED_Clear();
+            clock->alarm.set_detail = ALARM_DETAIL_NONE;
+            clock->alarm.interface = ALARM_PREVIEW;
+            clock->alarm.set_item = ALARM_TIME;
+        }
+    }
+    else if (clock->alarm.interface == ALARM_SET && clock->alarm.set_detail == ALARM_DETAIL_WEEKDAY) // 在设置星期项界面
+    {
+        Alarm_WeekdaySet(&clock->alarm, key_value);
+        if (key_value == 'C') // 返回预览设置界面
+        {
+            OLED_Clear();
+            clock->alarm.set_detail = ALARM_DETAIL_NONE;
+            clock->alarm.set_item = ALARM_WEEKDAY;
+        }
+        else if (key_value == 'D') // 退出设置模式
+        {
+            OLED_Clear();
+            clock->alarm.set_detail = ALARM_DETAIL_NONE;
+            clock->alarm.interface = ALARM_PREVIEW;
+            clock->alarm.set_item = ALARM_WEEKDAY;
+        }
+    }
 }
 
 /* ----------------------- 日历模式按键处理 ---------------------- */
+/**
+ * @brief 处理日历模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('A': 切换月份或修改项, 'B': 确认跳转或切换月份, 'C': 进入跳转模式或返回日期视图, 'D': 返回选择模式)
+ */
 void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
 {
     if (clock->calendar.interface == CALENDAR_VIEW_DATE) // 在日期视图界面
@@ -327,6 +505,11 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
 }
 
 /* ------------------------- 设置模式按键处理 -------------------------- */
+/**
+ * @brief 处理设置模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值 ('A': 切换设置项, 'B': 切换设置项, 'C': 进入设置详情或返回预览, 'D': 退出设置模式)
+ */
 void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
 {
     if (clock->setting.detail == SETTING_PREVIEW) // 在预览设置界面
@@ -357,8 +540,8 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
             }
             else if (clock->setting.mode == SETTING_FORMAT)
                 clock->basic_clock.format = (clock->basic_clock.format == FORMAT_24H) ? FORMAT_12H : FORMAT_24H;
-                clock->setting.session = clock->basic_clock.time.hour >= 12 ? SESSION_PM : SESSION_AM;
-                clock->setting.hour_12 = clock->basic_clock.time.hour <= 12 ? clock->basic_clock.time.hour : clock->basic_clock.time.hour - 12;
+            clock->setting.session = clock->basic_clock.time.hour >= 12 ? SESSION_PM : SESSION_AM;
+            clock->setting.hour_12 = clock->basic_clock.time.hour <= 12 ? clock->basic_clock.time.hour : clock->basic_clock.time.hour - 12;
             break;
         case 'D': // 返回选择模式
             OLED_Clear();
@@ -369,8 +552,9 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
             break;
         }
     }
-    else {// 在设置详情界面
-        switch(clock->setting.detail)
+    else
+    { // 在设置详情界面
+        switch (clock->setting.detail)
         {
         case SETTING_DETAIL_TIME: // 在时间设置详情界面
             Setting_TimeInput(&(clock->setting), &(clock->basic_clock), key_value);
@@ -381,13 +565,13 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
         default:
             break;
         }
-        if(key_value == 'C') // 返回预览设置界面
+        if (key_value == 'C') // 返回预览设置界面
         {
             OLED_Clear();
             clock->setting.detail = SETTING_PREVIEW;
             clock->setting.set_item = SET_ITEM_NONE;
-        }   
-        else if(key_value == 'D') // 退出设置模式
+        }
+        else if (key_value == 'D') // 退出设置模式
         {
             OLED_Clear();
             clock->setting.detail = SETTING_PREVIEW;
@@ -406,7 +590,11 @@ ModeKeyHandler ThisClock_ModeKeyHandlers[MODE_COUNT] = {
     ThisClock_KeyHandler_Calendar,
     ThisClock_KeyHandler_Setting};
 
-/* 方便调用：执行当前模式对应的按键处理函数（按键事件） */
+/**
+ * @brief 执行当前模式对应的按键处理函数（按键事件）
+ * @param clock 指向ThisClock结构体的指针
+ * @param key_value 按键值
+ */
 void ThisClock_HandleKeyForCurrentMode(ThisClock *clock, char key_value)
 {
     if (clock == NULL)
