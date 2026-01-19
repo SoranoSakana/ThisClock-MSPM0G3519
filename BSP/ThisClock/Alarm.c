@@ -511,7 +511,7 @@ bool Alarm_Clock_Sound(ALARM_CLOCK *alarm_clock, BasicClock *clock)
 		return true;
 	}
 	// 若为循环模式则检查是否在闹钟设置的星期几
-	else if (alarm_clock->mode = ALARM_REPEAT)
+	else if (alarm_clock->mode == ALARM_REPEAT)
 	{
 		if (!(alarm_clock->weekday[clock->date.weekday]))
 			return false;
@@ -528,16 +528,7 @@ void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 {
 	if (!buzzer->BUZZ_PlayStatus)
 	{
-		// 先关闭响铃
-		BUZZ_OFF();
-		BUZZ_PlayOFF();
-		LED_Off(2);
-		LED_Off(3);
-		for (int i = 0; i < alarm->alarm_num; i++)
-		{
-			alarm->alarm_clock[i].sound_status = ALARM_IDLE;
-		}
-		// 再检查是否有闹钟需要响铃
+		// 检查是否有闹钟需要响铃
 		u8 cnt = 0;
 		for (int i = 0; i < alarm->alarm_num; i++)
 		{
@@ -548,10 +539,6 @@ void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 			return;
 
 		// 若有闹钟需要响铃则准备响铃
-		buzzer->BUZZ_vibrate_cnt = 0;
-		buzzer->BUZZ_music_cnt = 0;
-		buzzer->BUZZ_PlayStatus = true;
-		BUZZ_ON();
-		BUZZ_PlayON();
+		BUZZ_PlayOn();
 	}
 }

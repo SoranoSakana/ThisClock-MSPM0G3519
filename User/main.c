@@ -76,21 +76,13 @@ void ANIME_TIM_INST_IRQHandler(void)
     LED_On(1);
 }
 
-/* 蜂鸣器振动控制定时器中断处理函数 */
-void BUZZ_TIM_INST_IRQHandler(void)
-{
-    BUZZ_buzzCntUpdate(&buzzer);
-    if(buzzer.BUZZ_PlayStatus)
-        BUZZ_PlayMusic(&buzzer, Ode_to_Joy, 254);
-    LED_On(2);
-}
-
-/* 音乐播放控制定时器中断处理函数 */
 void RING_TIM_INST_IRQHandler(void)
 {
-    BUZZ_musicCntUpdate(&buzzer,128);
-    LED_On(3);
+    BUZZ_Play(&buzzer, Ode_to_Joy, 128);
+    // 响铃定时器驱动响铃更新
+    BUZZ_PlayCntUpdate(&buzzer, 128);
 }
+
 /* 按键中断处理函数 */
 void GROUP1_IRQHandler(void)
 {
