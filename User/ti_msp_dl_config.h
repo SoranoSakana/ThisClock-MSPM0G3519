@@ -137,6 +137,12 @@ extern "C" {
 #define KEYUSER_User_IIDX                                   (DL_GPIO_IIDX_DIO31)
 #define KEYUSER_User_PIN                                        (DL_GPIO_PIN_31)
 #define KEYUSER_User_IOMUX                                       (IOMUX_PINCM68)
+/* Port definition for Pin Group BUZZ */
+#define BUZZ_PORT                                                        (GPIOB)
+
+/* Defines for Buzzer: GPIOB.1 with pinCMx 13 on package pin 16 */
+#define BUZZ_Buzzer_PIN                                          (DL_GPIO_PIN_1)
+#define BUZZ_Buzzer_IOMUX                                        (IOMUX_PINCM13)
 /* Defines for L1: GPIOA.14 with pinCMx 36 on package pin 43 */
 #define LED_L1_PORT                                                      (GPIOA)
 #define LED_L1_PIN                                              (DL_GPIO_PIN_14)
@@ -244,12 +250,6 @@ extern "C" {
 #define OLED_CS_PORT                                                     (GPIOC)
 #define OLED_CS_PIN                                              (DL_GPIO_PIN_9)
 #define OLED_CS_IOMUX                                            (IOMUX_PINCM87)
-/* Port definition for Pin Group BUZZ */
-#define BUZZ_PORT                                                        (GPIOA)
-
-/* Defines for Buzzer: GPIOA.0 with pinCMx 1 on package pin 1 */
-#define BUZZ_Buzzer_PIN                                          (DL_GPIO_PIN_0)
-#define BUZZ_Buzzer_IOMUX                                         (IOMUX_PINCM1)
 
 
 /* clang-format on */

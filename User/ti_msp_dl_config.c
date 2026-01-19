@@ -140,6 +140,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
 		 DL_GPIO_HYSTERESIS_DISABLE, DL_GPIO_WAKEUP_DISABLE);
 
+    DL_GPIO_initDigitalOutput(BUZZ_Buzzer_IOMUX);
+
     DL_GPIO_initDigitalOutputFeatures(LED_L1_IOMUX,
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
 		 DL_GPIO_DRIVE_STRENGTH_LOW, DL_GPIO_HIZ_DISABLE);
@@ -244,14 +246,10 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
 		 DL_GPIO_DRIVE_STRENGTH_LOW, DL_GPIO_HIZ_DISABLE);
 
-    DL_GPIO_initDigitalOutput(BUZZ_Buzzer_IOMUX);
-
     DL_GPIO_clearPins(GPIOA, LED_L1_PIN |
 		LED_L2_PIN);
-    DL_GPIO_setPins(GPIOA, BUZZ_Buzzer_PIN);
     DL_GPIO_enableOutput(GPIOA, LED_L1_PIN |
-		LED_L2_PIN |
-		BUZZ_Buzzer_PIN);
+		LED_L2_PIN);
     DL_GPIO_clearPins(GPIOB, LED_L3_PIN |
 		LED_L4_PIN |
 		LED_L5_PIN |
@@ -261,7 +259,9 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		KEYBOARD_H3_PIN |
 		KEYBOARD_H4_PIN |
 		OLED_RES_PIN);
-    DL_GPIO_enableOutput(GPIOB, LED_L3_PIN |
+    DL_GPIO_setPins(GPIOB, BUZZ_Buzzer_PIN);
+    DL_GPIO_enableOutput(GPIOB, BUZZ_Buzzer_PIN |
+		LED_L3_PIN |
 		LED_L4_PIN |
 		LED_L5_PIN |
 		LED_L6_PIN |
@@ -330,6 +330,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
     DL_SYSCTL_enableMFPCLK();
 	DL_SYSCTL_setMFPCLKSource(DL_SYSCTL_MFPCLK_SOURCE_HFCLK);
     DL_SYSCTL_setMCLKSource(SYSOSC, HSCLK, DL_SYSCTL_HSCLK_SOURCE_SYSPLL);
+    /* INT_GROUP1 Priority */
+    NVIC_SetPriority(GPIOB_INT_IRQn, 1);
 
 }
 
@@ -402,6 +404,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_WATCH_TIM_init(void) {
     DL_TimerG_initTimerMode(WATCH_TIM_INST,
         (DL_TimerG_TimerConfig *) &gWATCH_TIMTimerConfig);
     DL_TimerG_enableInterrupt(WATCH_TIM_INST , DL_TIMERG_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(WATCH_TIM_INST_INT_IRQN, 3);
     DL_TimerG_enableClock(WATCH_TIM_INST);
 
 
@@ -439,6 +442,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_ANIME_TIM_init(void) {
     DL_TimerG_initTimerMode(ANIME_TIM_INST,
         (DL_TimerG_TimerConfig *) &gANIME_TIMTimerConfig);
     DL_TimerG_enableInterrupt(ANIME_TIM_INST , DL_TIMERG_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(ANIME_TIM_INST_INT_IRQN, 3);
     DL_TimerG_enableClock(ANIME_TIM_INST);
 
 
@@ -476,6 +480,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_BUZZ_TIM_init(void) {
     DL_TimerA_initTimerMode(BUZZ_TIM_INST,
         (DL_TimerA_TimerConfig *) &gBUZZ_TIMTimerConfig);
     DL_TimerA_enableInterrupt(BUZZ_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(BUZZ_TIM_INST_INT_IRQN, 3);
     DL_TimerA_enableClock(BUZZ_TIM_INST);
 
 
@@ -501,7 +506,7 @@ static const DL_TimerA_ClockConfig gRING_TIMClockConfig = {
  */
 static const DL_TimerA_TimerConfig gRING_TIMTimerConfig = {
     .period     = RING_TIM_INST_LOAD_VALUE,
-    .timerMode  = DL_TIMER_TIMER_MODE_ONE_SHOT,
+    .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
     .startTimer = DL_TIMER_STOP,
 };
 
@@ -513,6 +518,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_RING_TIM_init(void) {
     DL_TimerA_initTimerMode(RING_TIM_INST,
         (DL_TimerA_TimerConfig *) &gRING_TIMTimerConfig);
     DL_TimerA_enableInterrupt(RING_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+	NVIC_SetPriority(RING_TIM_INST_INT_IRQN, 3);
     DL_TimerA_enableClock(RING_TIM_INST);
 
 

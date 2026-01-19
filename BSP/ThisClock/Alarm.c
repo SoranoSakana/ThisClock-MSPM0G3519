@@ -122,7 +122,7 @@ void Alarm_PreviewDisplay(Alarm *alarm, BasicClock *clock)
 void Alarm_SetDisplay(Alarm *alarm)
 {
 	u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
-	cnt = cnt / 2; // 每200ms切换一次动画状态
+	cnt = cnt / 2;						   // 每200ms切换一次动画状态
 	u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
 	u8 animation_offset = 2 - d;
 
@@ -147,7 +147,7 @@ void Alarm_SetDisplay(Alarm *alarm)
 		OLED_Show16x16Char(6 * W16, 2, F16X16_ON, INVERT_YES);
 		OLED_Show16x16Char(7 * W16, 2, F16X16_START, INVERT_YES);
 	}
-	else
+	else if (alarm->alarm_clock[alarm->current_alarm].status == ALARM_OFF)
 	{
 		OLED_Show16x16Char(6 * W16, 2, F16X16_OFF, INVERT_YES);
 		OLED_Show16x16Char(7 * W16, 2, F16X16_CLOSE, INVERT_YES);
@@ -196,7 +196,7 @@ void Alarm_SetDisplay(Alarm *alarm)
 	// 根据当前模式在对应行显示右箭头，其他行显示空白
 	for (int i = 0; i < ALARM_SET_ITEM_MAX; i++)
 		if (i == alarm->set_item)
-			OLED_Show16x16Char(2 * W16, i * 2, F16X16_ARROW_RIGHT0 + animation_offset , INVERT_NO);
+			OLED_Show16x16Char(2 * W16, i * 2, F16X16_ARROW_RIGHT0 + animation_offset, INVERT_NO);
 		else
 			OLED_Show16x16Char(2 * W16, i * 2, F16X16_EMPTY, INVERT_NO);
 }
@@ -424,10 +424,10 @@ void Alarm_TimeSet(Alarm *alarm, BasicClock *clock, u8 key_value)
 void Alarm_WeekdaySetDisplay(Alarm *alarm, BasicClock *clock)
 {
 	u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
-	cnt = cnt / 2; // 每200ms切换一次动画状态
+	cnt = cnt / 2;						   // 每200ms切换一次动画状态
 	u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
 	u8 animation_offset = 2 - d;
-	
+
 	ALARM_CLOCK *op_alarm = &alarm->alarm_clock[alarm->current_alarm];
 	// 显示标题"闹钟响铃于:"
 	OLED_Show16x16Char(0 * W16, 0, F16X16_ALARM, INVERT_NO);
@@ -435,7 +435,7 @@ void Alarm_WeekdaySetDisplay(Alarm *alarm, BasicClock *clock)
 	OLED_Show16x16Char(2 * W16, 0, F16X16_SOUND, INVERT_NO);
 	OLED_Show16x16Char(3 * W16, 0, F16X16_RING, INVERT_NO);
 	OLED_Show16x16Char(4 * W16, 0, F16X16_AT, INVERT_NO);
-	OLED_Show8x16Char (5 * W16, 0, 10, INVERT_NO);
+	OLED_Show8x16Char(5 * W16, 0, 10, INVERT_NO);
 
 	// 根据当前闹钟响起在星期几来显示
 	INVERT_MODE eninvert = (op_alarm->weekday[7] ? INVERT_YES : INVERT_NO);
@@ -443,7 +443,7 @@ void Alarm_WeekdaySetDisplay(Alarm *alarm, BasicClock *clock)
 	OLED_Show16x16Char(1 * W16, 2, enarrow, INVERT_NO);
 	OLED_Show16x16Char(1 * W16, 4, F16X16_WEEK, eninvert);
 	OLED_Show16x16Char(1 * W16, 6, F16X16_SUN, eninvert);
-	
+
 	for (int i = 1; i <= 6; i++)
 	{
 		INVERT_MODE eninvert = (op_alarm->weekday[i] ? INVERT_YES : INVERT_NO);
@@ -462,7 +462,7 @@ void Alarm_WeekdaySetDisplay(Alarm *alarm, BasicClock *clock)
 void Alarm_WeekdaySet(Alarm *alarm, u8 key_value)
 {
 	ALARM_CLOCK *op_alarm = &alarm->alarm_clock[alarm->current_alarm];
-	switch(key_value)
+	switch (key_value)
 	{
 	// 切换选择星期几
 	case 'A':
@@ -474,13 +474,84 @@ void Alarm_WeekdaySet(Alarm *alarm, u8 key_value)
 		break;
 	}
 	// 选择的星期几状态全部为有效/无效
-	if(UserKey_Valid())
+	if (UserKey_Valid())
 	{
 		static bool all_weekday_set_valid = false;
 		all_weekday_set_valid = !all_weekday_set_valid;
-		if(all_weekday_set_valid)
+		if (all_weekday_set_valid)
 			memset(op_alarm->weekday, 0, sizeof(op_alarm->weekday));
 		else
 			memset(op_alarm->weekday, 1, sizeof(op_alarm->weekday));
+	}
+}
+
+/**
+ * @brief 单个闹钟响铃控制
+ * @param alarm_clock 指向ALARM_CLOCK结构体的指针
+ * @return true 闹钟应该响铃
+ * @return false 闹钟不该响铃
+ */
+bool Alarm_Clock_Sound(ALARM_CLOCK *alarm_clock, BasicClock *clock)
+{
+	// 检查闹钟是否已启用
+	if (alarm_clock->status == ALARM_OFF)
+		return false;
+
+	// 若已启用检查闹钟时间是否与当前时间相等
+	if (!isTimeEqual(&alarm_clock->time, &clock->time))
+		return false;
+
+	// 若时间相等检查闹钟模式
+	// 若为单次模式则直接响铃
+	if (alarm_clock->mode == ALARM_SINGLE)
+	{
+		alarm_clock->sound_status = ALARM_SOUND;
+		// 并把闹钟状态设置为关闭
+		alarm_clock->status = ALARM_OFF;
+		return true;
+	}
+	// 若为循环模式则检查是否在闹钟设置的星期几
+	else if (alarm_clock->mode = ALARM_REPEAT)
+	{
+		if (!(alarm_clock->weekday[clock->date.weekday]))
+			return false;
+		return true;
+		alarm_clock->sound_status = ALARM_SOUND;
+	}
+}
+
+/**
+ * @brief 闹钟响铃控制
+ * @param alarm 指向Alarm结构体的指针
+ */
+void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
+{
+	if (!buzzer->BUZZ_PlayStatus)
+	{
+		// 先关闭响铃
+		BUZZ_OFF();
+		BUZZ_PlayOFF();
+		LED_Off(2);
+		LED_Off(3);
+		for (int i = 0; i < alarm->alarm_num; i++)
+		{
+			alarm->alarm_clock[i].sound_status = ALARM_IDLE;
+		}
+		// 再检查是否有闹钟需要响铃
+		u8 cnt = 0;
+		for (int i = 0; i < alarm->alarm_num; i++)
+		{
+			if (Alarm_Clock_Sound(&alarm->alarm_clock[i], clock))
+				cnt++;
+		}
+		if (cnt == 0)
+			return;
+
+		// 若有闹钟需要响铃则准备响铃
+		buzzer->BUZZ_vibrate_cnt = 0;
+		buzzer->BUZZ_music_cnt = 0;
+		buzzer->BUZZ_PlayStatus = true;
+		BUZZ_ON();
+		BUZZ_PlayON();
 	}
 }

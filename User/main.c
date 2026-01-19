@@ -4,6 +4,8 @@
 
 ThisClock clock;
 
+BUZZ buzzer;
+
 void SYS_Init();
 
 int main(void)
@@ -13,11 +15,14 @@ int main(void)
     
     while (1)
     {
-        /* 轮询按键 */
+        /* 按键处理 */
         Keyboard();
 
         /* 调用当前模式的处理函数 */
         ThisClock_HandleCurrentMode(&clock);
+
+        /* 闹钟处理 */
+        Alarm_SoundControl(&clock.alarm, &clock.basic_clock, &buzzer);
     }
 }
 
@@ -35,6 +40,9 @@ void SYS_Init()
 
     // 动画定时器初始化
     AnimeCtl_TimerInit();
+
+    // 蜂鸣器初始化
+    BUZZ_Init(&buzzer);
 
     // 初始化数字钟实例
     ThisClock_Init(&clock);
@@ -65,6 +73,23 @@ void ANIME_TIM_INST_IRQHandler(void)
 {
     // 动画定时器驱动动画更新
     AnimeCtl_cntUpdate();
+    LED_On(1);
+}
+
+/* 蜂鸣器振动控制定时器中断处理函数 */
+void BUZZ_TIM_INST_IRQHandler(void)
+{
+    BUZZ_buzzCntUpdate(&buzzer);
+    if(buzzer.BUZZ_PlayStatus)
+        BUZZ_PlayMusic(&buzzer, Ode_to_Joy, 254);
+    LED_On(2);
+}
+
+/* 音乐播放控制定时器中断处理函数 */
+void RING_TIM_INST_IRQHandler(void)
+{
+    BUZZ_musicCntUpdate(&buzzer,128);
+    LED_On(3);
 }
 /* 按键中断处理函数 */
 void GROUP1_IRQHandler(void)

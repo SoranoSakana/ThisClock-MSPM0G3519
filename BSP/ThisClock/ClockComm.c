@@ -31,6 +31,14 @@ u8 calWeek(u32 year, u8 month, u8 day)
     return w == 0 ? 7 : w; // 将0转换为7，表示星期天
 }
 
+/* 判断时间是否相等 */
+bool isTimeEqual(Time* time1, Time* time2)
+{
+    return (time1->hour == time2->hour) &&
+           (time1->minute == time2->minute) &&
+           (time1->second == time2->second);
+}
+
 /* 更新数值的通用函数 */
 /*
  * 函数功能：根据输入的数字键值更新指定数值的某一位数字

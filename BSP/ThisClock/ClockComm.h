@@ -32,10 +32,11 @@ typedef enum{
 }SESSION;
 
 
-/* 工具函数 - 日历计算 */
+/* 工具函数 */
 bool isLeapYear(u32 year);
 u8 getMonthDay(u32 year, u8 month);
 u8 calWeek(u32 year, u8 month, u8 day);
+bool isTimeEqual(Time* time1, Time* time2);
 
 /* 更新数值的通用函数 */
 u32 updateDigitValue(u32 currentValue, u8 totalDigits, u8 *currentDigitPos, char key_value);

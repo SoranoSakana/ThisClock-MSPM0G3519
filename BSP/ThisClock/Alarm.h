@@ -108,4 +108,9 @@ void Alarm_WeekdaySetDisplay(Alarm* alarm, BasicClock* clock);
 /* 闹钟星期设置 */
 void Alarm_WeekdaySet(Alarm* alarm, u8 key_value);
 
+/* 单个闹钟响铃控制 */
+bool Alarm_Clock_Sound(ALARM_CLOCK* alarm_clock, BasicClock* clock);
+
+/* 闹钟响铃控制 */
+void Alarm_SoundControl(Alarm* alarm, BasicClock* clock, BUZZ* Buzzer);
 #endif
