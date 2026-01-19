@@ -5,8 +5,8 @@
 unsigned char OLED_Buffer[8][128];
 
 // 当前写入位置（用于缓冲同步）
-static u8 g_OLED_X = 0;  // 当前列（0-127）
-static u8 g_OLED_Y = 0;  // 当前页（0-7）
+static u8 g_OLED_X = 0; // 当前列（0-127）
+static u8 g_OLED_Y = 0; // 当前页（0-7）
 
 void OLED_spi0_init(void)
 {
@@ -46,11 +46,13 @@ void OLED_spi0_init(void)
 void OLED_WR_Byte(u8 dat, u8 cmd)
 {
 	// 同步写入缓冲数组（仅当写入数据时）
-	if(cmd == OLED_DATA && g_OLED_Y < 8 && g_OLED_X < 128) {
+	if (cmd == OLED_DATA && g_OLED_Y < 8 && g_OLED_X < 128)
+	{
 		OLED_Buffer[g_OLED_Y][g_OLED_X] = dat;
 		// 列递增，如果超过128则自动换页
 		g_OLED_X++;
-		if(g_OLED_X >= 128) {
+		if (g_OLED_X >= 128)
+		{
 			g_OLED_X = 0;
 			g_OLED_Y++;
 		}
@@ -110,12 +112,14 @@ void OLED_Clear(void)
 {
 	u8 i, n;
 	// 同时清空缓冲数组
-	for(i = 0; i < 8; i++) {
-		for(n = 0; n < 128; n++) {
+	for (i = 0; i < 8; i++)
+	{
+		for (n = 0; n < 128; n++)
+		{
 			OLED_Buffer[i][n] = 0x00;
 		}
 	}
-	
+
 	for (i = 0; i < 8; i++)
 	{
 		OLED_WR_Byte(0xb0 + i, OLED_CMD); // 设置页地址（0~7）
@@ -321,13 +325,12 @@ void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x)
 {
 	// 超限检查
-	if(start_page >= end_page || start_x >= end_x)
+	if (start_page >= end_page || start_x >= end_x)
 		return;
-	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
+	if (start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
 		return;
-	if(start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
+	if (start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
 		return;
-
 
 	u8 roll_page = 0;
 	for (roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
@@ -351,15 +354,15 @@ void OLED_RollUpPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_
 void OLED_RollDownPart(unsigned char bmp_up[], unsigned char bmp_down[], u8 start_page, u8 end_page, u8 start_x, u8 end_x)
 {
 	// 超限检查
-	if(start_page >= end_page || start_x >= end_x)
+	if (start_page >= end_page || start_x >= end_x)
 		return;
-	if(start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
+	if (start_page < 0 || start_page > 7 || end_page < 1 || end_page > 8)
 		return;
-	if(start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
+	if (start_x < 0 || start_x > 127 || end_x < 1 || end_x > 128)
 		return;
 
 	u8 roll_page = 0;
-	for(roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
+	for (roll_page = 1; roll_page <= (end_page - start_page); roll_page++)
 	{
 		for (int y = start_page; y < end_page; y++)
 		{
@@ -536,76 +539,76 @@ void OLED_Show32x32Char(u8 x0, u8 y0, my_F32x32_CharIdx char_idx, u8 invert)
 /* 显示多位数字并反白当前编辑位 - 16x32字体 */
 void OLED_ShowEdit16x32Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 {
-    u8 t, temp;
-    for (t = 0; t < digit; t++)
-    {
-        temp = (num / oled_pow(10, digit - t - 1)) % 10;
-        // 当前编辑位反色显示，非编辑位正常显示
-        INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
-        OLED_Show16x32Char(x0 + W16 * t, y0, (u8)temp, eninvert);
-    }
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	// 超出显示宽度的位数直接截断为能容纳的最大位数
+	{
+		u8 max_digits = (Max_Column - x0) / W16;
+		if (digit > max_digits)
+			digit = max_digits;
+	}
+	u8 t, temp;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		// 当前编辑位反色显示，非编辑位正常显示
+		INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
+		OLED_Show16x32Char(x0 + W16 * t, y0, (u8)temp, eninvert);
+	}
 }
 
 /* 显示多位数字并反白当前编辑位 - 16x16字体 */
 void OLED_ShowEdit16x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 {
-    // 限位 x0 (u8 无需下界检查)
-    if (x0 > 112)
-        x0 = 112;
-    // 限位 y0
-    if (y0 > 6)
-        y0 = 6;
-    // 超出显示宽度的位数直接截断为能容纳的最大位数
-    {
-        u8 max_digits = (Max_Column - x0) / W16;
-        if (digit > max_digits)
-            digit = max_digits;
-    }
-
-    u8 t, temp;
-    u8 enshow = 0;
-    u8 fill_byte_normal = 0x00;
-    u8 fill_byte_invert = 0xFF;
-    
-    for (t = 0; t < digit; t++)
-    {
-        temp = (num / oled_pow(10, digit - t - 1)) % 10;
-        if (enshow == 0 && t < (digit - 1))
-        {
-            if (temp == 0)
-            {
-                // 前导0 -> 清空或填充对应16x16区域（对每页一次性写入 W16 个字节）
-                INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
-                u8 fill_byte = eninvert ? fill_byte_invert : fill_byte_normal;
-                
-                for (u8 py = y0; py < y0 + 2; py++)
-                {
-                    OLED_Set_Pos(x0 + W16 * t, py);
-                    for (u8 i = 0; i < W16; i++)
-                        OLED_WR_Byte(fill_byte, OLED_DATA);
-                }
-                continue;
-            }
-            else
-                enshow = 1;
-        }
-        // 显示数字，当前编辑位反色显示
-        INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
-        OLED_Show16x16Char(x0 + W16 * t, y0, (my_F16x16_CharIdx)temp, eninvert);
-    }
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	// 超出显示宽度的位数直接截断为能容纳的最大位数
+	{
+		u8 max_digits = (Max_Column - x0) / W16;
+		if (digit > max_digits)
+			digit = max_digits;
+	}
+	u8 t, temp;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		// 显示数字，当前编辑位反色显示
+		INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
+		OLED_Show16x16Char(x0 + W16 * t, y0, (my_F16x16_CharIdx)temp, eninvert);
+	}
 }
 
 /* 显示多位数字并反白当前编辑位 - 8x16字体 */
 void OLED_ShowEdit8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 {
-    u8 t, temp;
-    for (t = 0; t < digit; t++)
-    {
-        temp = (num / oled_pow(10, digit - t - 1)) % 10;
-        // 当前编辑位反色显示，非编辑位正常显示
-        INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
-        OLED_Show8x16Char(x0 + W8 * t, y0, (u8)temp, eninvert);
-    }
+	// 限位 x0 (u8 无需下界检查)
+	if (x0 > 112)
+		x0 = 112;
+	// 限位 y0
+	if (y0 > 6)
+		y0 = 6;
+	// 超出显示宽度的位数直接截断为能容纳的最大位数
+	{
+		u8 max_digits = (Max_Column - x0) / W16;
+		if (digit > max_digits)
+			digit = max_digits;
+	}
+	u8 t, temp;
+	for (t = 0; t < digit; t++)
+	{
+		temp = (num / oled_pow(10, digit - t - 1)) % 10;
+		// 当前编辑位反色显示，非编辑位正常显示
+		INVERT_MODE eninvert = (t == current_digit) ? INVERT_YES : INVERT_NO;
+		OLED_Show8x16Char(x0 + W8 * t, y0, (u8)temp, eninvert);
+	}
 }
 
 /* ============================= OLED缓冲读写接口 ============================= */
@@ -613,7 +616,7 @@ void OLED_ShowEdit8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 // 获取缓冲中指定位置的字节
 u8 OLED_ReadBuffer(u8 page, u8 col)
 {
-	if(page >= 8 || col >= 128)
+	if (page >= 8 || col >= 128)
 		return 0;
 	return OLED_Buffer[page][col];
 }
@@ -621,13 +624,13 @@ u8 OLED_ReadBuffer(u8 page, u8 col)
 // 直接写入缓冲（不更新硬件）
 void OLED_WriteBuffer(u8 page, u8 col, u8 dat)
 {
-	if(page >= 8 || col >= 128)
+	if (page >= 8 || col >= 128)
 		return;
 	OLED_Buffer[page][col] = dat;
 }
 
 // 获取整个缓冲的指针（用于批量读取）
-unsigned char* OLED_GetBuffer(void)
+unsigned char *OLED_GetBuffer(void)
 {
-	return (unsigned char*)OLED_Buffer;
+	return (unsigned char *)OLED_Buffer;
 }

@@ -40,8 +40,10 @@
 
 #include "ti_msp_dl_config.h"
 
-DL_TimerA_backupConfig gBASIC_TIMBackup;
-DL_TimerA_backupConfig gWATCH_TIMBackup;
+DL_TimerG_backupConfig gBASIC_TIMBackup;
+DL_TimerG_backupConfig gWATCH_TIMBackup;
+DL_TimerA_backupConfig gBUZZ_TIMBackup;
+DL_TimerA_backupConfig gRING_TIMBackup;
 DL_SPI_backupConfig gSPI_0Backup;
 
 /*
@@ -56,10 +58,15 @@ SYSCONFIG_WEAK void SYSCFG_DL_init(void)
     SYSCFG_DL_SYSCTL_init();
     SYSCFG_DL_BASIC_TIM_init();
     SYSCFG_DL_WATCH_TIM_init();
+    SYSCFG_DL_ANIME_TIM_init();
+    SYSCFG_DL_BUZZ_TIM_init();
+    SYSCFG_DL_RING_TIM_init();
     SYSCFG_DL_SPI_0_init();
     /* Ensure backup structures have no valid state */
 	gBASIC_TIMBackup.backupRdy 	= false;
 	gWATCH_TIMBackup.backupRdy 	= false;
+	gBUZZ_TIMBackup.backupRdy 	= false;
+	gRING_TIMBackup.backupRdy 	= false;
 	gSPI_0Backup.backupRdy 	= false;
 
 }
@@ -71,8 +78,10 @@ SYSCONFIG_WEAK bool SYSCFG_DL_saveConfiguration(void)
 {
     bool retStatus = true;
 
-	retStatus &= DL_TimerA_saveConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup);
-	retStatus &= DL_TimerA_saveConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup);
+	retStatus &= DL_TimerG_saveConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup);
+	retStatus &= DL_TimerG_saveConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup);
+	retStatus &= DL_TimerA_saveConfiguration(BUZZ_TIM_INST, &gBUZZ_TIMBackup);
+	retStatus &= DL_TimerA_saveConfiguration(RING_TIM_INST, &gRING_TIMBackup);
 	retStatus &= DL_SPI_saveConfiguration(SPI_0_INST, &gSPI_0Backup);
 
     return retStatus;
@@ -83,8 +92,10 @@ SYSCONFIG_WEAK bool SYSCFG_DL_restoreConfiguration(void)
 {
     bool retStatus = true;
 
-	retStatus &= DL_TimerA_restoreConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup, false);
-	retStatus &= DL_TimerA_restoreConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup, false);
+	retStatus &= DL_TimerG_restoreConfiguration(BASIC_TIM_INST, &gBASIC_TIMBackup, false);
+	retStatus &= DL_TimerG_restoreConfiguration(WATCH_TIM_INST, &gWATCH_TIMBackup, false);
+	retStatus &= DL_TimerA_restoreConfiguration(BUZZ_TIM_INST, &gBUZZ_TIMBackup, false);
+	retStatus &= DL_TimerA_restoreConfiguration(RING_TIM_INST, &gRING_TIMBackup, false);
 	retStatus &= DL_SPI_restoreConfiguration(SPI_0_INST, &gSPI_0Backup);
 
     return retStatus;
@@ -95,15 +106,21 @@ SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
     DL_GPIO_reset(GPIOA);
     DL_GPIO_reset(GPIOB);
     DL_GPIO_reset(GPIOC);
-    DL_TimerA_reset(BASIC_TIM_INST);
-    DL_TimerA_reset(WATCH_TIM_INST);
+    DL_TimerG_reset(BASIC_TIM_INST);
+    DL_TimerG_reset(WATCH_TIM_INST);
+    DL_TimerG_reset(ANIME_TIM_INST);
+    DL_TimerA_reset(BUZZ_TIM_INST);
+    DL_TimerA_reset(RING_TIM_INST);
     DL_SPI_reset(SPI_0_INST);
 
     DL_GPIO_enablePower(GPIOA);
     DL_GPIO_enablePower(GPIOB);
     DL_GPIO_enablePower(GPIOC);
-    DL_TimerA_enablePower(BASIC_TIM_INST);
-    DL_TimerA_enablePower(WATCH_TIM_INST);
+    DL_TimerG_enablePower(BASIC_TIM_INST);
+    DL_TimerG_enablePower(WATCH_TIM_INST);
+    DL_TimerG_enablePower(ANIME_TIM_INST);
+    DL_TimerA_enablePower(BUZZ_TIM_INST);
+    DL_TimerA_enablePower(RING_TIM_INST);
     DL_SPI_enablePower(SPI_0_INST);
     delay_cycles(POWER_STARTUP_DELAY);
 }
@@ -227,10 +244,14 @@ SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
 		 DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_PULL_UP,
 		 DL_GPIO_DRIVE_STRENGTH_LOW, DL_GPIO_HIZ_DISABLE);
 
+    DL_GPIO_initDigitalOutput(BUZZ_Buzzer_IOMUX);
+
     DL_GPIO_clearPins(GPIOA, LED_L1_PIN |
 		LED_L2_PIN);
+    DL_GPIO_setPins(GPIOA, BUZZ_Buzzer_PIN);
     DL_GPIO_enableOutput(GPIOA, LED_L1_PIN |
-		LED_L2_PIN);
+		LED_L2_PIN |
+		BUZZ_Buzzer_PIN);
     DL_GPIO_clearPins(GPIOB, LED_L3_PIN |
 		LED_L4_PIN |
 		LED_L5_PIN |
@@ -319,7 +340,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
  *   10000 Hz = 1000000 Hz / (4 * (99 + 1))
  */
-static const DL_TimerA_ClockConfig gBASIC_TIMClockConfig = {
+static const DL_TimerG_ClockConfig gBASIC_TIMClockConfig = {
     .clockSel    = DL_TIMER_CLOCK_MFCLK,
     .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
     .prescale    = 99U,
@@ -329,7 +350,7 @@ static const DL_TimerA_ClockConfig gBASIC_TIMClockConfig = {
  * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
  * BASIC_TIM_INST_LOAD_VALUE = (1 * 10000 Hz) - 1
  */
-static const DL_TimerA_TimerConfig gBASIC_TIMTimerConfig = {
+static const DL_TimerG_TimerConfig gBASIC_TIMTimerConfig = {
     .period     = BASIC_TIM_INST_LOAD_VALUE,
     .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
     .startTimer = DL_TIMER_STOP,
@@ -337,14 +358,14 @@ static const DL_TimerA_TimerConfig gBASIC_TIMTimerConfig = {
 
 SYSCONFIG_WEAK void SYSCFG_DL_BASIC_TIM_init(void) {
 
-    DL_TimerA_setClockConfig(BASIC_TIM_INST,
-        (DL_TimerA_ClockConfig *) &gBASIC_TIMClockConfig);
+    DL_TimerG_setClockConfig(BASIC_TIM_INST,
+        (DL_TimerG_ClockConfig *) &gBASIC_TIMClockConfig);
 
-    DL_TimerA_initTimerMode(BASIC_TIM_INST,
-        (DL_TimerA_TimerConfig *) &gBASIC_TIMTimerConfig);
-    DL_TimerA_enableInterrupt(BASIC_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+    DL_TimerG_initTimerMode(BASIC_TIM_INST,
+        (DL_TimerG_TimerConfig *) &gBASIC_TIMTimerConfig);
+    DL_TimerG_enableInterrupt(BASIC_TIM_INST , DL_TIMERG_INTERRUPT_ZERO_EVENT);
 	NVIC_SetPriority(BASIC_TIM_INST_INT_IRQN, 0);
-    DL_TimerA_enableClock(BASIC_TIM_INST);
+    DL_TimerG_enableClock(BASIC_TIM_INST);
 
 
 
@@ -357,7 +378,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_BASIC_TIM_init(void) {
  * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
  *   10000 Hz = 1000000 Hz / (4 * (99 + 1))
  */
-static const DL_TimerA_ClockConfig gWATCH_TIMClockConfig = {
+static const DL_TimerG_ClockConfig gWATCH_TIMClockConfig = {
     .clockSel    = DL_TIMER_CLOCK_MFCLK,
     .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
     .prescale    = 99U,
@@ -367,7 +388,7 @@ static const DL_TimerA_ClockConfig gWATCH_TIMClockConfig = {
  * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
  * WATCH_TIM_INST_LOAD_VALUE = (1 ms * 10000 Hz) - 1
  */
-static const DL_TimerA_TimerConfig gWATCH_TIMTimerConfig = {
+static const DL_TimerG_TimerConfig gWATCH_TIMTimerConfig = {
     .period     = WATCH_TIM_INST_LOAD_VALUE,
     .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
     .startTimer = DL_TIMER_STOP,
@@ -375,13 +396,124 @@ static const DL_TimerA_TimerConfig gWATCH_TIMTimerConfig = {
 
 SYSCONFIG_WEAK void SYSCFG_DL_WATCH_TIM_init(void) {
 
-    DL_TimerA_setClockConfig(WATCH_TIM_INST,
-        (DL_TimerA_ClockConfig *) &gWATCH_TIMClockConfig);
+    DL_TimerG_setClockConfig(WATCH_TIM_INST,
+        (DL_TimerG_ClockConfig *) &gWATCH_TIMClockConfig);
 
-    DL_TimerA_initTimerMode(WATCH_TIM_INST,
-        (DL_TimerA_TimerConfig *) &gWATCH_TIMTimerConfig);
-    DL_TimerA_enableInterrupt(WATCH_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
-    DL_TimerA_enableClock(WATCH_TIM_INST);
+    DL_TimerG_initTimerMode(WATCH_TIM_INST,
+        (DL_TimerG_TimerConfig *) &gWATCH_TIMTimerConfig);
+    DL_TimerG_enableInterrupt(WATCH_TIM_INST , DL_TIMERG_INTERRUPT_ZERO_EVENT);
+    DL_TimerG_enableClock(WATCH_TIM_INST);
+
+
+
+
+
+}
+
+/*
+ * Timer clock configuration to be sourced by MFCLK /  (1000000 Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   10000 Hz = 1000000 Hz / (4 * (99 + 1))
+ */
+static const DL_TimerG_ClockConfig gANIME_TIMClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_MFCLK,
+    .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
+    .prescale    = 99U,
+};
+
+/*
+ * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
+ * ANIME_TIM_INST_LOAD_VALUE = (1 ms * 10000 Hz) - 1
+ */
+static const DL_TimerG_TimerConfig gANIME_TIMTimerConfig = {
+    .period     = ANIME_TIM_INST_LOAD_VALUE,
+    .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
+    .startTimer = DL_TIMER_STOP,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_ANIME_TIM_init(void) {
+
+    DL_TimerG_setClockConfig(ANIME_TIM_INST,
+        (DL_TimerG_ClockConfig *) &gANIME_TIMClockConfig);
+
+    DL_TimerG_initTimerMode(ANIME_TIM_INST,
+        (DL_TimerG_TimerConfig *) &gANIME_TIMTimerConfig);
+    DL_TimerG_enableInterrupt(ANIME_TIM_INST , DL_TIMERG_INTERRUPT_ZERO_EVENT);
+    DL_TimerG_enableClock(ANIME_TIM_INST);
+
+
+
+
+
+}
+
+/*
+ * Timer clock configuration to be sourced by MFCLK /  (1000000 Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   1000000 Hz = 1000000 Hz / (4 * (0 + 1))
+ */
+static const DL_TimerA_ClockConfig gBUZZ_TIMClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_MFCLK,
+    .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
+    .prescale    = 0U,
+};
+
+/*
+ * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
+ * BUZZ_TIM_INST_LOAD_VALUE = (10us * 1000000 Hz) - 1
+ */
+static const DL_TimerA_TimerConfig gBUZZ_TIMTimerConfig = {
+    .period     = BUZZ_TIM_INST_LOAD_VALUE,
+    .timerMode  = DL_TIMER_TIMER_MODE_PERIODIC,
+    .startTimer = DL_TIMER_STOP,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_BUZZ_TIM_init(void) {
+
+    DL_TimerA_setClockConfig(BUZZ_TIM_INST,
+        (DL_TimerA_ClockConfig *) &gBUZZ_TIMClockConfig);
+
+    DL_TimerA_initTimerMode(BUZZ_TIM_INST,
+        (DL_TimerA_TimerConfig *) &gBUZZ_TIMTimerConfig);
+    DL_TimerA_enableInterrupt(BUZZ_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+    DL_TimerA_enableClock(BUZZ_TIM_INST);
+
+
+
+
+
+}
+
+/*
+ * Timer clock configuration to be sourced by MFCLK /  (1000000 Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   10000 Hz = 1000000 Hz / (4 * (99 + 1))
+ */
+static const DL_TimerA_ClockConfig gRING_TIMClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_MFCLK,
+    .divideRatio = DL_TIMER_CLOCK_DIVIDE_4,
+    .prescale    = 99U,
+};
+
+/*
+ * Timer load value (where the counter starts from) is calculated as (timerPeriod * timerClockFreq) - 1
+ * RING_TIM_INST_LOAD_VALUE = (250 ms * 10000 Hz) - 1
+ */
+static const DL_TimerA_TimerConfig gRING_TIMTimerConfig = {
+    .period     = RING_TIM_INST_LOAD_VALUE,
+    .timerMode  = DL_TIMER_TIMER_MODE_ONE_SHOT,
+    .startTimer = DL_TIMER_STOP,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_RING_TIM_init(void) {
+
+    DL_TimerA_setClockConfig(RING_TIM_INST,
+        (DL_TimerA_ClockConfig *) &gRING_TIMClockConfig);
+
+    DL_TimerA_initTimerMode(RING_TIM_INST,
+        (DL_TimerA_TimerConfig *) &gRING_TIMTimerConfig);
+    DL_TimerA_enableInterrupt(RING_TIM_INST , DL_TIMERA_INTERRUPT_ZERO_EVENT);
+    DL_TimerA_enableClock(RING_TIM_INST);
 
 
 

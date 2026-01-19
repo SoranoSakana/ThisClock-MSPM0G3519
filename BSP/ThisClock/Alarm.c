@@ -121,6 +121,11 @@ void Alarm_PreviewDisplay(Alarm *alarm, BasicClock *clock)
  */
 void Alarm_SetDisplay(Alarm *alarm)
 {
+	u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
+	cnt = cnt / 2; // 每200ms切换一次动画状态
+	u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
+	u8 animation_offset = 2 - d;
+
 	// 显示当前闹钟编号
 	OLED_Show16x16Char(0 * W16, 0, F16X16_ALARM, INVERT_NO);
 	OLED_Show16x16Char(0 * W16, 2, F16X16_CLOCK, INVERT_NO);
@@ -191,7 +196,7 @@ void Alarm_SetDisplay(Alarm *alarm)
 	// 根据当前模式在对应行显示右箭头，其他行显示空白
 	for (int i = 0; i < ALARM_SET_ITEM_MAX; i++)
 		if (i == alarm->set_item)
-			OLED_Show16x16Char(2 * W16, i * 2, F16X16_ARROW_RIGHT1, INVERT_NO);
+			OLED_Show16x16Char(2 * W16, i * 2, F16X16_ARROW_RIGHT0 + animation_offset , INVERT_NO);
 		else
 			OLED_Show16x16Char(2 * W16, i * 2, F16X16_EMPTY, INVERT_NO);
 }
@@ -418,9 +423,10 @@ void Alarm_TimeSet(Alarm *alarm, BasicClock *clock, u8 key_value)
  */
 void Alarm_WeekdaySetDisplay(Alarm *alarm, BasicClock *clock)
 {
-	u8 cnt = clock->time.second % 5;
-	u8 d = cnt - 2 > 0 ? 2 - cnt: cnt - 2;
-	u8 animation_offset = d + 2;
+	u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
+	cnt = cnt / 2; // 每200ms切换一次动画状态
+	u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
+	u8 animation_offset = 2 - d;
 	
 	ALARM_CLOCK *op_alarm = &alarm->alarm_clock[alarm->current_alarm];
 	// 显示标题"闹钟响铃于:"

@@ -33,6 +33,9 @@ void SYS_Init()
     // 按键中断使能
     NVIC_EnableIRQ(GPIO_MULTIPLE_GPIOB_INT_IRQN);
 
+    // 动画定时器初始化
+    AnimeCtl_TimerInit();
+
     // 初始化数字钟实例
     ThisClock_Init(&clock);
 
@@ -57,6 +60,12 @@ void WATCH_TIM_INST_IRQHandler(void)
     Watch_Update(&(clock.watch));
 }
 
+/* 动画定时器中断处理函数 */
+void ANIME_TIM_INST_IRQHandler(void)
+{
+    // 动画定时器驱动动画更新
+    AnimeCtl_cntUpdate();
+}
 /* 按键中断处理函数 */
 void GROUP1_IRQHandler(void)
 {

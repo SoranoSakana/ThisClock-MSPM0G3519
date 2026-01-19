@@ -38,6 +38,10 @@ void Setting_GenHour12(Setting *setting, BasicClock *clock)
  */
 void Setting_PreviewDisplay(Setting *setting, BasicClock *clock)
 {
+    u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
+    cnt = cnt / 2;                         // 每200ms切换一次动画状态
+    u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
+    u8 animation_offset = 2 - d;
 
     // 显示界面标题："设置"
     OLED_Show16x16Char(0 * W16, 0, F16X16_SET1, INVERT_NO);
@@ -66,7 +70,7 @@ void Setting_PreviewDisplay(Setting *setting, BasicClock *clock)
     // 根据当前模式在对应行显示右箭头，其他行显示空白
     for (int i = 1; i < SETTING_MAX; i++)
         if (i == setting->mode)
-            OLED_Show16x16Char(0, i * 2, F16X16_ARROW_RIGHT1, INVERT_NO);
+            OLED_Show16x16Char(0, i * 2, F16X16_ARROW_RIGHT0 + animation_offset, INVERT_NO);
         else
             OLED_Show16x16Char(0, i * 2, F16X16_EMPTY, INVERT_NO);
 
@@ -114,29 +118,54 @@ void Setting_DetailDisplay(Setting *setting, BasicClock *clock)
             case SET_ITEM_NONE:
                 // 如果没有选择任何设置项，则默认显示当前时间
                 // 显示小时（非编辑状态）
-                OLED_Show16x32Num(2 * W16, 2, setting->set_time.hour, 2, INVERT_NO);
+                OLED_Show16x32Num(0 * W16, 2, setting->set_time.hour, 2, INVERT_NO);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
                 // 显示分钟（非编辑状态）
-                OLED_Show16x32Num(5 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 break;
             case SET_ITEM_HOUR:
-                // 显示小时，使用16x32大字体
                 // 显示小时，当前编辑位反色显示
-                OLED_ShowEdit16x32Num(2 * W16, 2, setting->set_time.hour, 2, setting->set_digit);
+                OLED_ShowEdit16x32Num(0 * W16, 2, setting->set_time.hour, 2, setting->set_digit);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
                 // 显示分钟（非编辑状态）
-                OLED_Show16x32Num(5 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 break;
 
             case SET_ITEM_MINUTE:
-                // 显示分钟，使用16x32大字体，当前编辑位反色显示
-                OLED_ShowEdit16x32Num(5 * W16, 2, setting->set_time.minute, 2, setting->set_digit);
-                // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
                 // 显示小时（非编辑状态）
-                OLED_Show16x32Num(2 * W16, 2, setting->set_time.hour, 2, INVERT_NO);
+                OLED_Show16x32Num(0 * W16, 2, setting->set_time.hour, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
+                // 显示分钟，使用16x32大字体，当前编辑位反色显示
+                OLED_ShowEdit16x32Num(3 * W16, 2, setting->set_time.minute, 2, setting->set_digit);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
+                break;
+            case SET_ITEM_SECOND:
+                // 显示小时（非编辑状态）
+                OLED_Show16x32Num(0 * W16, 2, setting->set_time.hour, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
+                // 显示分钟（非编辑状态）
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（可编辑状态）
+                OLED_ShowEdit16x32Num(6 * W16, 2, setting->set_time.second, 2, setting->set_digit);
+                break;
+            default:
                 break;
             }
         }
@@ -148,79 +177,118 @@ void Setting_DetailDisplay(Setting *setting, BasicClock *clock)
             {
             case SET_ITEM_NONE:
                 // 显示小时（非编辑状态）
-                OLED_Show16x32Num(2 * W16, 2, setting->hour_12, 2, INVERT_NO);
+                OLED_Show16x32Num(0 * W16, 2, setting->hour_12, 2, INVERT_NO);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
                 // 显示分钟（非编辑状态）
-                OLED_Show16x32Num(5 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 // 显示上午/下午标识
                 if (setting->session == SESSION_AM)
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);   // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);   // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
                 }
                 else
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);  // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);  // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
                 }
                 break;
             case SET_ITEM_SESSION:
                 // 显示小时（非编辑状态）
-                OLED_Show16x32Num(2 * W16, 2, setting->hour_12, 2, INVERT_NO);
+                OLED_Show16x32Num(0 * W16, 2, setting->hour_12, 2, INVERT_NO);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
                 // 显示分钟（非编辑状态）
-                OLED_Show16x32Num(5 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 // 显示上午/下午标识（可编辑状态）
                 if (setting->session == SESSION_AM)
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_YES);   // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_BEFORE, INVERT_YES); // 显示"前"（上午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_YES);   // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_BEFORE, INVERT_YES); // 显示"前"（上午）
                 }
                 else
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_YES);  // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_AFTER, INVERT_YES); // 显示"后"（下午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_YES);  // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_AFTER, INVERT_YES); // 显示"后"（下午）
                 }
                 break;
             case SET_ITEM_HOUR:
-                // 显示小时，使用16x32大字体，当前编辑位反色显示
-                OLED_ShowEdit16x32Num(2 * W16, 2, setting->hour_12, 2, setting->set_digit);
+                // 显示小时（编辑状态）
+                OLED_ShowEdit16x32Num(0 * W16, 2, setting->hour_12, 2, setting->set_digit);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
                 // 显示分钟（非编辑状态）
-                OLED_Show16x32Num(5 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 // 显示上午/下午标识
                 if (setting->session == SESSION_AM)
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);   // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);   // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
                 }
                 else
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);  // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);  // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
                 }
                 break;
 
             case SET_ITEM_MINUTE:
                 // 显示小时（非编辑状态）
-                OLED_Show16x32Num(2 * W16, 2, setting->hour_12, 2, INVERT_NO);
+                OLED_Show16x32Num(0 * W16, 2, setting->hour_12, 2, INVERT_NO);
                 // 显示时间分隔符冒号
-                OLED_Show16x32Char(4 * W16, 2, 10, INVERT_NO);
-                // 显示分钟，使用16x32大字体，当前编辑位反色显示
-                OLED_ShowEdit16x32Num(5 * W16, 2, setting->set_time.minute, 2, setting->set_digit);
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
+                // 显示分钟（编辑状态）
+                OLED_ShowEdit16x32Num(3 * W16, 2, setting->set_time.minute, 2, setting->set_digit);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（非编辑状态）
+                OLED_Show16x32Num(6 * W16, 2, setting->set_time.second, 2, INVERT_NO);
                 // 显示上午/下午标识
                 if (setting->session == SESSION_AM)
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);   // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);   // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
                 }
                 else
                 {
-                    OLED_Show16x16Char(0 * W16, 4, F16X16_NOON, INVERT_NO);  // 显示"午"
-                    OLED_Show16x16Char(1 * W16, 4, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);  // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
+                }
+                break;
+            case SET_ITEM_SECOND:
+                // 显示小时（非编辑状态）
+                OLED_Show16x32Num(0 * W16, 2, setting->hour_12, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(2 * W16, 2, 10, INVERT_NO);
+                // 显示分钟（非编辑状态）
+                OLED_Show16x32Num(3 * W16, 2, setting->set_time.minute, 2, INVERT_NO);
+                // 显示时间分隔符冒号
+                OLED_Show16x32Char(5 * W16, 2, 10, INVERT_NO);
+                // 显示秒（编辑状态）
+                OLED_ShowEdit16x32Num(6 * W16, 2, setting->set_time.second, 2, setting->set_digit);
+                // 显示上午/下午标识
+                if (setting->session == SESSION_AM)
+                {
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);   // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_BEFORE, INVERT_NO); // 显示"前"（上午）
+                }
+                else
+                {
+                    OLED_Show16x16Char(6 * W16, 0, F16X16_NOON, INVERT_NO);  // 显示"午"
+                    OLED_Show16x16Char(7 * W16, 0, F16X16_AFTER, INVERT_NO); // 显示"后"（下午）
                 }
                 break;
             default:
@@ -329,7 +397,7 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
             // 递增设置项，如果超过分钟则回到小时
             if (setting->set_item == SET_ITEM_NONE)
                 setting->set_item = SET_ITEM_HOUR;
-            else if (++setting->set_item > SET_ITEM_MINUTE)
+            else if (++setting->set_item > SET_ITEM_SECOND)
                 setting->set_item = SET_ITEM_HOUR;
 
             setting->set_digit = 0; // 重置当前设置位
@@ -340,7 +408,7 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
             // 递增设置项，如果超过上午/下午则回到小时
             if (setting->set_item == SET_ITEM_NONE)
                 setting->set_item = SET_ITEM_SESSION;
-            else if (++setting->set_item > SET_ITEM_MINUTE)
+            else if (++setting->set_item > SET_ITEM_SECOND)
                 setting->set_item = SET_ITEM_SESSION;
 
             setting->set_digit = 0; // 重置当前设置位
@@ -359,8 +427,6 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
                 // 12小时制：根据上午/下午设置时间
                 setting->set_time.hour = setting->session == SESSION_AM ? setting->hour_12 : setting->hour_12 % 12 + 12;
             }
-            // 设置秒（固定为0）
-            setting->set_time.second = 0;
             if (!Setting_TimeExceptionCheck(setting, clock))
                 // 设置时间到时钟
                 BasicClock_SetTime(clock, setting->set_time.hour, setting->set_time.minute, setting->set_time.second);
@@ -398,6 +464,14 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
                 // 检查分钟是否合法并修正 分钟范围0-59
                 setting->set_time.minute = setting->set_time.minute > 59 ? 59 : setting->set_time.minute;
             }
+            // 24小时制下的秒输入处理
+            else if (setting->set_item == SET_ITEM_SECOND)
+            {
+                // 更新秒值
+                setting->set_time.second = updateDigitValue(setting->set_time.second, 2, &(setting->set_digit), key_value);
+                // 检查秒是否合法并修正 秒范围0-59
+                setting->set_time.second = setting->set_time.second > 59 ? 59 : setting->set_time.second;
+            }
             break;
         case FORMAT_12H: // 12小时制下的数字输入处理
             // 12小时制下的小时输入处理
@@ -422,6 +496,14 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
                 setting->set_time.minute = updateDigitValue(setting->set_time.minute, 2, &(setting->set_digit), key_value);
                 // 检查分钟是否合法并修正 分钟范围0-59
                 setting->set_time.minute = setting->set_time.minute > 59 ? 59 : setting->set_time.minute;
+            }
+            // 12小时制下的秒输入处理
+            else if (setting->set_item == SET_ITEM_SECOND)
+            {
+                // 更新秒值
+                setting->set_time.second = updateDigitValue(setting->set_time.second, 2, &(setting->set_digit), key_value);
+                // 检查秒是否合法并修正 秒范围0-59
+                setting->set_time.second = setting->set_time.second > 59 ? 59 : setting->set_time.second;
             }
             // 12小时制下的上午/下午输入处理
             else if (setting->set_item == SET_ITEM_SESSION)

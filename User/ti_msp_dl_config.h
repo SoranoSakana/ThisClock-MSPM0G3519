@@ -83,15 +83,30 @@ extern "C" {
 
 
 /* Defines for BASIC_TIM */
-#define BASIC_TIM_INST                                                   (TIMA1)
-#define BASIC_TIM_INST_IRQHandler                               TIMA1_IRQHandler
-#define BASIC_TIM_INST_INT_IRQN                                 (TIMA1_INT_IRQn)
+#define BASIC_TIM_INST                                                   (TIMG7)
+#define BASIC_TIM_INST_IRQHandler                               TIMG7_IRQHandler
+#define BASIC_TIM_INST_INT_IRQN                                 (TIMG7_INT_IRQn)
 #define BASIC_TIM_INST_LOAD_VALUE                                        (9999U)
 /* Defines for WATCH_TIM */
-#define WATCH_TIM_INST                                                   (TIMA0)
-#define WATCH_TIM_INST_IRQHandler                               TIMA0_IRQHandler
-#define WATCH_TIM_INST_INT_IRQN                                 (TIMA0_INT_IRQn)
+#define WATCH_TIM_INST                                                   (TIMG6)
+#define WATCH_TIM_INST_IRQHandler                               TIMG6_IRQHandler
+#define WATCH_TIM_INST_INT_IRQN                                 (TIMG6_INT_IRQn)
 #define WATCH_TIM_INST_LOAD_VALUE                                           (9U)
+/* Defines for ANIME_TIM */
+#define ANIME_TIM_INST                                                   (TIMG0)
+#define ANIME_TIM_INST_IRQHandler                               TIMG0_IRQHandler
+#define ANIME_TIM_INST_INT_IRQN                                 (TIMG0_INT_IRQn)
+#define ANIME_TIM_INST_LOAD_VALUE                                           (9U)
+/* Defines for BUZZ_TIM */
+#define BUZZ_TIM_INST                                                    (TIMA1)
+#define BUZZ_TIM_INST_IRQHandler                                TIMA1_IRQHandler
+#define BUZZ_TIM_INST_INT_IRQN                                  (TIMA1_INT_IRQn)
+#define BUZZ_TIM_INST_LOAD_VALUE                                            (9U)
+/* Defines for RING_TIM */
+#define RING_TIM_INST                                                    (TIMA0)
+#define RING_TIM_INST_IRQHandler                                TIMA0_IRQHandler
+#define RING_TIM_INST_INT_IRQN                                  (TIMA0_INT_IRQn)
+#define RING_TIM_INST_LOAD_VALUE                                         (2499U)
 
 
 
@@ -229,6 +244,12 @@ extern "C" {
 #define OLED_CS_PORT                                                     (GPIOC)
 #define OLED_CS_PIN                                              (DL_GPIO_PIN_9)
 #define OLED_CS_IOMUX                                            (IOMUX_PINCM87)
+/* Port definition for Pin Group BUZZ */
+#define BUZZ_PORT                                                        (GPIOA)
+
+/* Defines for Buzzer: GPIOA.0 with pinCMx 1 on package pin 1 */
+#define BUZZ_Buzzer_PIN                                          (DL_GPIO_PIN_0)
+#define BUZZ_Buzzer_IOMUX                                         (IOMUX_PINCM1)
 
 
 /* clang-format on */
@@ -239,6 +260,9 @@ void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 void SYSCFG_DL_BASIC_TIM_init(void);
 void SYSCFG_DL_WATCH_TIM_init(void);
+void SYSCFG_DL_ANIME_TIM_init(void);
+void SYSCFG_DL_BUZZ_TIM_init(void);
+void SYSCFG_DL_RING_TIM_init(void);
 void SYSCFG_DL_SPI_0_init(void);
 
 

@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>__MSPM0G3519__</Define>
               <Undefine></Undefine>
-              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED;..\BSP\ThisClock;..\BSP\Keyboard;..\BSP\LED;..\BSP\my_dsp</IncludePath>
+              <IncludePath>..\BSP;..\Source;..\Source\third_party\CMSIS\Core\Include;..\User;..\BSP\delay;..\BSP\OLED;..\BSP\ThisClock;..\BSP\Keyboard;..\BSP\LED;..\BSP\my_dsp;..\BSP\AnimeCtl;..\BSP\Buzzer</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -463,6 +463,16 @@
               <FileName>Alarm.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\BSP\ThisClock\Alarm.c</FilePath>
+            </File>
+            <File>
+              <FileName>AnimeCtl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\AnimeCtl\AnimeCtl.c</FilePath>
+            </File>
+            <File>
+              <FileName>buzzer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\Buzzer\buzzer.c</FilePath>
             </File>
           </Files>
         </Group>

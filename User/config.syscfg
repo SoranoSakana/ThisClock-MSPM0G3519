@@ -15,12 +15,16 @@ const GPIO2  = GPIO.addInstance();
 const GPIO3  = GPIO.addInstance();
 const GPIO4  = GPIO.addInstance();
 const GPIO5  = GPIO.addInstance();
+const GPIO6  = GPIO.addInstance();
 const SPI    = scripting.addModule("/ti/driverlib/SPI", {}, false);
 const SPI1   = SPI.addInstance();
 const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
 const TIMER  = scripting.addModule("/ti/driverlib/TIMER", {}, false);
 const TIMER1 = TIMER.addInstance();
 const TIMER2 = TIMER.addInstance();
+const TIMER3 = TIMER.addInstance();
+const TIMER4 = TIMER.addInstance();
+const TIMER5 = TIMER.addInstance();
 
 /**
  * Write custom configuration values to the imported modules.
@@ -179,6 +183,10 @@ GPIO5.associatedPins[2].$name            = "CS";
 GPIO5.associatedPins[2].internalResistor = "PULL_UP";
 GPIO5.associatedPins[2].pin.$assign      = "PC9";
 
+GPIO6.$name                          = "BUZZ";
+GPIO6.associatedPins[0].$name        = "Buzzer";
+GPIO6.associatedPins[0].initialValue = "SET";
+
 SPI1.$name                      = "SPI_0";
 SPI1.direction                  = "PICO";
 SPI1.chipSelect                 = [];
@@ -209,6 +217,28 @@ TIMER2.timerPeriod      = "1 ms";
 TIMER2.timerClkPrescale = 100;
 TIMER2.interrupts       = ["ZERO"];
 
+TIMER3.$name            = "ANIME_TIM";
+TIMER3.timerClkSrc      = "MFCLK";
+TIMER3.timerClkDiv      = 4;
+TIMER3.timerClkPrescale = 100;
+TIMER3.timerPeriod      = "1 ms";
+TIMER3.interrupts       = ["ZERO"];
+TIMER3.timerMode        = "PERIODIC";
+
+TIMER4.$name       = "BUZZ_TIM";
+TIMER4.timerClkDiv = 4;
+TIMER4.timerClkSrc = "MFCLK";
+TIMER4.timerPeriod = "10us";
+TIMER4.timerMode   = "PERIODIC";
+TIMER4.interrupts  = ["ZERO"];
+
+TIMER5.$name            = "RING_TIM";
+TIMER5.timerPeriod      = "250 ms";
+TIMER5.timerClkSrc      = "MFCLK";
+TIMER5.timerClkDiv      = 4;
+TIMER5.timerClkPrescale = 100;
+TIMER5.interrupts       = ["ZERO"];
+
 const ProjectConfig              = scripting.addModule("/ti/project_config/ProjectConfig", {}, false);
 ProjectConfig.migrationCondition = true;
 
@@ -225,6 +255,10 @@ GPIO3.associatedPins[4].pin.$suggestSolution = "PA31";
 GPIO3.associatedPins[5].pin.$suggestSolution = "PA30";
 GPIO3.associatedPins[6].pin.$suggestSolution = "PA29";
 GPIO3.associatedPins[7].pin.$suggestSolution = "PA28";
+GPIO6.associatedPins[0].pin.$suggestSolution = "PA0";
 SPI1.peripheral.$suggestSolution             = "SPI0";
-TIMER1.peripheral.$suggestSolution           = "TIMA1";
-TIMER2.peripheral.$suggestSolution           = "TIMA0";
+TIMER1.peripheral.$suggestSolution           = "TIMG7";
+TIMER2.peripheral.$suggestSolution           = "TIMG6";
+TIMER3.peripheral.$suggestSolution           = "TIMG0";
+TIMER4.peripheral.$suggestSolution           = "TIMA1";
+TIMER5.peripheral.$suggestSolution           = "TIMA0";

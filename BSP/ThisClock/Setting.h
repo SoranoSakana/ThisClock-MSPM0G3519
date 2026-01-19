@@ -23,6 +23,7 @@ typedef enum{
     SET_ITEM_SESSION,  // 12小时制下切换上下午
     SET_ITEM_HOUR,     // 时
     SET_ITEM_MINUTE,   // 分
+    SET_ITEM_SECOND,   // 秒
     SET_ITEM_YEAR,     // 年
     SET_ITEM_MONTH,    // 月
     SET_ITEM_DAY,      // 日

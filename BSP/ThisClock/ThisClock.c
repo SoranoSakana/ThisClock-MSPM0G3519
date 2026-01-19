@@ -200,6 +200,15 @@ void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
     case 'C': // 确认进入预览模式
         OLED_Clear();
         clock->current_mode = clock->select_mode.preview_mode;
+        switch(clock->current_mode)
+        {
+        case MODE_ALARM:
+        case MODE_SETTING:
+            AnimeCtl_TimerStart();
+            break;
+        default:
+            break;
+        }
         break;
     default:
         break;
@@ -243,6 +252,8 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
             break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
+            clock->watch.running_state = WATCH_RUN;
+            Watch_RunStop(&(clock->watch));
             break;
         default:
             break;
@@ -269,6 +280,8 @@ void ThisClock_KeyHandler_Watch(ThisClock *clock, char key_value)
             break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
+            clock->watch.running_state = WATCH_RUN;
+            Watch_RunStop(&(clock->watch));
             break;
         }
         // 删除所有记录
@@ -345,6 +358,7 @@ void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
             break;
         case 'D': // 返回选择模式
             clock->current_mode = MODE_SELECT;
+            AnimeCtl_TimerStop();
             break;
         default:
             break;
@@ -625,6 +639,7 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
             OLED_Clear();
             clock->current_mode = MODE_SELECT;
             clock->setting.detail = SETTING_PREVIEW;
+            AnimeCtl_TimerStop();
             break;
         default:
             break;
@@ -655,6 +670,7 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
             clock->setting.detail = SETTING_PREVIEW;
             clock->current_mode = MODE_SELECT;
             Calendar_SetBaseDate(&(clock->calendar), clock->basic_clock.date.year, clock->basic_clock.date.month);
+            AnimeCtl_TimerStop();
         }
     }
 }

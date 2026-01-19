@@ -14,6 +14,8 @@
 "..\output\setting.o"
 "..\output\linked_list.o"
 "..\output\alarm.o"
+"..\output\animectl.o"
+"..\output\buzzer.o"
 "..\output\main.o"
 "..\output\ti_msp_dl_config.o"
 "..\output\dl_adc12.o"

@@ -20,6 +20,8 @@
 #include "oled.h"
 #include "LED.h"
 #include "keyboard.h"
+#include "buzzer.h"
+#include "AnimeCtl.h"
 /*******************************************/
 
 #endif
