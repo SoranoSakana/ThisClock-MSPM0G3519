@@ -33,9 +33,9 @@ typedef struct{
  */
 void BUZZ_Init(BUZZ *buzzer);
 
-void BUZZ_PlayOn();
+void BUZZ_PlayOn(BUZZ *buzzer);
 
-void BUZZ_PlayOff();
+void BUZZ_PlayOff(BUZZ *buzzer);
 
 void BUZZ_PlayCntUpdate(BUZZ *buzzer, int music_len);
 

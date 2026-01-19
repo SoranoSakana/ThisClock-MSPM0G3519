@@ -57,6 +57,11 @@ void Alarm_GenHour12(Alarm *alarm)
  */
 void Alarm_PreviewDisplay(Alarm *alarm, BasicClock *clock)
 {
+	u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
+	cnt = cnt / 2;						   // 每200ms切换一次动画状态
+	u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
+	u8 animation_offset = 2 - d;
+
 	// 显示标题："闹钟"
 	OLED_Show16x16Char(0 * W16, 0, F16X16_ALARM, INVERT_NO);
 	OLED_Show16x16Char(1 * W16, 0, F16X16_CLOCK, INVERT_NO);
@@ -98,9 +103,9 @@ void Alarm_PreviewDisplay(Alarm *alarm, BasicClock *clock)
 		for (int i = 0; i < alarm->alarm_num; i++)
 		{
 			if (i == alarm->current_alarm && alarm->alarm_num > 0)
-				OLED_Show16x16Char(1 * W16, (i + 1) * 2, F16X16_ARROW_RIGHT1, INVERT_NO);
+				OLED_Show16x16Char(0 * W16, (i + 1) * 2, F16X16_ARROW_RIGHT0 + animation_offset , INVERT_NO);
 			else
-				OLED_Show16x16Char(1 * W16, (i + 1) * 2, F16X16_EMPTY, INVERT_NO);
+				OLED_Show16x16Char(0 * W16, (i + 1) * 2, F16X16_EMPTY, INVERT_NO);
 		}
 	else if (alarm->create == true)
 		for (int i = 0; i < alarm->alarm_num; i++)
@@ -539,6 +544,6 @@ void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 			return;
 
 		// 若有闹钟需要响铃则准备响铃
-		BUZZ_PlayOn();
+		BUZZ_PlayOn(buzzer);
 	}
 }

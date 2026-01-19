@@ -49,11 +49,68 @@ Usage:
   is associated with a --context.  All arguments supplied after a --script
   apply to that script, and only certain arguments are script-specific.
   
+compiling ClockComm.c...
 compiling buzzer.c...
+../BSP/ThisClock/Alarm.c(526): warning: non-void function does not return a value in all control paths [-Wreturn-type]
+  526 | }
+      | ^
+1 warning generated.
+compiling Alarm.c...
+compiling main.c...
+../BSP/ThisClock/Calendar.c(80): warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+   80 |         u8 first_place = (calendar->base_date.weekday % 7 + 1);
+      |         ^
+../BSP\bsp.h(15): note: expanded from macro 'u8'
+   15 | #define u8 unsigned char
+      |            ^
+1 warning generated.
+compiling Calendar.c...
+../BSP/ThisClock/SelectMode.c(6): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    6 |     select_mode->mode_icon[MODE_SELECT] = bmp_empty;            // 设置各模式图标       
+      |                                         ^ ~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(7): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    7 |     select_mode->mode_icon[MODE_CLOCK] = bmp_clockIcon;         
+      |                                        ^ ~~~~~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(8): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    8 |     select_mode->mode_icon[MODE_WATCH] = bmp_watchIcon;
+      |                                        ^ ~~~~~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(9): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    9 |     select_mode->mode_icon[MODE_ALARM] = bmp_alarmIcon;
+      |                                        ^ ~~~~~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(10): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   10 |     select_mode->mode_icon[MODE_CALENDAR] = bmp_calendarIcon;
+      |                                           ^ ~~~~~~~~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(11): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   11 |     select_mode->mode_icon[MODE_SETTING] = bmp_settingIcon;
+      |                                          ^ ~~~~~~~~~~~~~~~
+../BSP/ThisClock/SelectMode.c(12): warning: assigning to 'unsigned char *' from 'const char[1024]' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   12 |     select_mode->mode_icon[MODE_COUNT] = bmp_empty;
+      |                                        ^ ~~~~~~~~~
+7 warnings generated.
+compiling SelectMode.c...
+compiling Watch.c...
+../BSP/ThisClock/BasicClock.c(101): warning: label followed by a declaration is a C23 extension [-Wc23-extensions]
+  101 |         u8 hour_12 = clock->time.hour <= 12 ? clock->time.hour : clock->time.hour % 12;
+      |         ^
+../BSP\bsp.h(15): note: expanded from macro 'u8'
+   15 | #define u8 unsigned char
+      |            ^
+1 warning generated.
+compiling BasicClock.c...
+../BSP/ThisClock/Setting.c(327): warning: 5 enumeration values not handled in switch: 'SET_ITEM_NONE', 'SET_ITEM_SESSION', 'SET_ITEM_HOUR'... [-Wswitch]
+  327 |         switch (setting->set_item)
+      |                 ^~~~~~~~~~~~~~~~~
+../BSP/ThisClock/Setting.c(101): warning: enumeration values 'SETTING_FORMAT' and 'SETTING_MAX' not handled in switch [-Wswitch]
+  101 |     switch (setting->mode)
+      |             ^~~~~~~~~~~~~
+2 warnings generated.
+compiling Setting.c...
+compiling oled.c...
+compiling ThisClock.c...
 linking...
-Program Size: Code=27812 RO-data=10244 RW-data=296 ZI-data=10792  
+Program Size: Code=27956 RO-data=10244 RW-data=296 ZI-data=10792  
 FromELF: creating hex file...
-"..\Output\evm_test.axf" - 0 Error(s), 0 Warning(s).
+"..\Output\evm_test.axf" - 0 Error(s), 12 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -65,7 +122,7 @@ Package Vendor: TexasInstruments
 <h2>Collection of Component include folders:</h2>
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:10
+Build Time Elapsed:  00:00:05
 </pre>
 </body>
 </html>

@@ -3786,7 +3786,7 @@
       </Doc>
       <Doc>
         <Name>..\BSP\ThisClock\Alarm.c</Name>
-        <ColumnNumber>16</ColumnNumber>
+        <ColumnNumber>18</ColumnNumber>
         <TopLine>499</TopLine>
         <CurrentLine>511</CurrentLine>
         <Folding>1</Folding>

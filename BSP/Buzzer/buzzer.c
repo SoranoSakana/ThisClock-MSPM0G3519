@@ -24,25 +24,29 @@ void BUZZ_Init(BUZZ *buzzer)
     buzzer->BUZZ_CurrentTone = N0;
 }
 
-void BUZZ_PlayOn()
+void BUZZ_PlayOn(BUZZ *buzzer)
 {
+    buzzer->BUZZ_PlayStatus = true;
+    buzzer->BUZZ_PlayCnt = 0;
     DL_Timer_startCounter(BUZZ_PWM_INST);
     DL_Timer_startCounter(RING_TIM_INST);
 }
 
-void BUZZ_PlayOff()
+void BUZZ_PlayOff(BUZZ *buzzer)
 {
     DL_Timer_stopCounter(BUZZ_PWM_INST);
     DL_Timer_stopCounter(RING_TIM_INST);
+    buzzer->BUZZ_PlayCnt = 0;
+    buzzer->BUZZ_PlayStatus = false;
 }
 
 void BUZZ_PlayCntUpdate(BUZZ *buzzer, int music_len)
 {
+    if(!(buzzer->BUZZ_PlayStatus)) return;
     if(buzzer->BUZZ_PlayCnt >= music_len)
     {
         buzzer->BUZZ_PlayCnt = 0;
-        buzzer->BUZZ_PlayStatus = false;
-        BUZZ_PlayOff();
+        BUZZ_PlayOff(buzzer);
     }   
     else
         buzzer->BUZZ_PlayCnt++;
@@ -65,7 +69,7 @@ void BUZZ_TONE(BUZZ *buzzer, TONE tone)
 
 void BUZZ_Play(BUZZ *buzzer, u8 *music, int music_len)
 {
-    //if(!(buzzer->BUZZ_PlayStatus)) return;
+    if(!(buzzer->BUZZ_PlayStatus)) return;
     BUZZ_TONE(buzzer, music[buzzer->BUZZ_PlayCnt]);
     LED_On(4);
 }
