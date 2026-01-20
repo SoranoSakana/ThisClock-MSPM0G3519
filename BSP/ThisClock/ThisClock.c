@@ -42,6 +42,9 @@ void ThisClock_Init(ThisClock *clock)
     /* 初始化闹钟 */
     Alarm_Init(&(clock->alarm));
 
+    /* 初始化源输出 */
+    Source_Init(&(clock->source));
+
     /* 初始化设置 */
     Setting_Init(&(clock->setting), &(clock->basic_clock));
 }
@@ -160,7 +163,11 @@ void ThisClock_Mode_Calendar(ThisClock *clock)
  */
 void ThisClock_Mode_Source(ThisClock *clock)
 {
-    // 占位
+    // 源输出显示
+    Source_Show(&(clock->source));
+
+    // 源输出
+    Source_Output(&(clock->source));
 }
 
 /* ----------------------- 设置模式行为 ---------------------- */
@@ -634,9 +641,56 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
  */
 void ThisClock_KeyHandler_Source(ThisClock *clock, char key_value)
 {
-    // 占位
-    if (key_value == 'D')
-        clock->current_mode = MODE_SELECT;
+    if(clock->source.interface == SOURCE_OUTPUT)
+        switch(key_value)
+        {
+        case 'B':// 开启/关闭源输出
+            if(clock->source.src_status)
+                Source_OFF(&(clock->source));
+            else
+                Source_ON(&(clock->source));
+            break;
+        case 'C':// 切换到波形参数设置界面
+            clock->source.interface = SOURCE_SET;
+            clock->source.set_item = SOURCE_SET_FORM;
+            clock->source.set_digit = 0;
+            OLED_Clear();
+            break;
+        case 'D': //返回选择模式
+            clock->current_mode = MODE_SELECT;
+            clock->source.interface = SOURCE_OUTPUT;
+            Source_OFF(&(clock->source));
+            OLED_Clear();
+            break;
+        default:
+            break;
+        }
+    else if(clock->source.interface == SOURCE_SET)
+    {
+        switch(key_value)
+        {
+        case 'A': // 切换到上一设置项（波形/幅值/频率/占空比）
+            if(clock->source.set_item == SOURCE_SET_FORM)
+                clock->source.set_item = SOURCE_SET_DUTY;
+            else
+                clock->source.set_item--;
+            clock->source.set_digit = 0;
+            break;
+        case 'B': // 切换到下一设置项（波形/幅值/频率/占空比）
+            if (++(clock->source.set_item) >= SOURCE_SET_ITEM_MAX)
+                clock->source.set_item = SOURCE_SET_FORM;
+            clock->source.set_digit = 0;
+            break;
+        case 'C': // 返回输出查看界面
+        case 'D':
+            clock->source.interface = SOURCE_OUTPUT;
+            OLED_Clear();
+            break;
+        default:
+            break;
+        }
+        Source_InputFuncs[clock->source.set_item](&(clock->source), key_value);
+    }
 }
 
 /* ------------------------- 设置模式按键处理 -------------------------- */

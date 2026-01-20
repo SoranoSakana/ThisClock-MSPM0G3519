@@ -479,6 +479,11 @@
               <FileType>1</FileType>
               <FilePath>..\BSP\Flash\flash.c</FilePath>
             </File>
+            <File>
+              <FileName>Source.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\ThisClock\Source.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -85,7 +85,7 @@ void Calendar_DateDisplay(Calendar* calendar, Date* real_date)
             INVERT_MODE eninvert = (real_date ->year == calendar->base_date.year && 
                                     real_date->month == calendar->base_date.month &&
                                     real_date->day == day) ? INVERT_YES : INVERT_NO; // 实际日期反色显示
-            OLED_Show8x16Num(x, y, day, 2, eninvert);
+            OLED_Show16x16Char(x, y, F16X16_CALENDAR_BASE + day, eninvert);
         }
         break;
     case SECOND_HALF:
@@ -96,7 +96,7 @@ void Calendar_DateDisplay(Calendar* calendar, Date* real_date)
             INVERT_MODE eninvert = (real_date ->year == calendar->base_date.year && 
                                     real_date->month == calendar->base_date.month &&
                                     real_date->day == day) ? INVERT_YES : INVERT_NO; // 实际日期反色显示
-            OLED_Show8x16Num(x, y, day, 2, eninvert);
+            OLED_Show16x16Char(x, y, F16X16_CALENDAR_BASE + day, eninvert);
         }
         break;
     default:

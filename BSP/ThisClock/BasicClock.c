@@ -14,6 +14,9 @@
  */
 void BasicClock_Init(BasicClock *clock, u32 year, u8 month, u8 day, u8 hour, u8 minute, u8 second)
 {
+    // 1s定时器中断使能与启动
+    NVIC_EnableIRQ(BASIC_TIM_INST_INT_IRQN);
+    DL_Timer_startCounter(BASIC_TIM_INST);
     BasicClock_SetDate(clock, year, month, day);
     BasicClock_SetTime(clock, hour, minute, second);
     clock->time.mili_second = 0;

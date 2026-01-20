@@ -49,11 +49,24 @@ Usage:
   is associated with a --context.  All arguments supplied after a --script
   apply to that script, and only certain arguments are script-specific.
   
-compiling main.c...
+../BSP/ThisClock/Source.c(146): warning: passing 'const char[1024]' to parameter of type 'unsigned char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  146 |             OLED_DrawBMP(0, 2, 128, 8, bmp_sourceOn, INVERT_YES);
+      |                                        ^~~~~~~~~~~~
+../BSP/OLED\oled.h(85): note: passing argument to parameter 'BMP' here
+   85 | void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[], u8 invert);
+      |                                                                                                         ^
+../BSP/ThisClock/Source.c(154): warning: passing 'const char[1024]' to parameter of type 'unsigned char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  154 |             OLED_DrawBMP(0, 2, 128, 8, bmp_sourceOff, INVERT_YES);
+      |                                        ^~~~~~~~~~~~~
+../BSP/OLED\oled.h(85): note: passing argument to parameter 'BMP' here
+   85 | void OLED_DrawBMP(unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1, unsigned char BMP[], u8 invert);
+      |                                                                                                         ^
+2 warnings generated.
+compiling Source.c...
 linking...
-Program Size: Code=30176 RO-data=10832 RW-data=304 ZI-data=11312  
+Program Size: Code=38172 RO-data=15924 RW-data=332 ZI-data=11356  
 FromELF: creating hex file...
-"..\Output\evm_test.axf" - 0 Error(s), 0 Warning(s).
+"..\Output\evm_test.axf" - 0 Error(s), 2 Warning(s).
 
 <h2>Software Packages used:</h2>
 

@@ -296,7 +296,7 @@ void OLED_RollUpBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page) % 8)], OLED_DATA);
 			}
 		}
-		delay_ms(75);
+		delay_ms(30);
 	}
 }
 
@@ -317,7 +317,7 @@ void OLED_RollDownBMP(unsigned char bmp_up[], unsigned char bmp_down[])
 					OLED_WR_Byte(bmp_down[x + 128 * ((y + roll_page - 1) % 8)], OLED_DATA);
 			}
 		}
-		delay_ms(75);
+		delay_ms(30);
 	}
 }
 
@@ -543,8 +543,8 @@ void OLED_ShowEdit16x32Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 	if (x0 > 112)
 		x0 = 112;
 	// 限位 y0
-	if (y0 > 6)
-		y0 = 6;
+	if (y0 > 4)
+		y0 = 4;
 	// 超出显示宽度的位数直接截断为能容纳的最大位数
 	{
 		u8 max_digits = (Max_Column - x0) / W16;
@@ -590,14 +590,14 @@ void OLED_ShowEdit16x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 void OLED_ShowEdit8x16Num(u8 x0, u8 y0, u32 num, u8 digit, u8 current_digit)
 {
 	// 限位 x0 (u8 无需下界检查)
-	if (x0 > 112)
-		x0 = 112;
+	if (x0 > 120)
+		x0 = 120;
 	// 限位 y0
 	if (y0 > 6)
 		y0 = 6;
 	// 超出显示宽度的位数直接截断为能容纳的最大位数
 	{
-		u8 max_digits = (Max_Column - x0) / W16;
+		u8 max_digits = (Max_Column - x0) / W8;
 		if (digit > max_digits)
 			digit = max_digits;
 	}

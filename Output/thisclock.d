@@ -72,4 +72,4 @@
   ..\BSP\ThisClock\SelectMode.h ..\BSP\ThisClock\ClockComm.h \
   ..\BSP\ThisClock\BasicClock.h ..\BSP\ThisClock\Watch.h \
   ..\BSP\ThisClock\Alarm.h ..\BSP\ThisClock\Calendar.h \
-  ..\BSP\ThisClock\Setting.h
+  ..\BSP\ThisClock\Source.h ..\BSP\ThisClock\Setting.h

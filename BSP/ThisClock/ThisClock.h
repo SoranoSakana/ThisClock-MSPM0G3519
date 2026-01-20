@@ -7,6 +7,7 @@
 #include "Watch.h"
 #include "Alarm.h"
 #include "Calendar.h"
+#include "Source.h"
 #include "Setting.h"
 
 // 时钟结构体
@@ -17,6 +18,7 @@ typedef struct{
     Watch watch;
     Alarm alarm;
     Calendar calendar;
+    Source source;
     Setting setting;
 }ThisClock;
 
@@ -30,6 +32,7 @@ void ThisClock_Mode_Clock(ThisClock* clock);
 void ThisClock_Mode_Watch(ThisClock* clock);
 void ThisClock_Mode_Alarm(ThisClock* clock);
 void ThisClock_Mode_Calendar(ThisClock* clock);
+void ThisClock_Mode_Source(ThisClock* clock);
 void ThisClock_Mode_Setting(ThisClock* clock);
 
 /* 按 MODE 索引导出的运行时处理函数数组（在 ThisClock.c 中定义） */
@@ -49,6 +52,7 @@ void ThisClock_KeyHandler_Clock(ThisClock* clock, char key_value);
 void ThisClock_KeyHandler_Watch(ThisClock* clock, char key_value);
 void ThisClock_KeyHandler_Alarm(ThisClock* clock, char key_value);
 void ThisClock_KeyHandler_Calendar(ThisClock* clock, char key_value);
+void ThisClock_KeyHandler_Source(ThisClock* clock, char key_value);
 void ThisClock_KeyHandler_Setting(ThisClock* clock, char key_value);
 
 /* 按 MODE 索引导出的按键处理数组（在 ThisClock.c 中定义） */

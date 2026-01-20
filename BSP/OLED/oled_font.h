@@ -16,7 +16,9 @@ typedef enum{
     F32X32_BAR,    // "——"
     F32X32_BELL0,   // 闹铃标志
     F32X32_BELL1,   // 闹铃标志
-    F32X32_BELL2    // 闹铃标志
+    F32X32_BELL2,   // 闹铃标志
+    F32X32_SRC1,  
+    F32X32_SRC2
 } my_F32x32_CharIdx;
 extern const unsigned char my_F32x32_Char[][8*16];
 
@@ -53,7 +55,7 @@ typedef enum{
     F16X16_SINGLE1, // "單"
     F16X16_SINGLE2, // "次"
     F16X16_REPEAT1, // "重"
-    F16X16_REPEAT2, // "複"F
+    F16X16_REPEAT2, // "複"
     F16X16_ON,      // "开"
     F16X16_START,   // "启"
     F16X16_OFF,     // "关"
@@ -75,7 +77,18 @@ typedef enum{
     F16X16_ARROW_DOWN0,
     F16X16_ARROW_DOWN1,
     F16X16_ARROW_DOWN2,
-    F16X16_BAR,  
+    F16X16_CALENDAR_BASE = 59,
+    F16X16_CALENDAR_END = F16X16_CALENDAR_BASE + 31,
+    F16X16_HZ,      // "Hz"
+    F16X16_MV,      // "mV"
+    F16X16_PERCENT, // "%"
+    F16X16_SI,
+    F16X16_NE,
+    F16X16_SQ,
+    F16X16_UA,
+    F16X16_TR,
+    F16X16_AG,
+    F16X16_BAR,     
     F16X16_EMPTY,
     F16X16_DAY = F16X16_SUN
 } my_F16x16_CharIdx;

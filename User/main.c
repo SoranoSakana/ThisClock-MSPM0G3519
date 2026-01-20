@@ -43,13 +43,6 @@ int main(void)
 
 void SYS_Init()
 {
-    // 1s定时器中断使能与启动
-    NVIC_EnableIRQ(BASIC_TIM_INST_INT_IRQN);
-    DL_Timer_startCounter(BASIC_TIM_INST);
-
-    // 秒表定时器中断使能
-    NVIC_EnableIRQ(WATCH_TIM_INST_INT_IRQN);
-
     // 按键中断使能
     NVIC_EnableIRQ(GPIO_MULTIPLE_GPIOB_INT_IRQN);
 
@@ -92,11 +85,20 @@ void ANIME_TIM_INST_IRQHandler(void)
     AnimeCtl_cntUpdate();
 }
 
+/* 音乐播放定时器中断处理函数 */
 void RING_TIM_INST_IRQHandler(void)
 {
     BUZZ_Play(&buzzer, Ode_to_Joy, 128);
     // 响铃定时器驱动响铃更新
     BUZZ_PlayCntUpdate(&buzzer, 128);
+}
+
+/* 信号生成定时器中断处理函数 */
+void DA_TIM_INST_IRQHandler(void)
+{
+    // 信号生成定时器驱动信号生成更新
+    Source_GenWave(&(clock.source));
+    LED_On(1);
 }
 
 /* 按键中断处理函数 */

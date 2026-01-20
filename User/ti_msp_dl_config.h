@@ -83,45 +83,50 @@ extern "C" {
 
 
 /* Defines for BUZZ_PWM */
-#define BUZZ_PWM_INST                                                      TIMG7
-#define BUZZ_PWM_INST_IRQHandler                                TIMG7_IRQHandler
-#define BUZZ_PWM_INST_INT_IRQN                                  (TIMG7_INT_IRQn)
-#define BUZZ_PWM_INST_CLK_FREQ                                            100000
+#define BUZZ_PWM_INST                                                      TIMG8
+#define BUZZ_PWM_INST_IRQHandler                                TIMG8_IRQHandler
+#define BUZZ_PWM_INST_INT_IRQN                                  (TIMG8_INT_IRQn)
+#define BUZZ_PWM_INST_CLK_FREQ                                             50000
 /* GPIO defines for channel 0 */
 #define GPIO_BUZZ_PWM_C0_PORT                                              GPIOA
 #define GPIO_BUZZ_PWM_C0_PIN                                      DL_GPIO_PIN_26
 #define GPIO_BUZZ_PWM_C0_IOMUX                                   (IOMUX_PINCM59)
-#define GPIO_BUZZ_PWM_C0_IOMUX_FUNC                  IOMUX_PINCM59_PF_TIMG7_CCP0
+#define GPIO_BUZZ_PWM_C0_IOMUX_FUNC                  IOMUX_PINCM59_PF_TIMG8_CCP0
 #define GPIO_BUZZ_PWM_C0_IDX                                 DL_TIMER_CC_0_INDEX
 /* GPIO defines for channel 1 */
 #define GPIO_BUZZ_PWM_C1_PORT                                              GPIOA
 #define GPIO_BUZZ_PWM_C1_PIN                                      DL_GPIO_PIN_27
 #define GPIO_BUZZ_PWM_C1_IOMUX                                   (IOMUX_PINCM60)
-#define GPIO_BUZZ_PWM_C1_IOMUX_FUNC                  IOMUX_PINCM60_PF_TIMG7_CCP1
+#define GPIO_BUZZ_PWM_C1_IOMUX_FUNC                  IOMUX_PINCM60_PF_TIMG8_CCP1
 #define GPIO_BUZZ_PWM_C1_IDX                                 DL_TIMER_CC_1_INDEX
 
 
 
 /* Defines for BASIC_TIM */
-#define BASIC_TIM_INST                                                   (TIMG6)
-#define BASIC_TIM_INST_IRQHandler                               TIMG6_IRQHandler
-#define BASIC_TIM_INST_INT_IRQN                                 (TIMG6_INT_IRQn)
+#define BASIC_TIM_INST                                                   (TIMG7)
+#define BASIC_TIM_INST_IRQHandler                               TIMG7_IRQHandler
+#define BASIC_TIM_INST_INT_IRQN                                 (TIMG7_INT_IRQn)
 #define BASIC_TIM_INST_LOAD_VALUE                                        (9999U)
 /* Defines for WATCH_TIM */
-#define WATCH_TIM_INST                                                   (TIMG0)
-#define WATCH_TIM_INST_IRQHandler                               TIMG0_IRQHandler
-#define WATCH_TIM_INST_INT_IRQN                                 (TIMG0_INT_IRQn)
+#define WATCH_TIM_INST                                                   (TIMG6)
+#define WATCH_TIM_INST_IRQHandler                               TIMG6_IRQHandler
+#define WATCH_TIM_INST_INT_IRQN                                 (TIMG6_INT_IRQn)
 #define WATCH_TIM_INST_LOAD_VALUE                                           (9U)
 /* Defines for ANIME_TIM */
-#define ANIME_TIM_INST                                                   (TIMA1)
-#define ANIME_TIM_INST_IRQHandler                               TIMA1_IRQHandler
-#define ANIME_TIM_INST_INT_IRQN                                 (TIMA1_INT_IRQn)
+#define ANIME_TIM_INST                                                   (TIMG0)
+#define ANIME_TIM_INST_IRQHandler                               TIMG0_IRQHandler
+#define ANIME_TIM_INST_INT_IRQN                                 (TIMG0_INT_IRQn)
 #define ANIME_TIM_INST_LOAD_VALUE                                           (9U)
 /* Defines for RING_TIM */
-#define RING_TIM_INST                                                    (TIMA0)
-#define RING_TIM_INST_IRQHandler                                TIMA0_IRQHandler
-#define RING_TIM_INST_INT_IRQN                                  (TIMA0_INT_IRQn)
+#define RING_TIM_INST                                                    (TIMA1)
+#define RING_TIM_INST_IRQHandler                                TIMA1_IRQHandler
+#define RING_TIM_INST_INT_IRQN                                  (TIMA1_INT_IRQn)
 #define RING_TIM_INST_LOAD_VALUE                                        (24999U)
+/* Defines for DA_TIM */
+#define DA_TIM_INST                                                      (TIMA0)
+#define DA_TIM_INST_IRQHandler                                  TIMA0_IRQHandler
+#define DA_TIM_INST_INT_IRQN                                    (TIMA0_INT_IRQn)
+#define DA_TIM_INST_LOAD_VALUE                                              (9U)
 
 
 
@@ -267,6 +272,12 @@ extern "C" {
 #define OLED_CS_IOMUX                                            (IOMUX_PINCM87)
 
 
+
+/* Defines for DAC12 */
+#define DAC12_IRQHandler                                         DAC0_IRQHandler
+#define DAC12_INT_IRQN                                           (DAC0_INT_IRQn)
+
+
 /* clang-format on */
 
 void SYSCFG_DL_init(void);
@@ -278,8 +289,10 @@ void SYSCFG_DL_BASIC_TIM_init(void);
 void SYSCFG_DL_WATCH_TIM_init(void);
 void SYSCFG_DL_ANIME_TIM_init(void);
 void SYSCFG_DL_RING_TIM_init(void);
+void SYSCFG_DL_DA_TIM_init(void);
 void SYSCFG_DL_SPI_0_init(void);
 
+void SYSCFG_DL_DAC12_init(void);
 
 bool SYSCFG_DL_saveConfiguration(void);
 bool SYSCFG_DL_restoreConfiguration(void);

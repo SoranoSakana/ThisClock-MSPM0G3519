@@ -7,6 +7,8 @@
  */
 void Watch_Init(Watch* watch)
 {
+    // 秒表定时器中断使能
+    NVIC_EnableIRQ(WATCH_TIM_INST_INT_IRQN);
     watch->records_num = 0;
     watch->running_state = WATCH_STOP;
     watch->interface = WATCH_KEEPTIME;

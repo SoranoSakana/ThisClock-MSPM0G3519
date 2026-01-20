@@ -8,7 +8,7 @@ void SelectMode_Init(SelectMode* select_mode)
     select_mode->mode_icon[MODE_WATCH] = bmp_watchIcon;
     select_mode->mode_icon[MODE_ALARM] = bmp_alarmIcon;
     select_mode->mode_icon[MODE_CALENDAR] = bmp_calendarIcon;
-    select_mode->mode_icon[MODE_SOURCE] = bmp_empty;
+    select_mode->mode_icon[MODE_SOURCE] = bmp_sourceIcon;
     select_mode->mode_icon[MODE_SETTING] = bmp_settingIcon;
     select_mode->mode_icon[MODE_COUNT] = bmp_empty;
 }
