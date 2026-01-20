@@ -13,7 +13,10 @@ typedef enum{
     F32X32_REC2,   // "录"
     F32X32_ERROR1, // "错"
     F32X32_ERROR2, // "误"
-    F32X32_BAR     // "——"
+    F32X32_BAR,    // "——"
+    F32X32_BELL0,   // 闹铃标志
+    F32X32_BELL1,   // 闹铃标志
+    F32X32_BELL2    // 闹铃标志
 } my_F32x32_CharIdx;
 extern const unsigned char my_F32x32_Char[][8*16];
 
@@ -50,7 +53,7 @@ typedef enum{
     F16X16_SINGLE1, // "單"
     F16X16_SINGLE2, // "次"
     F16X16_REPEAT1, // "重"
-    F16X16_REPEAT2, // "複"
+    F16X16_REPEAT2, // "複"F
     F16X16_ON,      // "开"
     F16X16_START,   // "启"
     F16X16_OFF,     // "关"
@@ -58,6 +61,8 @@ typedef enum{
     F16X16_SOUND,   // "响"
     F16X16_RING,    // "铃"
     F16X16_AT   ,   // "於"
+    F16X16_ALREADY, // "已"
+    F16X16_FULL,    // "满"
     F16X16_AUTO1,   // "自"
     F16X16_AUTO2,   // "动"
     F16X16_SAVE1,   // "保"

@@ -153,6 +153,16 @@ void ThisClock_Mode_Calendar(ThisClock *clock)
         Calendar_SkipModeDisplay(&(clock->calendar));
 }
 
+/* ----------------------- 源模式行为 ---------------------- */
+/**
+ * @brief 处理源模式下的行为
+ * @param clock 指向ThisClock结构体的指针
+ */
+void ThisClock_Mode_Source(ThisClock *clock)
+{
+    // 占位
+}
+
 /* ----------------------- 设置模式行为 ---------------------- */
 /**
  * @brief 处理设置模式下的行为
@@ -173,6 +183,7 @@ ModeHandler ThisClock_ModeHandlers[MODE_COUNT] = {
     ThisClock_Mode_Watch,
     ThisClock_Mode_Alarm,
     ThisClock_Mode_Calendar,
+    ThisClock_Mode_Source,
     ThisClock_Mode_Setting};
 
 /**
@@ -370,7 +381,16 @@ void ThisClock_KeyHandler_Alarm(ThisClock *clock, char key_value)
                 }
                 else
                 {
-                    // 闹钟数量已满，提示用户
+                    OLED_Show16x16Char(0 * W16, 3, F16X16_EMPTY, INVERT_YES); 
+                    OLED_Show16x16Char(1 * W16, 3, F16X16_EMPTY, INVERT_YES); 
+                    OLED_Show16x16Char(2 * W16, 3, F16X16_ALARM, INVERT_YES); 
+                    OLED_Show16x16Char(3 * W16, 3, F16X16_CLOCK, INVERT_YES); 
+                    OLED_Show16x16Char(4 * W16, 3, F16X16_ALREADY, INVERT_YES);
+                    OLED_Show16x16Char(5 * W16, 3, F16X16_FULL, INVERT_YES);
+                    OLED_Show16x16Char(6 * W16, 3, F16X16_EMPTY, INVERT_YES); 
+                    OLED_Show16x16Char(7 * W16, 3, F16X16_EMPTY, INVERT_YES); 
+                    delay_ms(1000);
+                    OLED_Clear();
                 }
             }
             break;
@@ -607,6 +627,18 @@ void ThisClock_KeyHandler_Calendar(ThisClock *clock, char key_value)
     }
 }
 
+/* ----------------------- 源模式按键处理 ---------------------- */
+/**
+ * @brief 处理源模式下的按键事件
+ * @param clock 指向ThisClock结构体的指针
+ */
+void ThisClock_KeyHandler_Source(ThisClock *clock, char key_value)
+{
+    // 占位
+    if (key_value == 'D')
+        clock->current_mode = MODE_SELECT;
+}
+
 /* ------------------------- 设置模式按键处理 -------------------------- */
 /**
  * @brief 处理设置模式下的按键事件
@@ -706,6 +738,7 @@ ModeKeyHandler ThisClock_ModeKeyHandlers[MODE_COUNT] = {
     ThisClock_KeyHandler_Watch,
     ThisClock_KeyHandler_Alarm,
     ThisClock_KeyHandler_Calendar,
+    ThisClock_KeyHandler_Source,
     ThisClock_KeyHandler_Setting};
 
 /**

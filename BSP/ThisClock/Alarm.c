@@ -532,6 +532,23 @@ bool Alarm_Clock_Sound(ALARM_CLOCK *alarm_clock, BasicClock *clock)
 void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 {
 
+	if (buzzer->BUZZ_PlayStatus)
+	{
+		u8 cnt = AnimeCtl_getCnt() / 100 % 10; // 获取动画计数值的百位数(100ms)
+		cnt = cnt / 2;						   // 每200ms切换一次动画状态
+		u8 d = (cnt - 2 > 0) ? cnt - 2 : 2 - cnt;
+		u8 animation_offset = 2 - d;
+		OLED_Show32x32Char(0 * W32, 2, F32X32_BELL0 + animation_offset, INVERT_YES);
+		OLED_Show16x32Char(2 * W16, 2, 12, INVERT_YES);
+		OLED_Show16x32Num(3 * W16, 2, alarm->alarm_clock[alarm->current_alarm].time.hour, 2, INVERT_YES);
+		OLED_Show16x32Char(5 * W16, 2, 10, INVERT_YES);
+		OLED_Show16x32Num(6 * W16, 2, alarm->alarm_clock[alarm->current_alarm].time.minute, 2, INVERT_YES);
+	}
+	else if(!buzzer->BUZZ_PlayStatus)
+	{
+		AnimeCtl_TimerStop();
+	}
+	
 	// 检查是否有闹钟需要响铃
 	u8 cnt = 0;
 	for (int i = 0; i < alarm->alarm_num; i++)
@@ -543,5 +560,6 @@ void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 		return;
 
 	// 若有闹钟需要响铃则准备响铃
+	AnimeCtl_TimerStart();
 	BUZZ_PlayOn(buzzer);
 }

@@ -12,25 +12,28 @@ int main(void)
 {
     SYSCFG_DL_init();
     SYS_Init();
-    
+
     while (1)
     {
         /* 按键处理 */
         Keyboard();
 
-        /* 调用当前模式的处理函数 */
-        ThisClock_HandleCurrentMode(&clock);
+        if (!buzzer.BUZZ_PlayStatus)
+            /* 调用当前模式的处理函数 */
+            ThisClock_HandleCurrentMode(&clock);
 
         /* 在主循环处理挂起的 Flash 写请求 */
-        if (gFlashWriteReq) {
-           // 写入时钟数据到FLASH写入缓冲区
-           ThisClock_FlashWriteToBuffer(&clock);
-           // 执行FLASH写操作
-           if(enable_flash){
+        if (gFlashWriteReq)
+        {
+            // 写入时钟数据到FLASH写入缓冲区
+            ThisClock_FlashWriteToBuffer(&clock);
+            // 执行FLASH写操作
+            if (enable_flash)
+            {
                 Flash_Write(MAIN_BASE_ADDRESS, gWriteBuffer, DATA_COUNT);
-           }
-           // 标记写操作完成
-           gFlashWriteReq = false;
+            }
+            // 标记写操作完成
+            gFlashWriteReq = false;
         }
 
         /* 闹钟处理 */
@@ -63,8 +66,6 @@ void SYS_Init()
 
     // 初始化数字钟实例
     ThisClock_Init(&clock);
-
-    
 }
 
 /* 1s定时器中断处理函数 */
@@ -105,7 +106,8 @@ void GROUP1_IRQHandler(void)
     DL_GPIO_disableInterrupt(Keyboard_PORT, KeyUser_User_PIN | VPin[0] | VPin[1] | VPin[2] | VPin[3]);
 
     // 检查触发中断的组
-    if (DL_Interrupt_getPendingGroup(DL_INTERRUPT_GROUP_1) != GPIO_MULTIPLE_GPIOB_INT_IIDX) return;
+    if (DL_Interrupt_getPendingGroup(DL_INTERRUPT_GROUP_1) != GPIO_MULTIPLE_GPIOB_INT_IIDX)
+        return;
 
     // 设置按键状态为有效
     key_valid = 1;
@@ -116,6 +118,13 @@ void KeyHandler(char key_value)
 {
     if (key_value == 0 && !UserKey_Valid())
         return; // 按键无效直接返回
+
+    /* 闹钟响铃时按"*"键可取消闹钟 */
+    if (key_value == '*' && buzzer.BUZZ_PlayStatus)
+    {
+        BUZZ_PlayOff(&buzzer);
+        return;
+    }
 
     /* 使用便利封装进行按键分发 */
     ThisClock_HandleKeyForCurrentMode(&clock, key_value);

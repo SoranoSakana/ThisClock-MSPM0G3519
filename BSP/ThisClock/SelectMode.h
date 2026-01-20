@@ -10,6 +10,7 @@ typedef enum{
     MODE_WATCH,
     MODE_ALARM,
     MODE_CALENDAR,
+    MODE_SOURCE,
     MODE_SETTING,
     MODE_COUNT
 }CLOCK_MODE;

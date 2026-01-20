@@ -37,6 +37,7 @@ void BUZZ_PlayOff(BUZZ *buzzer)
     DL_Timer_stopCounter(RING_TIM_INST);
     buzzer->BUZZ_PlayCnt = 0;
     buzzer->BUZZ_PlayStatus = false;
+    LED_OffAll();
 }
 
 void BUZZ_PlayCntUpdate(BUZZ *buzzer, int music_len)
