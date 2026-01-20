@@ -21,6 +21,18 @@ int main(void)
         /* 调用当前模式的处理函数 */
         ThisClock_HandleCurrentMode(&clock);
 
+        /* 在主循环处理挂起的 Flash 写请求 */
+        if (gFlashWriteReq) {
+           // 写入时钟数据到FLASH写入缓冲区
+           ThisClock_FlashWriteToBuffer(&clock);
+           // 执行FLASH写操作
+           if(enable_flash){
+                Flash_Write(MAIN_BASE_ADDRESS, gWriteBuffer, DATA_COUNT);
+           }
+           // 标记写操作完成
+           gFlashWriteReq = false;
+        }
+
         /* 闹钟处理 */
         Alarm_SoundControl(&clock.alarm, &clock.basic_clock, &buzzer);
     }
@@ -44,13 +56,15 @@ void SYS_Init()
     // 蜂鸣器初始化
     BUZZ_Init(&buzzer);
 
-    // 初始化数字钟实例
-    ThisClock_Init(&clock);
-
     // LED与OLED等外设初始化
     LED_OffAll();
     OLED_Init();
     OLED_Clear();
+
+    // 初始化数字钟实例
+    ThisClock_Init(&clock);
+
+    
 }
 
 /* 1s定时器中断处理函数 */
@@ -58,6 +72,8 @@ void BASIC_TIM_INST_IRQHandler(void)
 {
     // 1s定时器驱动时钟更新
     BasicClock_Update(&(clock.basic_clock));
+    // 标记主循环进行写操作，避免在 ISR 中长时间阻塞
+    gFlashWriteReq = true;
     LED_Toggle(0);
 }
 
@@ -73,7 +89,6 @@ void ANIME_TIM_INST_IRQHandler(void)
 {
     // 动画定时器驱动动画更新
     AnimeCtl_cntUpdate();
-    LED_On(1);
 }
 
 void RING_TIM_INST_IRQHandler(void)

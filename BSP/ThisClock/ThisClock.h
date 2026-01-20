@@ -1,6 +1,7 @@
 #ifndef THISCLOCK_H
 #define THISCLOCK_H
 
+#include "bsp.h"
 #include "SelectMode.h"
 #include "BasicClock.h"
 #include "Watch.h"
@@ -61,5 +62,29 @@ void ThisClock_Init(ThisClock* clock);
 
 /* 在选择界面切换时钟预览模式 */
 void ThisClock_PreviewModeSwitch(ThisClock* clock, ROLL_FLAG direction);
+
+/* ================================== FLASH操作 ================================== */
+
+/* Flash读取/写入缓冲区的数据索引*/
+typedef enum{
+    DATA_HOUR,
+    DATA_MINUTE,
+    DATA_SECOND,
+    DATA_DAY,
+    DATA_MONTH,
+    DATA_YEAR_HIGH,
+    DATA_YEAR_LOW,
+    DATA_CHECK,
+    DATA_COUNT
+}DATA_INDEX;
+
+#define DATA_CHECK_CODE 0xBD
+
+/* 读取FLASH存储的时钟数据 */
+bool ThisClock_FlashRead();
+
+/* 写入当前时钟数据到FLASH写入缓冲区 */
+void ThisClock_FlashWriteToBuffer(ThisClock *clock);
+
 
 #endif

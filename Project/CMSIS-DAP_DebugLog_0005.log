@@ -1,0 +1,18 @@
+CMSIS_AGDI.DLL - CMSIS-DAP Driver Log
+
+16:06:58:482 (20/01/2026) - START SEQUENCE "InitTarget", "default" - ID 0
+16:06:58:483 (20/01/2026) - START SEQUENCE "InitInternals", "default" - ID 1
+16:06:58:483 (20/01/2026) - START SEQUENCE "InitDriver", "default" - ID 2
+16:06:58:483 (20/01/2026) - END SEQUENCE "InitDriver", "success" - ID 3
+16:06:58:483 (20/01/2026) - START SEQUENCE "InitDebugger", "default" - ID 4
+16:06:59:627 (20/01/2026) - END SEQUENCE "InitDebugger", "failed" - ID 5
+16:06:59:627 (20/01/2026) - END SEQUENCE "InitInternals", "failed" - ID 6
+16:07:00:931 (20/01/2026) - END SEQUENCE "InitTarget", "failed" - ID 7
+16:07:00:933 (20/01/2026) - START SEQUENCE "StopTarget", "default" - ID 8
+16:07:00:933 (20/01/2026) - START SEQUENCE "_UnInitTrace", "default" - ID 9
+16:07:00:933 (20/01/2026) - END SEQUENCE "_UnInitTrace", "success" - ID 10
+16:07:00:933 (20/01/2026) - START SEQUENCE "UnInitDebugger", "default" - ID 11
+16:07:00:934 (20/01/2026) - END SEQUENCE "UnInitDebugger", "failed" - ID 12
+16:07:00:934 (20/01/2026) - START SEQUENCE "_UnInitDriver", "default" - ID 13
+16:07:00:934 (20/01/2026) - END SEQUENCE "_UnInitDriver", "success" - ID 14
+16:07:00:934 (20/01/2026) - END SEQUENCE "StopTarget", "success" - ID 15

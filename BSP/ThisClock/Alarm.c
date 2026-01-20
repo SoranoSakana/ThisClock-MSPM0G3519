@@ -103,7 +103,7 @@ void Alarm_PreviewDisplay(Alarm *alarm, BasicClock *clock)
 		for (int i = 0; i < alarm->alarm_num; i++)
 		{
 			if (i == alarm->current_alarm && alarm->alarm_num > 0)
-				OLED_Show16x16Char(0 * W16, (i + 1) * 2, F16X16_ARROW_RIGHT0 + animation_offset , INVERT_NO);
+				OLED_Show16x16Char(0 * W16, (i + 1) * 2, F16X16_ARROW_RIGHT0 + animation_offset, INVERT_NO);
 			else
 				OLED_Show16x16Char(0 * W16, (i + 1) * 2, F16X16_EMPTY, INVERT_NO);
 		}
@@ -531,19 +531,17 @@ bool Alarm_Clock_Sound(ALARM_CLOCK *alarm_clock, BasicClock *clock)
  */
 void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 {
-	if (!buzzer->BUZZ_PlayStatus)
-	{
-		// 检查是否有闹钟需要响铃
-		u8 cnt = 0;
-		for (int i = 0; i < alarm->alarm_num; i++)
-		{
-			if (Alarm_Clock_Sound(&alarm->alarm_clock[i], clock))
-				cnt++;
-		}
-		if (cnt == 0)
-			return;
 
-		// 若有闹钟需要响铃则准备响铃
-		BUZZ_PlayOn(buzzer);
+	// 检查是否有闹钟需要响铃
+	u8 cnt = 0;
+	for (int i = 0; i < alarm->alarm_num; i++)
+	{
+		if (Alarm_Clock_Sound(&alarm->alarm_clock[i], clock))
+			cnt++;
 	}
+	if (cnt == 0)
+		return;
+
+	// 若有闹钟需要响铃则准备响铃
+	BUZZ_PlayOn(buzzer);
 }

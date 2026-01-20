@@ -68,4 +68,4 @@
   ..\BSP\my_dsp\my_dsp.h ..\BSP\my_dsp\linked_list.h \
   ..\BSP\delay\delay.h ..\BSP\OLED\oled.h ..\BSP\OLED\oled_font.h \
   ..\BSP\OLED\oled_bmp.h ..\BSP\LED\LED.h ..\BSP\Keyboard\keyboard.h \
-  ..\BSP\AnimeCtl\AnimeCtl.h
+  ..\BSP\AnimeCtl\AnimeCtl.h ..\BSP\Flash\flash.h

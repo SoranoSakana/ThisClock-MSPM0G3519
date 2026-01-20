@@ -22,6 +22,7 @@
 #include "keyboard.h"
 #include "buzzer.h"
 #include "AnimeCtl.h"
+#include "flash.h"
 /*******************************************/
 
 #endif

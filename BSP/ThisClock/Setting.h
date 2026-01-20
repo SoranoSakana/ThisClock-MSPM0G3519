@@ -8,6 +8,7 @@ typedef enum{
     SETTING_TIME = 1,   // 时间设置
     SETTING_DATE,       // 日期设置
     SETTING_FORMAT,     // 时间格式设置
+    SETTING_SAVE,       // 自动保存设置
     SETTING_MAX         // 最大设置项数
 }SETTING_MODE;
 

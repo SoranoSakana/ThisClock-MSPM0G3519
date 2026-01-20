@@ -58,6 +58,10 @@ typedef enum{
     F16X16_SOUND,   // "响"
     F16X16_RING,    // "铃"
     F16X16_AT   ,   // "於"
+    F16X16_AUTO1,   // "自"
+    F16X16_AUTO2,   // "动"
+    F16X16_SAVE1,   // "保"
+    F16X16_SAVE2,   // "存"
     F16X16_CREATE,  // "创建"
     F16X16_DELETE,  // "删除"
     F16X16_ARROW_RIGHT0,

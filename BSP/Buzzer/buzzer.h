@@ -23,7 +23,6 @@ extern const int BUZZ_TONE_TABLE[9];
 
 typedef struct{
     bool BUZZ_PlayStatus;
-    TONE BUZZ_CurrentTone;
     int BUZZ_PlayCnt;
 }BUZZ;
 

@@ -12,8 +12,26 @@ void ThisClock_Init(ThisClock *clock)
     /* 设置初始模式为选择模式 */
     clock->current_mode = MODE_SELECT;
 
-    /* 初始化基本时钟 */
-    BasicClock_Init(&(clock->basic_clock), 2026, 2, 15, 23, 59, 52);
+    /* 读取FLASH存储的时间数据 */
+    if (ThisClock_FlashRead())
+    {
+        /* 初始化基本时钟 */
+        BasicClock_Init(&(clock->basic_clock),
+                        gReadBuffer[DATA_YEAR_HIGH] * 100 + gReadBuffer[DATA_YEAR_LOW],
+                        gReadBuffer[DATA_MONTH],
+                        gReadBuffer[DATA_DAY],
+                        gReadBuffer[DATA_HOUR],
+                        gReadBuffer[DATA_MINUTE],
+                        gReadBuffer[DATA_SECOND]
+        );
+        LED_On(6);
+    }
+    else
+    {
+        /* 初始化基本时钟 */
+        BasicClock_Init(&(clock->basic_clock), 2026, 2, 15, 23, 59, 52);
+        LED_On(5);
+    }
 
     /* 初始化秒表 */
     Watch_Init(&(clock->watch));
@@ -200,7 +218,7 @@ void ThisClock_KeyHandler_Select(ThisClock *clock, char key_value)
     case 'C': // 确认进入预览模式
         OLED_Clear();
         clock->current_mode = clock->select_mode.preview_mode;
-        switch(clock->current_mode)
+        switch (clock->current_mode)
         {
         case MODE_ALARM:
         case MODE_SETTING:
@@ -601,18 +619,18 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
     {
         switch (key_value)
         {
-        // 切换到上一设置项（日期/时间/格式）
+        // 切换到上一设置项（日期/时间/格式/自动保存）
         case 'A':
             if (--(clock->setting.mode) < SETTING_TIME)
-                clock->setting.mode = SETTING_FORMAT;
+                clock->setting.mode = SETTING_MAX - 1;
             break;
-        // 切换到下一设置项（日期/时间/格式）
+        // 切换到下一设置项（日期/时间/格式/自动保存）
         case 'B':
             if (++(clock->setting.mode) >= SETTING_MAX)
                 clock->setting.mode = SETTING_TIME;
             break;
         // 进入设置详情/更改设置
-        case 'C': 
+        case 'C':
             // 进入时间设置详情界面
             if (clock->setting.mode == SETTING_TIME)
             {
@@ -629,10 +647,16 @@ void ThisClock_KeyHandler_Setting(ThisClock *clock, char key_value)
                 OLED_Clear();
             }
             // 切换时间格式（24小时制/12小时制）
-            else if (clock->setting.mode == SETTING_FORMAT){
+            else if (clock->setting.mode == SETTING_FORMAT)
+            {
                 clock->basic_clock.format = (clock->basic_clock.format == FORMAT_24H) ? FORMAT_12H : FORMAT_24H;
                 Setting_GenHour12(&(clock->setting), &(clock->basic_clock));
                 Alarm_GenHour12(&(clock->alarm));
+            }
+            // 切换自动保存设置（开启/关闭）
+            else if (clock->setting.mode == SETTING_SAVE)
+            {
+                enable_flash = enable_flash ==true ? false : true;
             }
             break;
         case 'D': // 返回选择模式
@@ -710,4 +734,55 @@ void ThisClock_HandleKeyForCurrentMode(ThisClock *clock, char key_value)
     // 回退：没有对应按键处理时把 'D' 当作返回键
     if (key_value == 'D')
         clock->current_mode = MODE_SELECT;
+}
+
+/* ===========================================================================================
+ *
+ *
+ *                                           FLASH操作
+ *
+ *
+ *
+ * ============================================================================================ */
+
+/**
+ * @brief 读取FLASH存储的时钟数据
+ * @param clock 指向ThisClock结构体的指针
+ * @return true 读取有效
+ * @return false 读取无效
+ */
+bool ThisClock_FlashRead()
+{
+    // 验证 MAIN_BASE_ADDRESS 是否在主闪存范围内，防止越界读取导致总线错误
+    uint32_t mainFlashKB = DL_FactoryRegion_getMAINFlashSize();
+    uint32_t mainFlashStart = FLASHCTL_BANK0_ADDRESS;
+    uint32_t mainFlashEnd = mainFlashStart + mainFlashKB * 1024U;
+    if (MAIN_BASE_ADDRESS < mainFlashStart || (MAIN_BASE_ADDRESS + DATA_COUNT) > mainFlashEnd) {
+        // 地址非法，标记无效并返回
+        Flash_Valid = false;
+        return false;
+    }
+
+    Flash_Read(MAIN_BASE_ADDRESS, gReadBuffer, DATA_COUNT);
+    // 检查校验位
+    if (gReadBuffer[DATA_CHECK] != DATA_CHECK_CODE) {
+        Flash_Valid = false;
+        return false; // 校验位错误
+    }
+    Flash_Valid = true;
+    return true;      // FLASH数据有效
+}
+
+void ThisClock_FlashWriteToBuffer(ThisClock *clock)
+{
+    // 写入校验位
+    Flash_WriteByteToBuffer(DATA_CHECK, DATA_CHECK_CODE);
+    // 写入数据到写入缓冲区
+    Flash_WriteByteToBuffer(DATA_YEAR_HIGH, clock->basic_clock.date.year / 100);
+    Flash_WriteByteToBuffer(DATA_YEAR_LOW, clock->basic_clock.date.year % 100);
+    Flash_WriteByteToBuffer(DATA_MONTH, clock->basic_clock.date.month);
+    Flash_WriteByteToBuffer(DATA_DAY, clock->basic_clock.date.day);
+    Flash_WriteByteToBuffer(DATA_HOUR, clock->basic_clock.time.hour);
+    Flash_WriteByteToBuffer(DATA_MINUTE, clock->basic_clock.time.minute);
+    Flash_WriteByteToBuffer(DATA_SECOND, clock->basic_clock.time.second);
 }
