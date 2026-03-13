@@ -9,6 +9,7 @@
 #define __ANIMECTL_H__
 
 #include "ti_msp_dl_config.h"
+#include "bsp.h"
 
 /** @brief 动画计时用的计数器 */
 extern int anime_ctl_cnt;

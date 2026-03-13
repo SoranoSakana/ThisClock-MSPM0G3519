@@ -64,7 +64,7 @@ void Source_OFF(Source *src)
     DL_DAC12_output12(DAC0, 0);
     src->src_status = false;
     src->gen_cnt = 0;
-    LED_Off(1);
+    LED_Off(2);
 }
 
 /* 源输出（DA输出电压） */
@@ -72,7 +72,7 @@ void Source_Output(Source *src)
 {
     if (!src->src_status)
         return;
-    src->DA_Value = src->DA_Voltage * VREF / DA_VOLTAGE_MAX;
+    src->DA_Value = src->DA_Voltage * DA_MAX_VALUE / VREF;
     src->DA_Value = src->DA_Value > DA_MAX_VALUE ? DA_MAX_VALUE : src->DA_Value;
     src->DA_Value = src->DA_Value < 0 ? 0 : src->DA_Value;
     DL_DAC12_output12(DAC0, src->DA_Value);
@@ -88,6 +88,7 @@ void Source_GenWave(Source *src)
     else
         src->gen_cnt = 0;
     src->DA_Voltage = Source_GenWaves[src->wave_form](src);
+    Source_Output(src);
 }
 
 /* 正弦波 */
@@ -113,7 +114,7 @@ u32 Source_GenTriangleWave(Source *src)
 {
     u32 div = GEN_FREQ / src->Wave_Freq;
     u32 boundary = div * src->Wave_Duty / 100.0;
-    u32 voltage = src->gen_cnt < boundary ? src->Wave_Amp * src->gen_cnt * 1.0 / boundary : src->Wave_Amp * (div - src->gen_cnt) * 1.0 / boundary;
+    u32 voltage = src->gen_cnt < boundary ? src->Wave_Amp * src->gen_cnt * 1.0 / boundary : src->Wave_Amp * (div - src->gen_cnt) * 1.0 / (div - boundary);
     return voltage;
 }
 

@@ -98,7 +98,7 @@ void DA_TIM_INST_IRQHandler(void)
 {
     // 信号生成定时器驱动信号生成更新
     Source_GenWave(&(clock.source));
-    LED_On(1);
+    LED_On(2);
 }
 
 /* 按键中断处理函数 */

@@ -625,7 +625,7 @@ SYSCONFIG_WEAK void SYSCFG_DL_SPI_0_init(void) {
 }
 
 static const DL_DAC12_Config gDAC12Config = {
-    .outputEnable              = DL_DAC12_OUTPUT_DISABLED,
+    .outputEnable              = DL_DAC12_OUTPUT_ENABLED,
     .resolution                = DL_DAC12_RESOLUTION_12BIT,
     .representation            = DL_DAC12_REPRESENTATION_BINARY,
     .voltageReferenceSource    = DL_DAC12_VREF_SOURCE_VDDA_VSSA,

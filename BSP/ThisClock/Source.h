@@ -6,7 +6,7 @@
 #include "ti_msp_dl_config.h"
 #include <math.h>
 
-#define VREF            3347
+#define VREF            3357
 #define GEN_FREQ        10000
 #define DA_MAX_VALUE    4095
 #define DA_VOLTAGE_MAX  3300

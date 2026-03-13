@@ -74,7 +74,9 @@ pinFunction6.inputFreq = 32.768;
 Board.peripheral.$assign = "DEBUGSS";
 
 DAC12.dacAmplifier       = "ON";
+DAC12.dacOutputPinEn     = true;
 DAC12.peripheral.$assign = "DAC0";
+DAC12.OutPinConfig.$name = "ti_driverlib_gpio_GPIOPinGeneric4";
 
 GPIO1.$name                              = "LED";
 GPIO1.associatedPins.create(8);
@@ -287,6 +289,7 @@ ProjectConfig.migrationCondition = true;
  */
 Board.peripheral.swclkPin.$suggestSolution   = "PA20";
 Board.peripheral.swdioPin.$suggestSolution   = "PA19";
+DAC12.peripheral.OutPin.$suggestSolution     = "PA15";
 GPIO3.associatedPins[0].pin.$suggestSolution = "PB0";
 GPIO3.associatedPins[1].pin.$suggestSolution = "PA4";
 GPIO3.associatedPins[2].pin.$suggestSolution = "PA3";

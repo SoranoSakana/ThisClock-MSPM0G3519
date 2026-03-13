@@ -3,7 +3,7 @@
 <title>Static Call Graph - [..\Output\evm_test.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ..\Output\evm_test.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Wed Jan 21 04:12:50 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Wed Jan 21 11:53:57 2026
 <BR><P>
 <H3>Maximum Stack Usage =       2384 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -398,15 +398,14 @@ Global Symbols
 <LI><a href="#[1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_GenSquareWave
 <LI><a href="#[0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_GenSineWave
 <LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_GenWave
-<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 <LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_FlashWriteToBuffer
-<LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
-<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_DateDisplay
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calWeek
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit8x16Num
 <LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x16Num
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show8x16Num
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Num
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
@@ -415,9 +414,8 @@ Global Symbols
 
 <P><STRONG><a name="[8d]"></a>__aeabi_uidivmod</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, aeabi_sdiv.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_InputWaveForm
-<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 <LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_FlashWriteToBuffer
-<LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
 <LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 <LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 <LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Watch
@@ -427,7 +425,7 @@ Global Symbols
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calWeek
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit8x16Num
 <LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x16Num
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show8x16Num
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Num
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
@@ -441,7 +439,7 @@ Global Symbols
 <LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_PreviewDisplay
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_DateDisplay
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 </UL>
@@ -453,7 +451,7 @@ Global Symbols
 <LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Watch
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_PreviewDisplay
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_DateDisplay
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calWeek
@@ -716,14 +714,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Mode_Alarm
 </UL>
 
-<P><STRONG><a name="[6e]"></a>Alarm_SoundControl</STRONG> (Thumb, 312 bytes, Stack size 72 bytes, alarm.o(.text.Alarm_SoundControl))
+<P><STRONG><a name="[6e]"></a>Alarm_SoundControl</STRONG> (Thumb, 308 bytes, Stack size 72 bytes, alarm.o(.text.Alarm_SoundControl))
 <BR><BR>[Stack]<UL><LI>Max Depth = 248<LI>Call Chain = Alarm_SoundControl &rArr; OLED_Show16x32Num &rArr; OLED_Show16x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOn
+<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOn
 <LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_Clock_Sound
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_getCnt
-<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
-<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
+<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
 <LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show32x32Char
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Char
@@ -733,18 +730,18 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[75]"></a>Alarm_TimeSet</STRONG> (Thumb, 614 bytes, Stack size 64 bytes, alarm.o(.text.Alarm_TimeSet))
+<P><STRONG><a name="[74]"></a>Alarm_TimeSet</STRONG> (Thumb, 614 bytes, Stack size 64 bytes, alarm.o(.text.Alarm_TimeSet))
 <BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = Alarm_TimeSet &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 </UL>
 
-<P><STRONG><a name="[77]"></a>Alarm_TimeSetDisplay</STRONG> (Thumb, 682 bytes, Stack size 128 bytes, alarm.o(.text.Alarm_TimeSetDisplay))
+<P><STRONG><a name="[76]"></a>Alarm_TimeSetDisplay</STRONG> (Thumb, 682 bytes, Stack size 128 bytes, alarm.o(.text.Alarm_TimeSetDisplay))
 <BR><BR>[Stack]<UL><LI>Max Depth = 312<LI>Call Chain = Alarm_TimeSetDisplay &rArr; OLED_ShowEdit16x32Num &rArr; OLED_Show16x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<BR>[Calls]<UL><LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Char
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
 <LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Char
@@ -752,15 +749,15 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Mode_Alarm
 </UL>
 
-<P><STRONG><a name="[79]"></a>Alarm_WeekdaySet</STRONG> (Thumb, 192 bytes, Stack size 48 bytes, alarm.o(.text.Alarm_WeekdaySet))
+<P><STRONG><a name="[78]"></a>Alarm_WeekdaySet</STRONG> (Thumb, 192 bytes, Stack size 48 bytes, alarm.o(.text.Alarm_WeekdaySet))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Alarm_WeekdaySet &rArr; UserKey_Valid &rArr; DL_GPIO_readPins
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<BR>[Calls]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 </UL>
 
-<P><STRONG><a name="[7b]"></a>Alarm_WeekdaySetDisplay</STRONG> (Thumb, 406 bytes, Stack size 88 bytes, alarm.o(.text.Alarm_WeekdaySetDisplay))
+<P><STRONG><a name="[7a]"></a>Alarm_WeekdaySetDisplay</STRONG> (Thumb, 406 bytes, Stack size 88 bytes, alarm.o(.text.Alarm_WeekdaySetDisplay))
 <BR><BR>[Stack]<UL><LI>Max Depth = 208<LI>Call Chain = Alarm_WeekdaySetDisplay &rArr; OLED_Show8x16Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_getCnt
@@ -772,29 +769,29 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Mode_Alarm
 </UL>
 
-<P><STRONG><a name="[7c]"></a>AnimeCtl_TimerInit</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerInit))
+<P><STRONG><a name="[7b]"></a>AnimeCtl_TimerInit</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerInit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = AnimeCtl_TimerInit &rArr; __NVIC_EnableIRQ
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_EnableIRQ
+<BR>[Calls]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_EnableIRQ
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 </UL>
 
-<P><STRONG><a name="[73]"></a>AnimeCtl_TimerStart</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerStart))
+<P><STRONG><a name="[72]"></a>AnimeCtl_TimerStart</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerStart))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = AnimeCtl_TimerStart &rArr; DL_Timer_startCounter
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_startCounter
+<BR>[Calls]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_startCounter
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
 <LI><a href="#[e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Select
 </UL>
 
-<P><STRONG><a name="[72]"></a>AnimeCtl_TimerStop</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerStop))
+<P><STRONG><a name="[7e]"></a>AnimeCtl_TimerStop</STRONG> (Thumb, 12 bytes, Stack size 8 bytes, animectl.o(.text.AnimeCtl_TimerStop))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = AnimeCtl_TimerStop &rArr; DL_Timer_stopCounter
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_stopCounter
 </UL>
-<BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
+<BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOff
 <LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Setting
 <LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 </UL>
@@ -806,7 +803,7 @@ Global Symbols
 <P><STRONG><a name="[67]"></a>AnimeCtl_getCnt</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, animectl.o(.text.AnimeCtl_getCnt))
 <BR><BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_PreviewDisplay
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 </UL>
@@ -837,17 +834,18 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[2d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMA1_IRQHandler
 </UL>
 
-<P><STRONG><a name="[87]"></a>BUZZ_PlayOff</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, buzzer.o(.text.BUZZ_PlayOff))
+<P><STRONG><a name="[87]"></a>BUZZ_PlayOff</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, buzzer.o(.text.BUZZ_PlayOff))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = BUZZ_PlayOff &rArr; LED_OffAll &rArr; LED_Off &rArr; DL_GPIO_setPins
 </UL>
 <BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_stopCounter
+<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_OffAll
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KeyHandler
 <LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayCntUpdate
 </UL>
 
-<P><STRONG><a name="[74]"></a>BUZZ_PlayOn</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, buzzer.o(.text.BUZZ_PlayOn))
+<P><STRONG><a name="[73]"></a>BUZZ_PlayOn</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, buzzer.o(.text.BUZZ_PlayOn))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = BUZZ_PlayOn &rArr; DL_Timer_startCounter
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_startCounter
@@ -974,7 +972,7 @@ Global Symbols
 <P><STRONG><a name="[a0]"></a>Calendar_SkipModeInput</STRONG> (Thumb, 184 bytes, Stack size 24 bytes, calendar.o(.text.Calendar_SkipModeInput))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = Calendar_SkipModeInput &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Calendar
 </UL>
@@ -1230,7 +1228,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOff
 <LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_HandleKeyForCurrentMode
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Keyboard
 </UL>
@@ -1253,7 +1251,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_GPIO_setPins
 </UL>
 <BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_Play
-<LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_OffAll
 </UL>
 
@@ -1310,7 +1308,6 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SYS_Init
 <LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 <LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Setting
 <LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Source
 <LI><a href="#[12]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Calendar
@@ -1418,15 +1415,14 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Set_Pos
 <LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_WR_Byte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
-<LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
+<BR>[Called By]<UL><LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 <LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DetailDisplay
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_PreviewDisplay
 <LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Show
 <LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_SkipModeDisplay
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_DateDisplay
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
+<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BasicClock_Display
@@ -1456,10 +1452,10 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
 <LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DetailDisplay
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
+<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
 <LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_KeeptimeDisplay
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BasicClock_Display
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
 </UL>
 
@@ -1473,7 +1469,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SoundControl
 <LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DetailDisplay
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
+<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
 <LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_KeeptimeDisplay
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BasicClock_Display
 </UL>
@@ -1498,7 +1494,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_ShowSingleRec
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_PreviewDisplay
-<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 <LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_KeeptimeDisplay
@@ -1536,7 +1532,7 @@ Global Symbols
 <LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_SkipModeDisplay
 </UL>
 
-<P><STRONG><a name="[78]"></a>OLED_ShowEdit16x32Num</STRONG> (Thumb, 218 bytes, Stack size 64 bytes, oled.o(.text.OLED_ShowEdit16x32Num))
+<P><STRONG><a name="[77]"></a>OLED_ShowEdit16x32Num</STRONG> (Thumb, 218 bytes, Stack size 64 bytes, oled.o(.text.OLED_ShowEdit16x32Num))
 <BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = OLED_ShowEdit16x32Num &rArr; OLED_Show16x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Char
@@ -1545,7 +1541,7 @@ Global Symbols
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidiv
 </UL>
 <BR>[Called By]<UL><LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DetailDisplay
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
+<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
 </UL>
 
 <P><STRONG><a name="[fe]"></a>OLED_ShowEdit8x16Num</STRONG> (Thumb, 218 bytes, Stack size 64 bytes, oled.o(.text.OLED_ShowEdit8x16Num))
@@ -1772,7 +1768,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_EnableIRQ
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_Init
-<LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerInit
+<LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerInit
 <LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Init
 <LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Init
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
@@ -1798,28 +1794,24 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Init
 </UL>
 
-<P><STRONG><a name="[132]"></a>Setting_DateInput</STRONG> (Thumb, 616 bytes, Stack size 88 bytes, setting.o(.text.Setting_DateInput))
-<BR><BR>[Stack]<UL><LI>Max Depth = 208<LI>Call Chain = Setting_DateInput &rArr; OLED_Show32x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
+<P><STRONG><a name="[132]"></a>Setting_DateInput</STRONG> (Thumb, 512 bytes, Stack size 72 bytes, setting.o(.text.Setting_DateInput))
+<BR><BR>[Stack]<UL><LI>Max Depth = 192<LI>Call Chain = Setting_DateInput &rArr; OLED_Show32x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 <LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;getMonthDay
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BasicClock_SetDate
 <LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show32x32Char
-<LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Char
-<LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;oled_pow
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidiv
 </UL>
 <BR>[Called By]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Setting
 </UL>
 
-<P><STRONG><a name="[133]"></a>Setting_DetailDisplay</STRONG> (Thumb, 1788 bytes, Stack size 304 bytes, setting.o(.text.Setting_DetailDisplay))
+<P><STRONG><a name="[133]"></a>Setting_DetailDisplay</STRONG> (Thumb, 1896 bytes, Stack size 304 bytes, setting.o(.text.Setting_DetailDisplay))
 <BR><BR>[Stack]<UL><LI>Max Depth = 488<LI>Call Chain = Setting_DetailDisplay &rArr; OLED_ShowEdit16x16Num &rArr; OLED_Show16x16Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x16Num
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Num
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Char
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
@@ -1859,14 +1851,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 </UL>
 
-<P><STRONG><a name="[135]"></a>Setting_TimeInput</STRONG> (Thumb, 836 bytes, Stack size 64 bytes, setting.o(.text.Setting_TimeInput))
+<P><STRONG><a name="[135]"></a>Setting_TimeInput</STRONG> (Thumb, 824 bytes, Stack size 64 bytes, setting.o(.text.Setting_TimeInput))
 <BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = Setting_TimeInput &rArr; updateDigitValue &rArr; oled_pow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeExceptionCheck
-<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 <LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BasicClock_SetTime
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
-<LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
 <BR>[Called By]<UL><LI><a href="#[14]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Setting
@@ -1895,8 +1885,8 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_GenWaves)
 </UL>
-<P><STRONG><a name="[2]"></a>Source_GenTriangleWave</STRONG> (Thumb, 156 bytes, Stack size 48 bytes, source.o(.text.Source_GenTriangleWave))
-<BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = Source_GenTriangleWave &rArr; __aeabi_ddiv
+<P><STRONG><a name="[2]"></a>Source_GenTriangleWave</STRONG> (Thumb, 164 bytes, Stack size 56 bytes, source.o(.text.Source_GenTriangleWave))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = Source_GenTriangleWave &rArr; __aeabi_ddiv
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_ui2d
 <LI><a href="#[13b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_d2uiz
@@ -1905,18 +1895,19 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_GenWaves)
 </UL>
-<P><STRONG><a name="[13c]"></a>Source_GenWave</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, source.o(.text.Source_GenWave))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Source_GenWave
+<P><STRONG><a name="[13c]"></a>Source_GenWave</STRONG> (Thumb, 92 bytes, Stack size 16 bytes, source.o(.text.Source_GenWave))
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = Source_GenWave &rArr; Source_Output &rArr; DL_DAC12_output12
 </UL>
-<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidiv
+<BR>[Calls]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
+<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidiv
 </UL>
 <BR>[Called By]<UL><LI><a href="#[2c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;TIMA0_IRQHandler
 </UL>
 
-<P><STRONG><a name="[13d]"></a>Source_Init</STRONG> (Thumb, 72 bytes, Stack size 16 bytes, source.o(.text.Source_Init))
+<P><STRONG><a name="[13e]"></a>Source_Init</STRONG> (Thumb, 72 bytes, Stack size 16 bytes, source.o(.text.Source_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = Source_Init &rArr; __NVIC_EnableIRQ
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_EnableIRQ
+<BR>[Calls]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__NVIC_EnableIRQ
 </UL>
 <BR>[Called By]<UL><LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Init
 </UL>
@@ -1924,21 +1915,21 @@ Global Symbols
 <P><STRONG><a name="[4]"></a>Source_InputAmp</STRONG> (Thumb, 100 bytes, Stack size 32 bytes, source.o(.text.Source_InputAmp))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = Source_InputAmp &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_InputFuncs)
 </UL>
 <P><STRONG><a name="[6]"></a>Source_InputDuty</STRONG> (Thumb, 98 bytes, Stack size 32 bytes, source.o(.text.Source_InputDuty))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = Source_InputDuty &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_InputFuncs)
 </UL>
 <P><STRONG><a name="[5]"></a>Source_InputFreq</STRONG> (Thumb, 104 bytes, Stack size 32 bytes, source.o(.text.Source_InputFreq))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = Source_InputFreq &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
+<BR>[Calls]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_InputFuncs)
 </UL>
@@ -1949,31 +1940,31 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> source.o(.data.Source_InputFuncs)
 </UL>
-<P><STRONG><a name="[13f]"></a>Source_OFF</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, source.o(.text.Source_OFF))
+<P><STRONG><a name="[140]"></a>Source_OFF</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, source.o(.text.Source_OFF))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = Source_OFF &rArr; LED_Off &rArr; DL_GPIO_setPins
 </UL>
-<BR>[Calls]<UL><LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_DAC12_output12
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_stopCounter
+<BR>[Calls]<UL><LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_DAC12_output12
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_stopCounter
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_Off
 </UL>
 <BR>[Called By]<UL><LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Source
 </UL>
 
-<P><STRONG><a name="[142]"></a>Source_ON</STRONG> (Thumb, 24 bytes, Stack size 16 bytes, source.o(.text.Source_ON))
+<P><STRONG><a name="[143]"></a>Source_ON</STRONG> (Thumb, 24 bytes, Stack size 16 bytes, source.o(.text.Source_ON))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = Source_ON &rArr; DL_Timer_startCounter
 </UL>
-<BR>[Calls]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_startCounter
+<BR>[Calls]<UL><LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_Timer_startCounter
 </UL>
 <BR>[Called By]<UL><LI><a href="#[13]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Source
 </UL>
 
-<P><STRONG><a name="[144]"></a>Source_Output</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, source.o(.text.Source_Output))
+<P><STRONG><a name="[13d]"></a>Source_Output</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, source.o(.text.Source_Output))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = Source_Output &rArr; DL_DAC12_output12
 </UL>
-<BR>[Calls]<UL><LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_DAC12_output12
+<BR>[Calls]<UL><LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_DAC12_output12
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidiv
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_Mode_Source
+<BR>[Called By]<UL><LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_GenWave
 </UL>
 
 <P><STRONG><a name="[145]"></a>Source_Show</STRONG> (Thumb, 856 bytes, Stack size 152 bytes, source.o(.text.Source_Show))
@@ -1990,7 +1981,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[2c]"></a>TIMA0_IRQHandler</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, main.o(.text.TIMA0_IRQHandler))
-<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = TIMA0_IRQHandler &rArr; LED_On &rArr; DL_GPIO_clearPins
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = TIMA0_IRQHandler &rArr; Source_GenWave &rArr; Source_Output &rArr; DL_DAC12_output12
 </UL>
 <BR>[Calls]<UL><LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_GenWave
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_On
@@ -2055,7 +2046,7 @@ Global Symbols
 <P><STRONG><a name="[e7]"></a>ThisClock_HandleKeyForCurrentMode</STRONG> (Thumb, 108 bytes, Stack size 24 bytes, thisclock.o(.text.ThisClock_HandleKeyForCurrentMode))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = ThisClock_HandleKeyForCurrentMode &rArr; UserKey_Valid &rArr; DL_GPIO_readPins
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<BR>[Calls]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KeyHandler
 </UL>
@@ -2064,7 +2055,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = ThisClock_Init &rArr; BasicClock_Init &rArr; BasicClock_SetDate &rArr; calWeek &rArr; __aeabi_idivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_Init
-<LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Init
+<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Init
 <LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_Init
 <LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_Init
 <LI><a href="#[14c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_Init
@@ -2079,13 +2070,13 @@ Global Symbols
 <P><STRONG><a name="[11]"></a>ThisClock_KeyHandler_Alarm</STRONG> (Thumb, 1452 bytes, Stack size 80 bytes, thisclock.o(.text.ThisClock_KeyHandler_Alarm))
 <BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = ThisClock_KeyHandler_Alarm &rArr; Alarm_TimeSet &rArr; updateDigitValue &rArr; oled_pow
 </UL>
-<BR>[Calls]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySet
-<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSet
-<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
+<BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySet
+<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSet
+<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
 <LI><a href="#[14f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_Clock_Init
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Char
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
@@ -2098,7 +2089,7 @@ Global Symbols
 <LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_SetBaseDate
 <LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_DateCheck
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeKeyHandlers)
 </UL>
@@ -2110,21 +2101,21 @@ Global Symbols
 <P><STRONG><a name="[e]"></a>ThisClock_KeyHandler_Select</STRONG> (Thumb, 104 bytes, Stack size 24 bytes, thisclock.o(.text.ThisClock_KeyHandler_Select))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = ThisClock_KeyHandler_Select &rArr; ThisClock_PreviewModeSwitch &rArr; OLED_RollDownBMP &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
+<BR>[Calls]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
 <LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_PreviewModeSwitch
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeKeyHandlers)
 </UL>
 <P><STRONG><a name="[14]"></a>ThisClock_KeyHandler_Setting</STRONG> (Thumb, 500 bytes, Stack size 24 bytes, thisclock.o(.text.ThisClock_KeyHandler_Setting))
-<BR><BR>[Stack]<UL><LI>Max Depth = 232<LI>Call Chain = ThisClock_KeyHandler_Setting &rArr; Setting_DateInput &rArr; OLED_Show32x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
+<BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = ThisClock_KeyHandler_Setting &rArr; Setting_DateInput &rArr; OLED_Show32x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
 <LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 <LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_GenHour12
 <LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_GenHour12
 <LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_SetBaseDate
-<LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
+<LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeKeyHandlers)
@@ -2132,8 +2123,8 @@ Global Symbols
 <P><STRONG><a name="[13]"></a>ThisClock_KeyHandler_Source</STRONG> (Thumb, 344 bytes, Stack size 24 bytes, thisclock.o(.text.ThisClock_KeyHandler_Source))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = ThisClock_KeyHandler_Source &rArr; OLED_Clear &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_ON
-<LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
+<BR>[Calls]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_ON
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeKeyHandlers)
@@ -2146,7 +2137,7 @@ Global Symbols
 <LI><a href="#[154]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_Reset
 <LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_RunStop
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Clear
-<LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 <LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
 </UL>
@@ -2155,8 +2146,8 @@ Global Symbols
 <P><STRONG><a name="[a]"></a>ThisClock_Mode_Alarm</STRONG> (Thumb, 172 bytes, Stack size 16 bytes, thisclock.o(.text.ThisClock_Mode_Alarm))
 <BR><BR>[Stack]<UL><LI>Max Depth = 328<LI>Call Chain = ThisClock_Mode_Alarm &rArr; Alarm_TimeSetDisplay &rArr; OLED_ShowEdit16x32Num &rArr; OLED_Show16x32Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
-<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
+<BR>[Calls]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySetDisplay
+<LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSetDisplay
 <LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_SetDisplay
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_PreviewDisplay
 </UL>
@@ -2192,11 +2183,10 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeHandlers)
 </UL>
-<P><STRONG><a name="[c]"></a>ThisClock_Mode_Source</STRONG> (Thumb, 34 bytes, Stack size 16 bytes, thisclock.o(.text.ThisClock_Mode_Source))
+<P><STRONG><a name="[c]"></a>ThisClock_Mode_Source</STRONG> (Thumb, 22 bytes, Stack size 16 bytes, thisclock.o(.text.ThisClock_Mode_Source))
 <BR><BR>[Stack]<UL><LI>Max Depth = 352<LI>Call Chain = ThisClock_Mode_Source &rArr; Source_Show &rArr; OLED_ShowEdit8x16Num &rArr; OLED_Show8x16Char &rArr; OLED_Set_Pos &rArr; OLED_WR_Byte &rArr; DL_SPI_transmitData8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
-<LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Show
+<BR>[Calls]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Show
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> thisclock.o(.data.ThisClock_ModeHandlers)
 </UL>
@@ -2217,7 +2207,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Select
 </UL>
 
-<P><STRONG><a name="[7a]"></a>UserKey_Valid</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, keyboard.o(.text.UserKey_Valid))
+<P><STRONG><a name="[79]"></a>UserKey_Valid</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, keyboard.o(.text.UserKey_Valid))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = UserKey_Valid &rArr; DL_GPIO_readPins
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DL_GPIO_readPins
@@ -2225,7 +2215,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;KeyHandler
 <LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_HandleKeyForCurrentMode
 <LI><a href="#[12]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Calendar
-<LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySet
+<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_WeekdaySet
 <LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 <LI><a href="#[10]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Watch
 </UL>
@@ -2329,7 +2319,6 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
 </UL>
 <BR>[Called By]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 <LI><a href="#[11]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ThisClock_KeyHandler_Alarm
 <LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_RollDownPart
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_RollUpPart
@@ -2385,17 +2374,16 @@ Global Symbols
 <P><STRONG><a name="[fd]"></a>oled_pow</STRONG> (Thumb, 48 bytes, Stack size 12 bytes, oled.o(.text.oled_pow))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = oled_pow
 </UL>
-<BR>[Called By]<UL><LI><a href="#[76]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
-<LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
+<BR>[Called By]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateDigitValue
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit8x16Num
 <LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x16Num
-<LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
+<LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_ShowEdit16x32Num
 <LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show8x16Num
 <LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x16Num
 <LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OLED_Show16x32Num
 </UL>
 
-<P><STRONG><a name="[76]"></a>updateDigitValue</STRONG> (Thumb, 158 bytes, Stack size 56 bytes, clockcomm.o(.text.updateDigitValue))
+<P><STRONG><a name="[75]"></a>updateDigitValue</STRONG> (Thumb, 158 bytes, Stack size 56 bytes, clockcomm.o(.text.updateDigitValue))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = updateDigitValue &rArr; oled_pow
 </UL>
 <BR>[Calls]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;oled_pow
@@ -2408,7 +2396,7 @@ Global Symbols
 <LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_DateInput
 <LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Setting_TimeInput
 <LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calendar_SkipModeInput
-<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSet
+<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Alarm_TimeSet
 </UL>
 
 <P><STRONG><a name="[164]"></a>__ARM_common_ll_muluu</STRONG> (Thumb, 50 bytes, Stack size 16 bytes, rred.o(i.__ARM_common_ll_muluu))
@@ -2532,7 +2520,7 @@ Local Symbols
 <P><STRONG><a name="[e5]"></a>DL_GPIO_readPins</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, keyboard.o(.text.DL_GPIO_readPins))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = DL_GPIO_readPins
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
+<BR>[Called By]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UserKey_Valid
 <LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Columns
 </UL>
 
@@ -2640,22 +2628,22 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Watch_RunStop
 </UL>
 
-<P><STRONG><a name="[7d]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, animectl.o(.text.__NVIC_EnableIRQ))
+<P><STRONG><a name="[7c]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, animectl.o(.text.__NVIC_EnableIRQ))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = __NVIC_EnableIRQ
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerInit
+<BR>[Called By]<UL><LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerInit
 </UL>
 
-<P><STRONG><a name="[7e]"></a>DL_Timer_startCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, animectl.o(.text.DL_Timer_startCounter))
+<P><STRONG><a name="[7d]"></a>DL_Timer_startCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, animectl.o(.text.DL_Timer_startCounter))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = DL_Timer_startCounter
 </UL>
-<BR>[Called By]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
+<BR>[Called By]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStart
 </UL>
 
 <P><STRONG><a name="[7f]"></a>DL_Timer_stopCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, animectl.o(.text.DL_Timer_stopCounter))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = DL_Timer_stopCounter
 </UL>
-<BR>[Called By]<UL><LI><a href="#[72]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
+<BR>[Called By]<UL><LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AnimeCtl_TimerStop
 </UL>
 
 <P><STRONG><a name="[81]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, buzzer.o(.text.__NVIC_EnableIRQ))
@@ -2668,7 +2656,7 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = DL_Timer_startCounter
 </UL>
 <BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_TONE
-<LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOn
+<LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_PlayOn
 </UL>
 
 <P><STRONG><a name="[88]"></a>DL_Timer_stopCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, buzzer.o(.text.DL_Timer_stopCounter))
@@ -2684,29 +2672,29 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BUZZ_TONE
 </UL>
 
-<P><STRONG><a name="[13e]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, source.o(.text.__NVIC_EnableIRQ))
+<P><STRONG><a name="[13f]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, source.o(.text.__NVIC_EnableIRQ))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = __NVIC_EnableIRQ
 </UL>
-<BR>[Called By]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Init
+<BR>[Called By]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Init
 </UL>
 
-<P><STRONG><a name="[143]"></a>DL_Timer_startCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, source.o(.text.DL_Timer_startCounter))
+<P><STRONG><a name="[144]"></a>DL_Timer_startCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, source.o(.text.DL_Timer_startCounter))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = DL_Timer_startCounter
 </UL>
-<BR>[Called By]<UL><LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_ON
+<BR>[Called By]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_ON
 </UL>
 
-<P><STRONG><a name="[140]"></a>DL_Timer_stopCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, source.o(.text.DL_Timer_stopCounter))
+<P><STRONG><a name="[141]"></a>DL_Timer_stopCounter</STRONG> (Thumb, 20 bytes, Stack size 4 bytes, source.o(.text.DL_Timer_stopCounter))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = DL_Timer_stopCounter
 </UL>
-<BR>[Called By]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
+<BR>[Called By]<UL><LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
 </UL>
 
-<P><STRONG><a name="[141]"></a>DL_DAC12_output12</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, source.o(.text.DL_DAC12_output12))
+<P><STRONG><a name="[142]"></a>DL_DAC12_output12</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, source.o(.text.DL_DAC12_output12))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = DL_DAC12_output12
 </UL>
-<BR>[Called By]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
-<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
+<BR>[Called By]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_Output
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Source_OFF
 </UL>
 
 <P><STRONG><a name="[12f]"></a>__NVIC_EnableIRQ</STRONG> (Thumb, 40 bytes, Stack size 4 bytes, main.o(.text.__NVIC_EnableIRQ))

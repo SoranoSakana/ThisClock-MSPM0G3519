@@ -35,6 +35,7 @@ void BUZZ_PlayOff(BUZZ *buzzer)
 {
     DL_Timer_stopCounter(BUZZ_PWM_INST);
     DL_Timer_stopCounter(RING_TIM_INST);
+    AnimeCtl_TimerStop();
     buzzer->BUZZ_PlayCnt = 0;
     buzzer->BUZZ_PlayStatus = false;
     LED_OffAll();

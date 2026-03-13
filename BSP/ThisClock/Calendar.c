@@ -144,12 +144,12 @@ void Calendar_SkipModeDisplay(Calendar* calendar)
     switch(calendar->skip_select)
     {
     case SKIP_YEAR:
-	    OLED_ShowEdit16x16Num(2*W16, 4, calendar->skip_date.year, 4, calendar->skip_year_digit);
+	    OLED_ShowEdit16x16Num(2*W16, 2, calendar->skip_date.year, 4, calendar->skip_year_digit);
         OLED_Show16x16Char(1*W16, 4, F16X16_EMPTY, INVERT_NO); // 清除箭头
         OLED_Show16x16Num(2*W16, 4, calendar->skip_date.month, 2, INVERT_NO);
         break;
     case SKIP_MONTH:
-	    OLED_ShowEdit16x16Num(2*W16, 4, calendar->skip_date.year, 4, calendar->skip_year_digit);
+	    OLED_ShowEdit16x16Num(2*W16, 4, calendar->skip_date.month, 2, calendar->skip_year_digit);
         OLED_Show16x16Char(1*W16, 2, F16X16_EMPTY, INVERT_NO); // 清除箭头
         OLED_Show16x16Num(2*W16, 2, calendar->skip_date.year, 4, INVERT_NO);
         break;

@@ -1,0 +1,24 @@
+# --- TI CCS / MSPM0 编译产生的文件 ---
+自动生成的/
+Debug/
+Release/
+*.obj
+*.out
+*.map
+*.txt
+*.hex
+*.bin
+*.pbi
+*.pbd
+*.browse
+*.pbw
+*.dep
+*.tmp
+
+# --- VS Code 产生的文件 ---
+.vscode/
+.history/
+
+# --- 操作系统文件 ---
+Thumbs.db
+.DS_Store

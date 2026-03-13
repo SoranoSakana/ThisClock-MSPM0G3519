@@ -546,7 +546,7 @@ void Alarm_SoundControl(Alarm *alarm, BasicClock *clock, BUZZ *buzzer)
 	}
 	else if(!buzzer->BUZZ_PlayStatus)
 	{
-		AnimeCtl_TimerStop();
+		
 	}
 	
 	// 检查是否有闹钟需要响铃

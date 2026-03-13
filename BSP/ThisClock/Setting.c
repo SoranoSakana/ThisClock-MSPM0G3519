@@ -44,10 +44,9 @@ void Setting_PreviewDisplay(Setting *setting, BasicClock *clock)
     u8 animation_offset = 2 - d;
 
     // 显示界面标题："设置"
-    //OLED_Show16x16Char(0 * W16, 0, F16X16_SET1, INVERT_NO);
-    //OLED_Show16x16Char(1 * W16, 0, F16X16_SET2, INVERT_NO);
+    // OLED_Show16x16Char(0 * W16, 0, F16X16_SET1, INVERT_NO);
+    // OLED_Show16x16Char(1 * W16, 0, F16X16_SET2, INVERT_NO);
 
-    
     // 显示时间设置项："时间设置"
     OLED_Show16x16Char(4 * W16, 0, F16X16_TIME1, INVERT_NO);
     OLED_Show16x16Char(5 * W16, 0, F16X16_TIME2, INVERT_NO);
@@ -73,7 +72,6 @@ void Setting_PreviewDisplay(Setting *setting, BasicClock *clock)
     OLED_Show16x16Char(3 * W16 + W8, 6, F16X16_SAVE1, INVERT_NO);
     OLED_Show16x16Char(4 * W16 + W8, 6, F16X16_SAVE2, INVERT_NO);
     OLED_Show8x16Char(5 * W16 + W8, 6, 10, INVERT_NO); // 显示冒号
-
 
     // 显示当前设置项的箭头指示器
     // 根据当前模式在对应行显示右箭头，其他行显示空白
@@ -346,7 +344,6 @@ void Setting_DetailDisplay(Setting *setting, BasicClock *clock)
         }
 
         // 显示当前正在修改的选项
-        u8 t, temp;
         switch (setting->set_item)
         {
         case SET_ITEM_YEAR:
@@ -455,8 +452,6 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
                 BasicClock_SetTime(clock, setting->set_time.hour, setting->set_time.minute, setting->set_time.second);
             else
             {
-                OLED_Clear();
-                delay_ms(1000);
             }
 
             setting->set_item = SET_ITEM_NONE; // 重置设置项为无选择状态
@@ -502,16 +497,6 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
             {
                 // 更新12小时制下的小时值
                 setting->hour_12 = updateDigitValue(setting->hour_12, 2, &(setting->set_digit), key_value);
-                // 检查12小时制下的小时是否合法并修正
-                if (setting->session == SESSION_AM) // AM小时范围0-11
-                {
-                    setting->hour_12 = setting->hour_12 > 11 ? 11 : setting->hour_12;
-                }
-                else if (setting->session == SESSION_PM) // PM小时范围1-12
-                {
-                    setting->hour_12 = setting->hour_12 > 12 ? 12 : setting->hour_12;
-                    setting->hour_12 = setting->hour_12 < 1 ? 1 : setting->hour_12;
-                }
             }
             // 12小时制下的分钟输入处理
             else if (setting->set_item == SET_ITEM_MINUTE)
@@ -531,6 +516,17 @@ void Setting_TimeInput(Setting *setting, BasicClock *clock, char key_value)
             // 12小时制下的上午/下午输入处理
             else if (setting->set_item == SET_ITEM_SESSION)
                 setting->session = setting->session == SESSION_AM ? SESSION_PM : SESSION_AM;
+
+            // 检查12小时制下的小时是否合法并修正
+            if (setting->session == SESSION_AM) // AM小时范围0-11
+            {
+                setting->hour_12 = setting->hour_12 > 11 ? 11 : setting->hour_12;
+            }
+            else if (setting->session == SESSION_PM) // PM小时范围1-12
+            {
+                setting->hour_12 = setting->hour_12 > 12 ? 12 : setting->hour_12;
+                setting->hour_12 = setting->hour_12 < 1 ? 1 : setting->hour_12;
+            }
             break;
         }
     }
@@ -592,16 +588,8 @@ void Setting_DateInput(Setting *setting, BasicClock *clock, char key_value)
             {
                 // 给出错误提示
                 // 先显示错误的月份
-                u8 temp, t;
-                for (t = 0; t < 2; t++)
-                {
-                    // 计算当前位的数字值
-                    temp = (setting->set_date.month / oled_pow(10, 1 - t)) % 10;
-                    // 当前编辑位反色显示，非编辑位正常显示
-                    INVERT_MODE eninvert = (t == setting->set_digit) ? INVERT_YES : INVERT_NO;
-                    OLED_Show16x16Char(2 * W16 + W16 * t, 4, (my_F16x16_CharIdx)temp, eninvert);
-                }
                 delay_ms(500);
+                OLED_Clear();
                 OLED_Show32x32Char(0 * W32, 2, F32X32_BAR, 0);
                 OLED_Show32x32Char(1 * W32, 2, F32X32_ERROR1, 0);
                 OLED_Show32x32Char(2 * W32, 2, F32X32_ERROR2, 0);

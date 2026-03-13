@@ -165,9 +165,6 @@ void ThisClock_Mode_Source(ThisClock *clock)
 {
     // 源输出显示
     Source_Show(&(clock->source));
-
-    // 源输出
-    Source_Output(&(clock->source));
 }
 
 /* ----------------------- 设置模式行为 ---------------------- */
