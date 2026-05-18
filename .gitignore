@@ -22,3 +22,9 @@ Release/
 # --- 操作系统文件 ---
 Thumbs.db
 .DS_Store
+
+# --- Others ---
+Output/
+Project/
+keilkill.bat
+
