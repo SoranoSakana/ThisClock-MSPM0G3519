@@ -26,5 +26,7 @@ Thumbs.db
 # --- Others ---
 Output/
 Project/
+Source/
+bmp_resource/
 keilkill.bat
 
